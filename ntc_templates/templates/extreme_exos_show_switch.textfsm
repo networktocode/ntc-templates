@@ -3,7 +3,8 @@ Value LOCATION (\S(?:.*?\S)?)
 Value CONTACT (\S(?:.*?\S)?)
 Value MAC_ADDRESS (\S+)
 Value HARDWARE (\S(?:.*?\S)?)
-Value SYS_HEALTH_CHECK (\S(?:.*?\S)?)
+Value SYS_HEALTH_CHECK (\S+)
+Value SYS_HEALTH_STATUS (\S+)
 Value RECOVERY_MODE (\S(?:.*?\S)?)
 Value SYSTEM_WATCHDOG (\S(?:.*?\S)?)
 Value TRUSTED_DELIVERY (\S(?:.*?\S)?)
@@ -17,7 +18,9 @@ Value CURRENT_STATE (\S(?:.*?\S)?)
 Value IMAGE_SELECTED (\S(?:.*?\S)?)
 Value IMAGE_BOOTED (\S(?:.*?\S)?)
 Value PRIMARY_VER (\S(?:.*?\S)?)
+Value PRIMARY_PATCH (\S+)
 Value SECONDARY_VER (\S(?:.*?\S)?)
+Value SECONDARY_PATCH (\S+)
 Value CONFIG_SELECTED (\S(?:.*?\S)?)
 Value CONFIG_BOOTED (\S(?:.*?\S)?)
 Value CONFIG_AUTOMATIC (\S(?:.*?\S)?)
@@ -29,7 +32,7 @@ Start
   ^\s*SysContact\s*:(?:\s+${CONTACT})?\s*$$
   ^\s*System\s+MAC\s*:\s*${MAC_ADDRESS}\s*$$
   ^\s*System\s+Type\s*:\s*${HARDWARE}\s*$$
-  ^\s*SysHealth\s+check\s*:\s*${SYS_HEALTH_CHECK}\s*$$
+  ^\s*SysHealth\s+check\s*:\s*${SYS_HEALTH_CHECK}(?:\s+\(${SYS_HEALTH_STATUS}\))?\s*$$
   ^\s*Recovery\s+Mode\s*:\s*${RECOVERY_MODE}\s*$$
   ^\s*System\s+Watchdog\s*:\s*${SYSTEM_WATCHDOG}\s*$$
   ^\s*Trusted\s+Delivery\s*:\s*${TRUSTED_DELIVERY}\s*$$
@@ -42,15 +45,26 @@ Start
   ^\s*Current\s+State\s*:\s*${CURRENT_STATE}\s*$$
   ^\s*Image\s+Selected\s*:\s*${IMAGE_SELECTED}\s*$$
   ^\s*Image\s+Booted\s*:\s*${IMAGE_BOOTED}\s*$$
-  ^\s*Primary\s+ver\s*:\s*${PRIMARY_VER}\s*$$
-  ^\s*Secondary\s+ver\s*:\s*${SECONDARY_VER}\s*$$
+  ^\s*Primary\s+ver\s*:\s*${PRIMARY_VER}\s*$$ -> PrimaryPatch
+  ^\s*Secondary\s+ver\s*:\s*${SECONDARY_VER}\s*$$ -> SecondaryPatch
   ^\s*Config\s+Selected\s*:\s*${CONFIG_SELECTED}\s*$$
   ^\s*Config\s+Booted\s*:\s*${CONFIG_BOOTED}\s*$$
   ^\s*Config\s+Automatic\s*:\s*${CONFIG_AUTOMATIC}\s*$$
   ^\s*LAA\s+MAC\s*:\s*${LAA_MAC}\s*$$
   ^\s+DST\s+.*$$
-  ^\s+patch\S+\s*$$
   ^\s*\S+\.cfg\s+Created\s+by\s+.*$$
   ^\s+\d+\s+bytes\s+saved\s+on\s+.*$$
   ^\s*$$
+  ^.* -> Error
+
+PrimaryPatch
+  ^\s+${PRIMARY_PATCH}\s*$$ -> Start
+  ^\s*Secondary\s+ver\s*:\s*${SECONDARY_VER}\s*$$ -> SecondaryPatch
+  ^\s*$$ -> Start
+  ^.* -> Error
+
+SecondaryPatch
+  ^\s+${SECONDARY_PATCH}\s*$$ -> Start
+  ^\s*Config\s+Selected\s*:\s*${CONFIG_SELECTED}\s*$$ -> Start
+  ^\s*$$ -> Start
   ^.* -> Error
