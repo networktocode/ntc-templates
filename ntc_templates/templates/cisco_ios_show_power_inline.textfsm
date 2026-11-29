@@ -53,4 +53,5 @@ ISR
   ^${INTERFACE}\s+${ADMIN_STATUS}\s+${DEVICE}\s+${OPERATIONAL_STATUS}\s+${POWER}\s+Watts\s*$$ -> Record
   ^Ethernet\s+Switch
   ^\s+properly\s+upon
+  ^\s*$$
   ^. -> Error
