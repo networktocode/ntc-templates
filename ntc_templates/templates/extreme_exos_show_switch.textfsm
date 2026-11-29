@@ -1,0 +1,56 @@
+Value HOSTNAME (\S+)
+Value LOCATION (\S(?:.*?\S)?)
+Value CONTACT (\S(?:.*?\S)?)
+Value MAC_ADDRESS (\S+)
+Value HARDWARE (\S(?:.*?\S)?)
+Value SYS_HEALTH_CHECK (\S(?:.*?\S)?)
+Value RECOVERY_MODE (\S(?:.*?\S)?)
+Value SYSTEM_WATCHDOG (\S(?:.*?\S)?)
+Value TRUSTED_DELIVERY (\S(?:.*?\S)?)
+Value CURRENT_TIME (\S(?:.*?\S)?)
+Value TIMEZONE (\S(?:.*?\S)?)
+Value BOOT_TIME (\S(?:.*?\S)?)
+Value BOOT_COUNT (\d+)
+Value NEXT_REBOOT (\S(?:.*?\S)?)
+Value UPTIME (\S(?:.*?\S)?)
+Value CURRENT_STATE (\S(?:.*?\S)?)
+Value IMAGE_SELECTED (\S(?:.*?\S)?)
+Value IMAGE_BOOTED (\S(?:.*?\S)?)
+Value PRIMARY_VER (\S(?:.*?\S)?)
+Value SECONDARY_VER (\S(?:.*?\S)?)
+Value CONFIG_SELECTED (\S(?:.*?\S)?)
+Value CONFIG_BOOTED (\S(?:.*?\S)?)
+Value CONFIG_AUTOMATIC (\S(?:.*?\S)?)
+Value LAA_MAC (\S(?:.*?\S)?)
+
+Start
+  ^\s*SysName\s*:\s*${HOSTNAME}\s*$$
+  ^\s*SysLocation\s*:(?:\s+${LOCATION})?\s*$$
+  ^\s*SysContact\s*:(?:\s+${CONTACT})?\s*$$
+  ^\s*System\s+MAC\s*:\s*${MAC_ADDRESS}\s*$$
+  ^\s*System\s+Type\s*:\s*${HARDWARE}\s*$$
+  ^\s*SysHealth\s+check\s*:\s*${SYS_HEALTH_CHECK}\s*$$
+  ^\s*Recovery\s+Mode\s*:\s*${RECOVERY_MODE}\s*$$
+  ^\s*System\s+Watchdog\s*:\s*${SYSTEM_WATCHDOG}\s*$$
+  ^\s*Trusted\s+Delivery\s*:\s*${TRUSTED_DELIVERY}\s*$$
+  ^\s*Current\s+Time\s*:\s*${CURRENT_TIME}\s*$$
+  ^\s*Timezone\s*:\s*${TIMEZONE}\s*$$
+  ^\s*Boot\s+Time\s*:\s*${BOOT_TIME}\s*$$
+  ^\s*Boot\s+Count\s*:\s*${BOOT_COUNT}\s*$$
+  ^\s*Next\s+Reboot\s*:\s*${NEXT_REBOOT}\s*$$
+  ^\s*System\s+UpTime\s*:\s*${UPTIME}\s*$$
+  ^\s*Current\s+State\s*:\s*${CURRENT_STATE}\s*$$
+  ^\s*Image\s+Selected\s*:\s*${IMAGE_SELECTED}\s*$$
+  ^\s*Image\s+Booted\s*:\s*${IMAGE_BOOTED}\s*$$
+  ^\s*Primary\s+ver\s*:\s*${PRIMARY_VER}\s*$$
+  ^\s*Secondary\s+ver\s*:\s*${SECONDARY_VER}\s*$$
+  ^\s*Config\s+Selected\s*:\s*${CONFIG_SELECTED}\s*$$
+  ^\s*Config\s+Booted\s*:\s*${CONFIG_BOOTED}\s*$$
+  ^\s*Config\s+Automatic\s*:\s*${CONFIG_AUTOMATIC}\s*$$
+  ^\s*LAA\s+MAC\s*:\s*${LAA_MAC}\s*$$
+  ^\s+DST\s+.*$$
+  ^\s+patch\S+\s*$$
+  ^\s*\S+\.cfg\s+Created\s+by\s+.*$$
+  ^\s+\d+\s+bytes\s+saved\s+on\s+.*$$
+  ^\s*$$
+  ^.* -> Error
