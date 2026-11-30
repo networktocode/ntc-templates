@@ -4,7 +4,7 @@ Value CONTACT (\S.*\S)
 Value MAC_ADDRESS (\S+)
 Value HARDWARE (\S.*\S)
 Value SYS_HEALTH_CHECK (\S+)
-Value SYS_HEALTH_STATUS (\S+)
+Value SYS_HEALTH_CHECK_LEVEL (\S+)
 Value RECOVERY_MODE (\S.*\S)
 Value SYSTEM_WATCHDOG (\S.*\S)
 Value TRUSTED_DELIVERY (\S.*\S)
@@ -32,7 +32,7 @@ Start
   ^\s*SysContact\s*:(?:\s+${CONTACT})?\s*$$
   ^\s*System\s+MAC\s*:\s+${MAC_ADDRESS}\s*$$
   ^\s*System\s+Type\s*:\s+${HARDWARE}\s*$$
-  ^\s*SysHealth\s+check\s*:\s+${SYS_HEALTH_CHECK}(?:\s+\(${SYS_HEALTH_STATUS}\))?\s*$$
+  ^\s*SysHealth\s+check\s*:\s+${SYS_HEALTH_CHECK}(?:\s+\(${SYS_HEALTH_CHECK_LEVEL}\))?\s*$$
   ^\s*Recovery\s+Mode\s*:\s+${RECOVERY_MODE}\s*$$
   ^\s*System\s+Watchdog\s*:\s+${SYSTEM_WATCHDOG}\s*$$
   ^\s*Trusted\s+Delivery\s*:\s+${TRUSTED_DELIVERY}\s*$$
