@@ -1,0 +1,35 @@
+Value VLAN_NAME (\S+)
+Value VLAN_ID (\d+)
+Value IP_ADDRESS (\d{1,3}(?:\.\d{1,3}){3})
+Value PREFIX_LENGTH (\d{1,2})
+Value FLAGS (\S{27})
+Value PROTOCOL (\S+)
+Value ACTIVE_PORTS (\d+)
+Value TOTAL_PORTS (\d+)
+Value VIRTUAL_ROUTER (\S+)
+
+Start
+  ^\s*Untagged\s+ports\s+auto-move\s*:\s*\S+\s*$$
+  ^\s*-+\s*$$ -> Header
+  ^\s*$$
+  ^. -> Error
+
+Header
+  ^\s*Name\s+VID\s+Protocol\s+Addr\s+Flags\s+Proto\s+Ports\s+Virtual\s*$$
+  ^\s*Active\s+router\s*$$
+  ^\s*/Total\s*$$
+  ^\s*-+\s*$$ -> VlanTable
+  ^. -> Error
+
+VlanTable
+  ^\s*${VLAN_NAME}\s+${VLAN_ID}\s+(?:${IP_ADDRESS}\s+/${PREFIX_LENGTH}\s+|-{20})${FLAGS}\s+${PROTOCOL}\s+${ACTIVE_PORTS}\s*/\s*${TOTAL_PORTS}\s+${VIRTUAL_ROUTER}\s*$$ -> Record
+  ^\s*-+\s*$$ -> Footer
+  ^\s*$$
+  ^. -> Error
+
+Footer
+  ^\s*Flags\s*:\s*\(\S\)\s+.*$$
+  ^\s+\(\S\)\s+.*$$
+  ^\s*Total\s+number\s+of\s+VLAN\(s\)\s*:\s*\d+\s*$$
+  ^\s*$$
+  ^. -> Error
