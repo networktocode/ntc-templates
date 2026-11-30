@@ -1,0 +1,13 @@
+Value Required SLOT (\S+)
+Value TYPE (\S+)
+Value CONFIGURED_TYPE (\S+)
+Value STATE (\S+)
+Value PORTS (\d+)
+
+Start
+  ^\s*Slots\s+Type\s+Configured\s+State\s+Ports\s*$$
+  ^\s*-+(?:\s+-+)+\s*$$
+  ^${SLOT}\s+${TYPE}\s+${CONFIGURED_TYPE}\s+${STATE}\s+${PORTS}\s*$$ -> Record
+  ^${SLOT}\s+${STATE}\s+${PORTS}\s*$$ -> Record
+  ^\s*$$
+  ^. -> Error
