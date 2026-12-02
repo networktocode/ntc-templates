@@ -10,24 +10,11 @@ Value VIRTUAL_ROUTER (\S+)
 
 Start
   ^\s*Untagged\s+ports\s+auto-move:\s+\S+\s*$$
-  ^\s*-+\s*$$ -> Header
-  ^\s*$$
-  ^. -> Error
-
-Header
   ^\s*Name\s+VID\s+Protocol\s+Addr\s+Flags\s+Proto\s+Ports\s+Virtual\s*$$
   ^\s*Active\s+router\s*$$
   ^\s*/Total\s*$$
-  ^\s*-+\s*$$ -> VlanTable
-  ^. -> Error
-
-VlanTable
   ^\s*${VLAN_NAME}\s+${VLAN_ID}\s+(?:${IP_ADDRESS}\s+/${PREFIX_LENGTH}\s+|-{20})${FLAGS}\s+${PROTOCOL}\s+${ACTIVE_PORTS}\s*/\s*${TOTAL_PORTS}\s+${VIRTUAL_ROUTER}\s*$$ -> Record
-  ^\s*-+\s*$$ -> Footer
-  ^\s*$$
-  ^. -> Error
-
-Footer
+  ^\s*-+\s*$$
   ^\s*Flags\s+:\s+\(\S\)\s+.*$$
   ^\s+\(\S\)\s+.*$$
   ^\s*Total\s+number\s+of\s+VLAN\(s\)\s+:\s+\d+\s*$$
