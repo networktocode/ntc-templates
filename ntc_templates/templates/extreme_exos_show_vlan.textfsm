@@ -14,7 +14,7 @@ Start
   ^\s*Active\s+router\s*$$
   ^\s*/Total\s*$$
   ^\s*${VLAN_NAME}\s+${VLAN_ID}\s+(?:${IP_ADDRESS}\s+/${PREFIX_LENGTH}\s+|-{20})${FLAGS}\s+${PROTOCOL}\s+${ACTIVE_PORTS}\s*/\s*${TOTAL_PORTS}\s+${VIRTUAL_ROUTER}\s*$$ -> Record
-  ^\s*-+\s*$$
+  ^\s*---+\s*$$
   ^\s*Flags\s+:\s+\(\S\)\s+.*$$
   ^\s+\(\S\)\s+.*$$
   ^\s*Total\s+number\s+of\s+VLAN\(s\)\s+:\s+\d+\s*$$
