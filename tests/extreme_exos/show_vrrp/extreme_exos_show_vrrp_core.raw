@@ -1,0 +1,13 @@
+                      Virtual                 Master                        
+   VLAN Name VRID Pri IP Address        State MAC Address       TP/TR/TV/P/T    /FR/G/HM
+ Default(En) 0001 160 192.0.2.3          MSTR 00:00:5e:00:01:01  0  0  0 Y 1      N N  N
+ Vlan-A(En)  0001 160 198.51.100.30      MSTR 00:00:5e:00:01:01  0  0  0 Y 1      N N  N
+ Vlan-B(En)  0002 100 203.0.113.254      BKUP 00:00:5e:00:01:02  1  2  3 N 5      Y N  N
+ Vlan-C(Ds)  0003 100 203.0.113.1        INIT 00:00:00:00:00:00  0  0  0 Y 1      N N  N
+
+  En-Enabled, Ds-Disabled, Pri-Priority, T-Advert Timer, P-Preempt
+  TP-Tracked Pings, TR-Tracked Routes, TV-Tracked VLANs, FR-Fabric Routing,
+  G-Group, HM-Host Mobility
+
+Total number of VRs : 4
+
