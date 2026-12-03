@@ -1,0 +1,26 @@
+Value Required VLAN_NAME (\S+?)
+Value ADMIN_STATE (\w+)
+Value Required VRID (\d+)
+Value PRIORITY (\d+)
+Value VIRTUAL_IP_ADDRESS (\S+)
+Value STATE (\S+)
+Value MASTER_MAC_ADDRESS (\S+)
+Value TRACKED_PINGS (\d+)
+Value TRACKED_ROUTES (\d+)
+Value TRACKED_VLANS (\d+)
+Value PREEMPT (\S)
+Value ADVERT_TIMER (\d+)
+Value FABRIC_ROUTING (\S)
+Value GROUP (\S)
+Value HOST_MOBILITY (\S)
+
+Start
+  ^\s+Virtual\s+Master
+  ^\s+VLAN\s+Name\s+VRID
+  ^\s+${VLAN_NAME}\(${ADMIN_STATE}\)\s+${VRID}\s+${PRIORITY}\s+${VIRTUAL_IP_ADDRESS}\s+${STATE}\s+${MASTER_MAC_ADDRESS}\s+${TRACKED_PINGS}\s+${TRACKED_ROUTES}\s+${TRACKED_VLANS}\s+${PREEMPT}\s+${ADVERT_TIMER}\s+${FABRIC_ROUTING}\s+${GROUP}\s+${HOST_MOBILITY}\s*$$ -> Record
+  ^\s+En-Enabled
+  ^\s+TP-Tracked
+  ^\s+G-Group
+  ^Total\s+number\s+of\s+VRs
+  ^\s*$$
+  ^. -> Error
