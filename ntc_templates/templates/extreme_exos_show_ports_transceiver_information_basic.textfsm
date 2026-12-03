@@ -1,0 +1,29 @@
+Value Required PORT (\S+)
+Value MESSAGE (.+?)
+Value MEDIA_TYPE (.+?)
+Value SKU (.+?)
+Value VENDOR_NAME (.+?)
+Value VENDOR_DATE (\S+)
+Value VENDOR_REVISION (\S+)
+Value PART_NUMBER (\S+)
+Value SERIAL_NUMBER (\S+)
+Value POWER_UP_COUNTER (\S+)
+Value WAVELENGTH (\d+)
+
+Start
+  ^Port\s+: -> Continue.Record
+  ^Port\s+:\s+${PORT}\s*$$
+  ^\s+Media\s+Type\s+:\s+${MEDIA_TYPE}\s*$$
+  ^\s+SKU\s+:\s+${SKU}\s*$$
+  ^\s+Vendor\s+Name\s+:\s+${VENDOR_NAME}\s*$$
+  ^\s+Vendor\s+Date\s+:\s+${VENDOR_DATE}\s*$$
+  ^\s+Vendor\s+Revision\s+:\s+${VENDOR_REVISION}\s*$$
+  ^\s+Part\s+Number\s+:\s+${PART_NUMBER}\s*$$
+  ^\s+Serial\s+Number\s+:\s+${SERIAL_NUMBER}\s*$$
+  ^\s+Power\s+Up\s+Counter\s+:\s+${POWER_UP_COUNTER}\s*$$
+  ^\s+Wavelength\s+:\s+${WAVELENGTH}\s+nm
+  ^===+
+  ^\s+N/A\s+-\s+parameter
+  ^\s+${MESSAGE}\s*$$
+  ^\s*$$
+  ^. -> Error
