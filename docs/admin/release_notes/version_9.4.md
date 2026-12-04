@@ -23,3 +23,13 @@
 * @bile0026 made their first contribution in https://github.com/networktocode/ntc-templates/pull/2345
 
 **Full Changelog**: https://github.com/networktocode/ntc-templates/compare/v9.3.0...v9.4.0
+
+# Release Notes v9.4.1
+
+## What's Changed
+* Add L3 lines on aruba aoscx show interface cmd by @icovada in https://github.com/networktocode/ntc-templates/pull/2382
+
+## New Contributors
+* @icovada made their first contribution in https://github.com/networktocode/ntc-templates/pull/2382
+
+**Full Changelog**: https://github.com/networktocode/ntc-templates/compare/v9.4.0...v9.4.1
