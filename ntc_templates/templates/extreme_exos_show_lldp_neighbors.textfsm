@@ -1,0 +1,15 @@
+Value Required PORT (\S+)
+Value CHASSIS_ID (\S+)
+Value NEIGHBOR_PORT_ID (\S.*?)
+Value TTL (\d+)
+Value AGE (\d+)
+Value NEIGHBOR_NAME (\S.*?)
+
+Start
+  ^\s+Neighbor\s+Neighbor
+  ^Port\s+Chassis\s+ID
+  ^===+
+  ^NOTE:
+  ^${PORT}\s+${CHASSIS_ID}\s+${NEIGHBOR_PORT_ID}\s+${TTL}\s+${AGE}\s+${NEIGHBOR_NAME}\s*$$ -> Record
+  ^\s*$$
+  ^. -> Error

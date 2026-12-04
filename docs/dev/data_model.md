@@ -52,7 +52,7 @@ Example: Imagine the extra programming logic needed to consume structured data w
 | `NEIGHBOR_ID`                    | for router IDs remote to the system being parsed |
 | `NEIGHBOR_INTERFACE`             | often represents neighbor or remote interface or port for CDP or LLDP |
 | `NEIGHBOR_INTERFACE_DESCRIPTION` | represents CDP or LLDP neighbor (remote host) interface or port descriptions (Note: see NEIGHBOR_INTERFACE) |
-| `NEIGHBOR_NAME`                  | often represents neighbor name for CDP or LLDP |
+| `NEIGHBOR_NAME`                  | often represents neighbor name or neighbor system name for CDP or LLDP |
 | `NETMASK`                        | for IPv4 dotted quad mask (netmask) |
 | `NETMASKS`                       | for lists of IPv4 dotted quad masks (netmasks) |
 | `NETWORK`                        | for network number or subnet address (without the mask or prefix/slash notation); in place of ROUTE |
