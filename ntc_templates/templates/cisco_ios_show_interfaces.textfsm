@@ -57,6 +57,7 @@ Start
   ^\s+Queueing\s+strategy:\s+${QUEUE_STRATEGY}\s*$$
   ^\s+${DUPLEX},\s+${SPEED},.+media\s+type\s+is\s*(${MEDIA_TYPE})?$$
   ^\s+${DUPLEX},\s+${SPEED},.+TX/FX$$
+  ^\s+${DUPLEX},\s+${SPEED},\s+${MEDIA_TYPE}$$
   ^\s+${DUPLEX},\s+${SPEED}$$
   ^.*input\s+rate\s+${INPUT_RATE}\s+\w+/sec,\s+${INPUT_PPS}\s+packets.+$$
   ^.*output\s+rate\s+${OUTPUT_RATE}\s+\w+/sec,\s+${OUTPUT_PPS}\s+packets.+$$
