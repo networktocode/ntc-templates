@@ -1,5 +1,5 @@
 Value Required PORT (\S+)
-Value NEIGHBOR_CHASSIS_ID (\S+)
+Value CHASSIS_ID (\S+)
 Value NEIGHBOR_PORT_ID (\S.*?)
 Value TTL (\d+)
 Value AGE (\d+)
@@ -10,6 +10,6 @@ Start
   ^Port\s+Chassis\s+ID
   ^===+
   ^NOTE:
-  ^${PORT}\s+${NEIGHBOR_CHASSIS_ID}\s+${NEIGHBOR_PORT_ID}\s+${TTL}\s+${AGE}\s+${NEIGHBOR_SYSTEM_NAME}\s*$$ -> Record
+  ^${PORT}\s+${CHASSIS_ID}\s+${NEIGHBOR_PORT_ID}\s+${TTL}\s+${AGE}\s+${NEIGHBOR_SYSTEM_NAME}\s*$$ -> Record
   ^\s*$$
   ^. -> Error
