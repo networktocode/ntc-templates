@@ -1,0 +1,9 @@
+Stack Topology is a Ring
+Active Topology is a Daisy-Chain
+Node MAC Address    Slot  Stack State  Role     Flags
+------------------  ----  -----------  -------  ---
+*a4:73:ab:aa:aa:aa  1     Stabilizing  Master   CA-
+ a4:73:ab:bb:bb:bb  1     Stabilizing  Master   --O
+* - Indicates this node
+Flags:	(C) Candidate for this active topology, (A) Active Node
+	(O) node may be in Other active topology
