@@ -1,0 +1,25 @@
+Value Required PORT (\S+)
+Value MESSAGE (DDMI is not supported on this port|Transceiver is not present on this port)
+Value MEDIA_TYPE (.+?)
+Value SKU (.+?)
+Value VENDOR_NAME (.+?)
+Value VENDOR_DATE (\S+)
+Value VENDOR_REVISION (\S+)
+Value PART_NUMBER (\S+)
+Value SERIAL_NUMBER (\S+)
+
+Start
+  ^Port\s+: -> Continue.Record
+  ^Port\s+:\s+${PORT}\s*$$
+  ^\s+Media\s+Type\s+:\s+${MEDIA_TYPE}\s*$$
+  ^\s+SKU\s+:\s+${SKU}\s*$$
+  ^\s+Vendor\s+Name\s+:\s+${VENDOR_NAME}\s*$$
+  ^\s+Vendor\s+Date\s+:\s+${VENDOR_DATE}\s*$$
+  ^\s+Vendor\s+Revision\s+:\s+${VENDOR_REVISION}\s*$$
+  ^\s+Part\s+Number\s+:\s+${PART_NUMBER}\s*$$
+  ^\s+Serial\s+Number\s+:\s+${SERIAL_NUMBER}\s*$$
+  ^===+
+  ^\s+N/A\s+-\s+parameter
+  ^\s+${MESSAGE}\s*$$
+  ^\s*$$
+  ^. -> Error
