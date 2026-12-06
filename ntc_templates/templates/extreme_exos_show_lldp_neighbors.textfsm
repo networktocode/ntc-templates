@@ -1,0 +1,15 @@
+Value Required LOCAL_INTERFACE (\S+)
+Value CHASSIS_ID (\S+)
+Value NEIGHBOR_INTERFACE (\S.*?)
+Value TTL (\d+)
+Value AGE (\d+)
+Value NEIGHBOR_NAME (\S.*?)
+
+Start
+  ^\s+Neighbor\s+Neighbor
+  ^Port\s+Chassis\s+ID
+  ^===+
+  ^NOTE:
+  ^${LOCAL_INTERFACE}\s+${CHASSIS_ID}\s+${NEIGHBOR_INTERFACE}\s+${TTL}\s+${AGE}\s+${NEIGHBOR_NAME}\s*$$ -> Record
+  ^\s*$$
+  ^. -> Error
