@@ -1,5 +1,5 @@
 Value Required PORT (\S+)
-Value MESSAGE (.+?)
+Value MESSAGE (DDMI is not supported on this port|Transceiver is not present on this port)
 Value MEDIA_TYPE (.+?)
 Value SKU (.+?)
 Value VENDOR_NAME (.+?)
@@ -7,8 +7,6 @@ Value VENDOR_DATE (\S+)
 Value VENDOR_REVISION (\S+)
 Value PART_NUMBER (\S+)
 Value SERIAL_NUMBER (\S+)
-Value POWER_UP_COUNTER (\S+)
-Value WAVELENGTH (\d+)
 
 Start
   ^Port\s+: -> Continue.Record
@@ -20,8 +18,6 @@ Start
   ^\s+Vendor\s+Revision\s+:\s+${VENDOR_REVISION}\s*$$
   ^\s+Part\s+Number\s+:\s+${PART_NUMBER}\s*$$
   ^\s+Serial\s+Number\s+:\s+${SERIAL_NUMBER}\s*$$
-  ^\s+Power\s+Up\s+Counter\s+:\s+${POWER_UP_COUNTER}\s*$$
-  ^\s+Wavelength\s+:\s+${WAVELENGTH}\s+nm
   ^===+
   ^\s+N/A\s+-\s+parameter
   ^\s+${MESSAGE}\s*$$
