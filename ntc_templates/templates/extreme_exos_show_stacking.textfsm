@@ -1,0 +1,25 @@
+Value Filldown STACK_TOPOLOGY (\S.*?)
+Value Filldown ACTIVE_TOPOLOGY (\S.*?)
+Value Required MAC_ADDRESS ([0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){5})
+Value SLOT (\d+)
+Value STACK_STATE (\S+)
+Value ROLE (\S+)
+Value FLAGS (\S+)
+
+Start
+  ^\s*Stack\s+Topology\s+is\s+an?\s+${STACK_TOPOLOGY}\s*$$
+  ^\s*Active\s+Topology\s+is\s+an?\s+${ACTIVE_TOPOLOGY}\s*$$
+  ^\s*Node\s+MAC\s+Address\s+Slot\s+Stack\s+State\s+Role\s+Flags\s*$$
+  ^\s*-+(?:\s+-+)*\s*$$
+  ^\s*\*?\s*${MAC_ADDRESS}\s+${SLOT}\s+${STACK_STATE}\s+${ROLE}\s+${FLAGS}\s*$$ -> Record
+  # Non-stacked switch: `show stacking` prints the stack-port table instead of nodes
+  ^\s*Stack\s+Available\s+Ports\s*$$
+  ^\s*Port\s+Native\s+Alternate\s+Configured\s+Current\s*$$
+  ^\s*\d+\s+(?:Yes|No)\s+.*$$
+  ^\s*stacking-support:\s+.*$$
+  ^\s*auto-discovery:\s+.*$$
+  ^\*\s+-\s+Indicates\s+this\s+node\s*$$
+  ^Flags:\s+.*$$
+  ^\s+\(\w\)\s+.*$$
+  ^\s*$$
+  ^. -> Error

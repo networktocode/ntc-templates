@@ -1,0 +1,19 @@
+Value SLOT (Switch|Slot-\d+)
+Value PID (\S+)
+Value SERIAL (\S+)
+Value HARDWARE_REVISION (\S+)
+Value BOOTROM (\S+)
+Value VERSION (\S+)
+
+Start
+  ^\s*${SLOT}\s*:\s+${PID}\s+${SERIAL}\s+Rev\s+${HARDWARE_REVISION}\s+BootROM:\s+${BOOTROM}\s+IMG:\s+${VERSION}\s*$$ -> Record
+  ^\s*Slot-\d+\s*:\s*$$
+  ^\s*PSU-\d+\s*:.*$$
+  ^\s*Image\s*:\s+Extreme(?:XOS|\s+Networks\s+Switch\s+Engine)\s+version\s+\S+(?:\s+\S+)?\s+by\s+\S+\s*$$
+  ^\s+on\s+.*$$
+  ^\s*BootROM\s*:\s+Default\s+\S+\s+Alternate\s+\S+\s*$$
+  ^\s*Diagnostics\s*:\s+\S+\s*$$
+  ^\s*Certified\s+Version\s*:\s+.*$$
+  ^\s*Build\s+Tools\s+Version\s*:\s+\S+\s*$$
+  ^\s*$$
+  ^.* -> Error
