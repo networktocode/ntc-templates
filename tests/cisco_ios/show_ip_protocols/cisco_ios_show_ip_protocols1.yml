@@ -1,0 +1,82 @@
+---
+parsed_sample:
+  - nsf_aware: "NSF"
+    protocol: "isis"
+    process_id: ""
+    update_interval: ""
+    next_update: ""
+    invalid_after: ""
+    hold_down: ""
+    flushed_after: ""
+    filter_out_all: "not set"
+    filter_in_all: "not set"
+    router_id: ""
+    ospf_role: ""
+    ospf_areas_total: ""
+    ospf_areas_normal: ""
+    ospf_areas_stub: ""
+    ospf_areas_nssa: ""
+    eigrp_as: ""
+    eigrp_k_values: ""
+    eigrp_nsf_hold_timer: ""
+    eigrp_active_timer: ""
+    eigrp_max_hopcount: ""
+    eigrp_variance: ""
+    rip_version_control: ""
+    bgp_igp_sync: ""
+    auto_summary: ""
+    redistributing: "isis"
+    redist_external: []
+    aggregates: []
+    bgp_neighbors: []
+    maximum_paths: "4"
+    routing_networks: []
+    routing_interfaces: ['Loopback0', 'TwentyFiveGigE1/1/1', 'TwentyFiveGigE1/1/2']
+    passive_interfaces: []
+    source_gateway: ['10.1.2.24', '10.1.2.14', '10.1.2.15', '10.1.2.12', '10.1.2.13', '10.1.2.23', '10.1.2.20', '10.1.2.21']
+    source_distance: ['115', '115', '115', '115', '115', '115', '115', '115']
+    source_last_update: ['00:14:26', '00:14:26', '00:14:26', '00:14:26', '00:14:26', '00:14:26', '00:14:26', '00:14:26']
+    distance_default: "115"
+    distance_internal: ""
+    distance_external: ""
+    distance_local: ""
+  - nsf_aware: "NSF"
+    protocol: "lisp"
+    process_id: ""
+    update_interval: ""
+    next_update: ""
+    invalid_after: ""
+    hold_down: ""
+    flushed_after: ""
+    filter_out_all: "not set"
+    filter_in_all: "not set"
+    router_id: ""
+    ospf_role: ""
+    ospf_areas_total: ""
+    ospf_areas_normal: ""
+    ospf_areas_stub: ""
+    ospf_areas_nssa: ""
+    eigrp_as: ""
+    eigrp_k_values: ""
+    eigrp_nsf_hold_timer: ""
+    eigrp_active_timer: ""
+    eigrp_max_hopcount: ""
+    eigrp_variance: ""
+    rip_version_control: ""
+    bgp_igp_sync: ""
+    auto_summary: ""
+    redistributing: ""
+    redist_external: []
+    aggregates: []
+    bgp_neighbors: []
+    maximum_paths: "32"
+    routing_networks: []
+    routing_interfaces: []
+    passive_interfaces: []
+    source_gateway: []
+    source_distance: []
+    source_last_update: []
+    distance_default: "10"
+    distance_internal: ""
+    distance_external: ""
+    distance_local: ""
