@@ -1,0 +1,132 @@
+Value Filldown NSF_AWARE (NSF)
+Value PROTOCOL ([^\s"]+)
+Value PROCESS_ID ([^\s"]+)
+Value UPDATE_INTERVAL (\d+)
+Value NEXT_UPDATE (\d+)
+Value INVALID_AFTER (\d+)
+Value HOLD_DOWN (\d+)
+Value FLUSHED_AFTER (\d+)
+Value FILTER_OUT_ALL (\S+(?: \S+)*)
+Value FILTER_IN_ALL (\S+(?: \S+)*)
+Value ROUTER_ID (\d+\.\d+\.\d+\.\d+)
+Value OSPF_ROLE (.+ router)
+Value AREAS_TOTAL (\d+)
+Value AREAS_NORMAL (\d+)
+Value AREAS_STUB (\d+)
+Value AREAS_NSSA (\d+)
+Value EIGRP_AS (\d+)
+Value EIGRP_K_VALUES (K1=\S.*?)
+Value NSF_HOLD_TIMER (\d+)
+Value EIGRP_ACTIVE_TIMER (\S+(?: \S+)*)
+Value EIGRP_MAX_HOPCOUNT (\d+)
+Value EIGRP_VARIANCE (\d+)
+Value RIP_VERSION_CONTROL (\S+(?: \S+)*)
+Value IGP_SYNC (\S+)
+Value AUTO_SUMMARY (\S.*?)
+Value REDISTRIBUTING (\S.*?)
+Value List REDIST_EXTERNAL (connected|static|rip|odr|mobile|(?:ospf|eigrp|bgp|isis)(?: [^\s,]+)?)
+Value List AGGREGATES (\d+\.\d+\.\d+\.\d+/\d+(?:\s+\S.*?)?)
+Value List BGP_NEIGHBORS (\d+\.\d+\.\d+\.\d+)
+Value MAXIMUM_PATHS (\d+)
+Value List ROUTING_NETWORKS (\d+\.\d+\.\d+\.\d+(?:/\d+)?(?:\s+\d+\.\d+\.\d+\.\d+)?(?:\s+area\s+\S+)?)
+Value List ROUTING_INTERFACES ([A-Za-z][\w\-]*\d[\w/.:\-]*)
+Value List PASSIVE_INTERFACES ([A-Za-z][\w\-]*\d[\w/.:\-]*)
+Value List SOURCE_GATEWAY (\d+\.\d+\.\d+\.\d+)
+Value List SOURCE_DISTANCE (\d+)
+Value List SOURCE_LAST_UPDATE (\S+)
+Value DISTANCE_DEFAULT (\d+)
+Value DISTANCE_INTERNAL (\d+)
+Value DISTANCE_EXTERNAL (\d+)
+Value DISTANCE_LOCAL (\d+)
+
+Start
+  ^\*\*\* IP Routing is ${NSF_AWARE} aware
+  ^Routing Protocol is "${PROTOCOL}(?: ${PROCESS_ID})?" -> Protocol
+
+Protocol
+  ^Routing Protocol is -> Continue.Record
+  ^Routing Protocol is "${PROTOCOL}(?: ${PROCESS_ID})?" -> Protocol
+  ^\s{2}Sending updates every ${UPDATE_INTERVAL} seconds(?:, next due in ${NEXT_UPDATE} seconds)?
+  ^\s{2}Invalid after ${INVALID_AFTER} seconds, hold down ${HOLD_DOWN}, flushed after ${FLUSHED_AFTER}
+  ^\s{2}Outgoing update filter list for all interfaces is ${FILTER_OUT_ALL}\s*$$
+  ^\s{2}Incoming update filter list for all interfaces is ${FILTER_IN_ALL}\s*$$
+  ^\s{2}Router ID ${ROUTER_ID}
+  ^\s{2}It is an? ${OSPF_ROLE}\s*$$
+  ^\s{2}Number of areas in this router is ${AREAS_TOTAL}\.\s+${AREAS_NORMAL} normal ${AREAS_STUB} stub ${AREAS_NSSA} nssa
+  ^\s{2}IGP synchronization is ${IGP_SYNC}
+  ^\s{2}Automatic route summarization is ${AUTO_SUMMARY}\s*$$
+  ^\s{2}Automatic Summarization:\s+${AUTO_SUMMARY}\s*$$
+  ^\s{2}Automatic network summarization is ${AUTO_SUMMARY}\s*$$
+  ^\s{2}Redistributing:\s+${REDISTRIBUTING}\s*$$
+  ^\s{2}Redistributing External Routes from, -> Protocol
+  ^\s{4}${REDIST_EXTERNAL}(?:,.*)?\s*$$
+  ^\s{2}Default version control:\s+${RIP_VERSION_CONTROL}\s*$$
+  ^\s{4}EIGRP-IPv\d\s.*Protocol for AS\(${EIGRP_AS}\)
+  ^\s{4}Metric weight ${EIGRP_K_VALUES}\s*$$
+  ^\s{4}NSF-aware route hold timer is ${NSF_HOLD_TIMER}
+  ^\s{4}Router-ID:\s+${ROUTER_ID}
+  ^\s{6}Active Timer:\s+${EIGRP_ACTIVE_TIMER}\s*$$
+  ^\s{6}Maximum hopcount ${EIGRP_MAX_HOPCOUNT}
+  ^\s{6}Maximum metric variance ${EIGRP_VARIANCE}
+  ^\s{2}Maximum path:\s+${MAXIMUM_PATHS}
+  ^\s{2}Routing for Networks: -> Networks
+  ^\s{2}Routing on Interfaces Configured Explicitly -> Networks
+  ^\s{2}Passive Interface\(s\): -> Passive
+  ^\s{2}Neighbor\(s\): -> Neighbors
+  ^\s{4}${AGGREGATES}\s*$$
+  ^\s{4}${SOURCE_GATEWAY}\s+${SOURCE_DISTANCE}\s+${SOURCE_LAST_UPDATE}\s*$$
+  ^\s{2}Distance:\s+\(default is ${DISTANCE_DEFAULT}\)
+  ^\s{2}Distance:\s+internal ${DISTANCE_INTERNAL} external ${DISTANCE_EXTERNAL}\s*$$
+  ^\s{2}Distance:\s+external ${DISTANCE_EXTERNAL} internal ${DISTANCE_INTERNAL} local ${DISTANCE_LOCAL}
+
+Networks
+  ^Routing Protocol is -> Continue.Record
+  ^Routing Protocol is "${PROTOCOL}(?: ${PROCESS_ID})?" -> Protocol
+  ^\s{2}Routing for Networks: -> Networks
+  ^\s{2}Routing on Interfaces Configured Explicitly -> Networks
+  ^\s{2}Passive Interface\(s\): -> Passive
+  ^\s{2}Neighbor\(s\): -> Neighbors
+  ^\s{2}Routing Information Sources: -> Protocol
+  ^\s{2}Redistributing External Routes from, -> Protocol
+  ^\s{2}Unicast Aggregate Generation: -> Protocol
+  ^\s{2}Address Summarization: -> Protocol
+  ^\s{2}Maximum path:\s+${MAXIMUM_PATHS} -> Protocol
+  ^\s{2}Distance:\s+\(default is ${DISTANCE_DEFAULT}\) -> Protocol
+  ^\s{2}Distance:\s+internal ${DISTANCE_INTERNAL} external ${DISTANCE_EXTERNAL}\s*$$ -> Protocol
+  ^\s{2}Distance:\s+external ${DISTANCE_EXTERNAL} internal ${DISTANCE_INTERNAL} local ${DISTANCE_LOCAL} -> Protocol
+  ^\s{4}${ROUTING_NETWORKS}\s*$$
+  ^\s{4}${ROUTING_INTERFACES}\s*$$
+
+Passive
+  ^Routing Protocol is -> Continue.Record
+  ^Routing Protocol is "${PROTOCOL}(?: ${PROCESS_ID})?" -> Protocol
+  ^\s{2}Routing for Networks: -> Networks
+  ^\s{2}Routing on Interfaces Configured Explicitly -> Networks
+  ^\s{2}Passive Interface\(s\): -> Passive
+  ^\s{2}Neighbor\(s\): -> Neighbors
+  ^\s{2}Routing Information Sources: -> Protocol
+  ^\s{2}Redistributing External Routes from, -> Protocol
+  ^\s{2}Unicast Aggregate Generation: -> Protocol
+  ^\s{2}Address Summarization: -> Protocol
+  ^\s{2}Maximum path:\s+${MAXIMUM_PATHS} -> Protocol
+  ^\s{2}Distance:\s+\(default is ${DISTANCE_DEFAULT}\) -> Protocol
+  ^\s{2}Distance:\s+internal ${DISTANCE_INTERNAL} external ${DISTANCE_EXTERNAL}\s*$$ -> Protocol
+  ^\s{2}Distance:\s+external ${DISTANCE_EXTERNAL} internal ${DISTANCE_INTERNAL} local ${DISTANCE_LOCAL} -> Protocol
+  ^\s{4}${PASSIVE_INTERFACES}\s*$$
+
+Neighbors
+  ^Routing Protocol is -> Continue.Record
+  ^Routing Protocol is "${PROTOCOL}(?: ${PROCESS_ID})?" -> Protocol
+  ^\s{2}Routing for Networks: -> Networks
+  ^\s{2}Routing on Interfaces Configured Explicitly -> Networks
+  ^\s{2}Passive Interface\(s\): -> Passive
+  ^\s{2}Neighbor\(s\): -> Neighbors
+  ^\s{2}Routing Information Sources: -> Protocol
+  ^\s{2}Redistributing External Routes from, -> Protocol
+  ^\s{2}Unicast Aggregate Generation: -> Protocol
+  ^\s{2}Address Summarization: -> Protocol
+  ^\s{2}Maximum path:\s+${MAXIMUM_PATHS} -> Protocol
+  ^\s{2}Distance:\s+\(default is ${DISTANCE_DEFAULT}\) -> Protocol
+  ^\s{2}Distance:\s+internal ${DISTANCE_INTERNAL} external ${DISTANCE_EXTERNAL}\s*$$ -> Protocol
+  ^\s{2}Distance:\s+external ${DISTANCE_EXTERNAL} internal ${DISTANCE_INTERNAL} local ${DISTANCE_LOCAL} -> Protocol
+  ^\s{4}${BGP_NEIGHBORS}(?:\s.*)?$$
