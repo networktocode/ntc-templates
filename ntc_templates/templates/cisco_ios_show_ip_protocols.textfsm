@@ -10,18 +10,18 @@ Value FILTER_OUT_ALL (\S+(?: \S+)*)
 Value FILTER_IN_ALL (\S+(?: \S+)*)
 Value ROUTER_ID (\d+\.\d+\.\d+\.\d+)
 Value OSPF_ROLE (.+ router)
-Value AREAS_TOTAL (\d+)
-Value AREAS_NORMAL (\d+)
-Value AREAS_STUB (\d+)
-Value AREAS_NSSA (\d+)
+Value OSPF_AREAS_TOTAL (\d+)
+Value OSPF_AREAS_NORMAL (\d+)
+Value OSPF_AREAS_STUB (\d+)
+Value OSPF_AREAS_NSSA (\d+)
 Value EIGRP_AS (\d+)
 Value EIGRP_K_VALUES (K1=\S.*?)
-Value NSF_HOLD_TIMER (\d+)
+Value EIGRP_NSF_HOLD_TIMER (\d+)
 Value EIGRP_ACTIVE_TIMER (\S+(?: \S+)*)
 Value EIGRP_MAX_HOPCOUNT (\d+)
 Value EIGRP_VARIANCE (\d+)
 Value RIP_VERSION_CONTROL (\S+(?: \S+)*)
-Value IGP_SYNC (\S+)
+Value BGP_IGP_SYNC (\S+)
 Value AUTO_SUMMARY (\S.*?)
 Value REDISTRIBUTING (\S.*?)
 Value List REDIST_EXTERNAL (connected|static|rip|odr|mobile|(?:ospf|eigrp|bgp|isis)(?: [^\s,]+)?)
@@ -54,8 +54,8 @@ Protocol
   ^\s{2}Incoming update filter list for all interfaces is ${FILTER_IN_ALL}\s*$$
   ^\s{2}Router ID ${ROUTER_ID}
   ^\s{2}It is an? ${OSPF_ROLE}\s*$$
-  ^\s{2}Number of areas in this router is ${AREAS_TOTAL}\.\s+${AREAS_NORMAL} normal ${AREAS_STUB} stub ${AREAS_NSSA} nssa
-  ^\s{2}IGP synchronization is ${IGP_SYNC}
+  ^\s{2}Number of areas in this router is ${OSPF_AREAS_TOTAL}\.\s+${OSPF_AREAS_NORMAL} normal ${OSPF_AREAS_STUB} stub ${OSPF_AREAS_NSSA} nssa
+  ^\s{2}IGP synchronization is ${BGP_IGP_SYNC}
   ^\s{2}Automatic route summarization is ${AUTO_SUMMARY}\s*$$
   ^\s{2}Automatic Summarization:\s+${AUTO_SUMMARY}\s*$$
   ^\s{2}Automatic network summarization is ${AUTO_SUMMARY}\s*$$
@@ -65,7 +65,7 @@ Protocol
   ^\s{2}Default version control:\s+${RIP_VERSION_CONTROL}\s*$$
   ^\s{4}EIGRP-IPv\d\s.*Protocol for AS\(${EIGRP_AS}\)
   ^\s{4}Metric weight ${EIGRP_K_VALUES}\s*$$
-  ^\s{4}NSF-aware route hold timer is ${NSF_HOLD_TIMER}
+  ^\s{4}NSF-aware route hold timer is ${EIGRP_NSF_HOLD_TIMER}
   ^\s{4}Router-ID:\s+${ROUTER_ID}
   ^\s{6}Active Timer:\s+${EIGRP_ACTIVE_TIMER}\s*$$
   ^\s{6}Maximum hopcount ${EIGRP_MAX_HOPCOUNT}
