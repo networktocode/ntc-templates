@@ -42,6 +42,8 @@ Value DISTANCE_LOCAL (\d+)
 Start
   ^\*\*\* IP Routing is ${NSF_AWARE} aware
   ^Routing Protocol is "${PROTOCOL}(?: ${PROCESS_ID})?" -> Protocol
+  ^\s*$$
+  ^. -> Error
 
 Protocol
   ^Routing Protocol is -> Continue.Record
@@ -78,6 +80,12 @@ Protocol
   ^\s{2}Distance:\s+\(default is ${DISTANCE_DEFAULT}\)
   ^\s{2}Distance:\s+internal ${DISTANCE_INTERNAL} external ${DISTANCE_EXTERNAL}\s*$$
   ^\s{2}Distance:\s+external ${DISTANCE_EXTERNAL} internal ${DISTANCE_INTERNAL} local ${DISTANCE_LOCAL}
+  ^\s{2}Routing Information Sources:\s*$$
+  ^\s{4}Gateway\s+Distance\s+Last Update\s*$$
+  ^\s{2}Unicast Aggregate Generation:\s*$$
+  ^\s{2}Address Summarization:\s*$$
+  ^\s*$$
+  ^. -> Error
 
 Networks
   ^Routing Protocol is -> Continue.Record
@@ -96,6 +104,8 @@ Networks
   ^\s{2}Distance:\s+external ${DISTANCE_EXTERNAL} internal ${DISTANCE_INTERNAL} local ${DISTANCE_LOCAL} -> Protocol
   ^\s{4}${ROUTING_NETWORKS}\s*$$
   ^\s{4}${ROUTING_INTERFACES}\s*$$
+  ^\s*$$
+  ^. -> Error
 
 Passive
   ^Routing Protocol is -> Continue.Record
@@ -113,6 +123,8 @@ Passive
   ^\s{2}Distance:\s+internal ${DISTANCE_INTERNAL} external ${DISTANCE_EXTERNAL}\s*$$ -> Protocol
   ^\s{2}Distance:\s+external ${DISTANCE_EXTERNAL} internal ${DISTANCE_INTERNAL} local ${DISTANCE_LOCAL} -> Protocol
   ^\s{4}${PASSIVE_INTERFACES}\s*$$
+  ^\s*$$
+  ^. -> Error
 
 Neighbors
   ^Routing Protocol is -> Continue.Record
@@ -130,3 +142,6 @@ Neighbors
   ^\s{2}Distance:\s+internal ${DISTANCE_INTERNAL} external ${DISTANCE_EXTERNAL}\s*$$ -> Protocol
   ^\s{2}Distance:\s+external ${DISTANCE_EXTERNAL} internal ${DISTANCE_INTERNAL} local ${DISTANCE_LOCAL} -> Protocol
   ^\s{4}${BGP_NEIGHBORS}(?:\s.*)?$$
+  ^\s{4}Address\s+FiltIn\s+FiltOut\s+DistIn\s+DistOut\s+Weight\s+RouteMap\s*$$
+  ^\s*$$
+  ^. -> Error

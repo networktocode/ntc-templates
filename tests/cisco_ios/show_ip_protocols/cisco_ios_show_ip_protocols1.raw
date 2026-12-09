@@ -1,0 +1,34 @@
+*** IP Routing is NSF aware ***
+
+Routing Protocol is "isis"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Redistributing: isis
+  Address Summarization:
+    None
+  Maximum path: 4
+  Routing for Networks:
+    Loopback0
+    TwentyFiveGigE1/1/1
+    TwentyFiveGigE1/1/2
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    10.1.2.24            115      00:14:26
+    10.1.2.14            115      00:14:26
+    10.1.2.15            115      00:14:26
+    10.1.2.12            115      00:14:26
+    10.1.2.13            115      00:14:26
+    Gateway         Distance      Last Update
+    10.1.2.23            115      00:14:26
+    10.1.2.20            115      00:14:26
+    10.1.2.21            115      00:14:26
+  Distance: (default is 115)
+
+Routing Protocol is "lisp"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Maximum path: 32
+  Routing for Networks:
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+  Distance: (default is 10)
