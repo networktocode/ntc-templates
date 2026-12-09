@@ -1,0 +1,122 @@
+---
+parsed_sample:
+  - nsf_aware: "NSF"
+    protocol: "isis"
+    process_id: ""
+    update_interval: ""
+    next_update: ""
+    invalid_after: ""
+    hold_down: ""
+    flushed_after: ""
+    filter_out_all: "not set"
+    filter_in_all: "not set"
+    router_id: ""
+    ospf_role: ""
+    ospf_areas_total: ""
+    ospf_areas_normal: ""
+    ospf_areas_stub: ""
+    ospf_areas_nssa: ""
+    eigrp_as: ""
+    eigrp_k_values: ""
+    eigrp_nsf_hold_timer: ""
+    eigrp_active_timer: ""
+    eigrp_max_hopcount: ""
+    eigrp_variance: ""
+    rip_version_control: ""
+    bgp_igp_sync: ""
+    auto_summary: ""
+    redistributing: "isis"
+    redist_external: []
+    aggregates: []
+    bgp_neighbors: []
+    maximum_paths: "4"
+    routing_networks: []
+    routing_interfaces: ["Loopback0", "Loopback60000", "TwentyFiveGigE1/0/1", "TwentyFiveGigE1/0/2", "TwentyFiveGigE1/0/33", "TwentyFiveGigE1/0/45", "TwentyFiveGigE1/0/46", "HundredGigE1/0/49"]
+    passive_interfaces: []
+    source_gateway: ["10.1.2.224", "10.1.2.214", "10.1.2.215", "10.1.2.212", "10.1.2.213", "10.1.2.211", "10.1.2.222"]
+    source_distance: ["115", "115", "115", "115", "115", "115", "115"]
+    source_last_update: ["00:00:23", "00:00:23", "00:00:23", "00:00:23", "00:00:23", "00:00:23", "00:00:23"]
+    distance_default: "115"
+    distance_internal: ""
+    distance_external: ""
+    distance_local: ""
+  - nsf_aware: "NSF"
+    protocol: "lisp"
+    process_id: ""
+    update_interval: ""
+    next_update: ""
+    invalid_after: ""
+    hold_down: ""
+    flushed_after: ""
+    filter_out_all: "not set"
+    filter_in_all: "not set"
+    router_id: ""
+    ospf_role: ""
+    ospf_areas_total: ""
+    ospf_areas_normal: ""
+    ospf_areas_stub: ""
+    ospf_areas_nssa: ""
+    eigrp_as: ""
+    eigrp_k_values: ""
+    eigrp_nsf_hold_timer: ""
+    eigrp_active_timer: ""
+    eigrp_max_hopcount: ""
+    eigrp_variance: ""
+    rip_version_control: ""
+    bgp_igp_sync: ""
+    auto_summary: ""
+    redistributing: ""
+    redist_external: []
+    aggregates: []
+    bgp_neighbors: []
+    maximum_paths: "32"
+    routing_networks: []
+    routing_interfaces: []
+    passive_interfaces: []
+    source_gateway: []
+    source_distance: []
+    source_last_update: []
+    distance_default: "10"
+    distance_internal: ""
+    distance_external: ""
+    distance_local: ""
+  - nsf_aware: "NSF"
+    protocol: "bgp"
+    process_id: "64001"
+    update_interval: ""
+    next_update: ""
+    invalid_after: ""
+    hold_down: ""
+    flushed_after: ""
+    filter_out_all: "not set"
+    filter_in_all: "not set"
+    router_id: ""
+    ospf_role: ""
+    ospf_areas_total: ""
+    ospf_areas_normal: ""
+    ospf_areas_stub: ""
+    ospf_areas_nssa: ""
+    eigrp_as: ""
+    eigrp_k_values: ""
+    eigrp_nsf_hold_timer: ""
+    eigrp_active_timer: ""
+    eigrp_max_hopcount: ""
+    eigrp_variance: ""
+    rip_version_control: ""
+    bgp_igp_sync: "disabled"
+    auto_summary: "disabled"
+    redistributing: "lisp"
+    redist_external: []
+    aggregates: ["10.1.2.0/23        summary-only", "10.1.2.0/21        summary-only"]
+    bgp_neighbors: ["172.1.2.0", "172.1.2.6"]
+    maximum_paths: "1"
+    routing_networks: []
+    routing_interfaces: []
+    passive_interfaces: []
+    source_gateway: ["172.1.2.6", "172.1.2.0"]
+    source_distance: ["20", "20"]
+    source_last_update: ["4w6d", "1w5d"]
+    distance_default: ""
+    distance_internal: "200"
+    distance_external: "20"
+    distance_local: "200"
