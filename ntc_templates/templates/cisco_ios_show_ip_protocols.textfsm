@@ -106,6 +106,7 @@ Networks
   ^\s{4}${ROUTING_NETWORKS}\s*$$
   ^\s{4}${ROUTING_INTERFACES}\s*$$
   ^\s*$$
+  ^\s{4}Gateway\s+Distance\s+Last Update\s*$$
   ^. -> Error
 
 Passive
@@ -125,7 +126,9 @@ Passive
   ^\s{2}Distance:\s+external ${DISTANCE_EXTERNAL} internal ${DISTANCE_INTERNAL} local ${DISTANCE_LOCAL} -> Protocol
   ^\s{4}${PASSIVE_INTERFACES}\s*$$
   ^\s*$$
+  ^\s{4}Gateway\s+Distance\s+Last Update\s*$$
   ^. -> Error
+
 
 Neighbors
   ^Routing Protocol is -> Continue.Record
@@ -145,4 +148,5 @@ Neighbors
   ^\s{4}${BGP_NEIGHBORS}(?:\s.*)?$$
   ^\s*$$
   ^\s{4}Address\s+FiltIn\s+FiltOut\s+DistIn\s+DistOut\s+Weight\s+RouteMap\s*$$
+  ^\s{4}Gateway\s+Distance\s+Last Update\s*$$
   ^. -> Error
