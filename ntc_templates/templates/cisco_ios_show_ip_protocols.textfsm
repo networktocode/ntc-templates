@@ -60,7 +60,7 @@ Protocol
   ^\s{2}Automatic Summarization:\s+${AUTO_SUMMARY}\s*$$
   ^\s{2}Automatic network summarization is ${AUTO_SUMMARY}\s*$$
   ^\s{2}Redistributing:\s+${REDISTRIBUTING}\s*$$
-  ^\s{2}Redistributing External Routes from, -> Protocol
+  ^\s{1,2}Redistributing External Routes from, -> Protocol
   ^\s{4}${REDIST_EXTERNAL}(?:,.*)?\s*$$
   ^\s{2}Default version control:\s+${RIP_VERSION_CONTROL}\s*$$
   ^\s{4}EIGRP-IPv\d\s.*Protocol for AS\(${EIGRP_AS}\)
