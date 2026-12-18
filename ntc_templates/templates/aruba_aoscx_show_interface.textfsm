@@ -1,7 +1,7 @@
 Value Required INTERFACE (\S+)
 Value LINK_STATUS (\w+)
 Value LINK_ADMIN (\w+)
-Value LINK_STATE_INFO (\.*)
+Value LINK_STATE_INFO (.*?)
 Value LINK_TRANSITIONS (\d+)
 Value INTERFACE_DESC (.*)
 Value HW_TYPE (\w+)
@@ -48,7 +48,7 @@ Start
   ^\s*Admin\s*state\s*is\s*${LINK_ADMIN}
   ^\s*Link\s*transitions\s*:\s*${LINK_TRANSITIONS}
   ^\s*Description\s*:\s*${INTERFACE_DESC}
-  ^\s*State\s*information\s*:\s*${LINK_STATE_INFO}
+  ^\s*State\s*information\s*:\s*${LINK_STATE_INFO}\s*$$
   ^\s*Hardware\s*:\s*${HW_TYPE},?\s*MAC\s*Address:\s+${MAC_ADDRESS}
   ^\s*MAC\s+Address\s*:\s*${MAC_ADDRESS}
   ^\s*IPv4\s+address\s+${IP_ADDRESS}$$
