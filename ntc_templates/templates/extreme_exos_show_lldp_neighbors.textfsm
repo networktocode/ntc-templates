@@ -6,7 +6,7 @@ Value AGE (\d+)
 Value NEIGHBOR_NAME (\S.*?)
 
 Start
-  ^\s+Neighbor\s+Neighbor
+  ^(\s+Neighbor){3}$$
   ^Port\s+Chassis\s+ID
   ^===+
   ^NOTE:
