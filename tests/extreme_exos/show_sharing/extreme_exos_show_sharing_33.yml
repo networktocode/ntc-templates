@@ -1,0 +1,187 @@
+---
+parsed_sample:
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "1"
+    current_master: "1"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "1"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "0"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+      - "Y"
+    config_master: "7"
+    current_master: "7"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+      - "L2"
+    ld_share_group:
+      - "7"
+      - "8"
+    link_state:
+      - "A"
+      - "A"
+    link_up_transitions:
+      - "0"
+      - "0"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "39"
+    current_master: "39"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "39"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "2"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "40"
+    current_master: "40"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "40"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "0"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "41"
+    current_master: "41"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "41"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "0"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "42"
+    current_master: "42"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "42"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "1"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "45"
+    current_master: "45"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "45"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "1"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "46"
+    current_master: "46"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "46"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "2"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+      - "Y"
+    config_master: "49"
+    current_master: "49"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+      - "L2"
+    ld_share_group:
+      - "49"
+      - "50"
+    link_state:
+      - "A"
+      - "A"
+    link_up_transitions:
+      - "0"
+      - "0"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+      - "Y"
+    config_master: "51:1"
+    current_master: "51:1"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+      - "L2"
+    ld_share_group:
+      - "51:1"
+      - "52"
+    link_state:
+      - "A"
+      - "A"
+    link_up_transitions:
+      - "1"
+      - "1"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+      - "Y"
+    config_master: "55"
+    current_master: "55"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+      - "L2"
+    ld_share_group:
+      - "55"
+      - "56"
+    link_state:
+      - "A"
+      - "A"
+    link_up_transitions:
+      - "0"
+      - "0"
+    min_active: "1"

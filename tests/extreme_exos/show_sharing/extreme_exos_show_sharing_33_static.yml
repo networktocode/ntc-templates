@@ -1,0 +1,142 @@
+---
+parsed_sample:
+  - agg_control: "Static"
+    agg_mbr:
+      - "Y"
+      - "Y"
+    config_master: "1"
+    current_master: "1"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+      - "L2"
+    ld_share_group:
+      - "1"
+      - "2"
+    link_state:
+      - "A"
+      - "A"
+    link_up_transitions:
+      - "0"
+      - "0"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "3"
+    current_master: "3"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "3"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "1"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "4"
+    current_master: "4"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "4"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "1"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "-"
+    config_master: "5"
+    current_master: ""
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "5"
+    link_state:
+      - "R"
+    link_up_transitions:
+      - "0"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "-"
+    config_master: "6"
+    current_master: ""
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "6"
+    link_state:
+      - "R"
+    link_up_transitions:
+      - "2"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "8"
+    current_master: "8"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "8"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "0"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "-"
+    config_master: "11"
+    current_master: ""
+    flags: "A"
+    ld_share_algorithm:
+      - "L3_L4"
+    ld_share_group:
+      - "11"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "0"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "15"
+    current_master: "15"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "15"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "54"
+    min_active: "1"
+  - agg_control: "LACP"
+    agg_mbr:
+      - "Y"
+    config_master: "16"
+    current_master: "16"
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+    ld_share_group:
+      - "16"
+    link_state:
+      - "A"
+    link_up_transitions:
+      - "10"
+    min_active: "1"
