@@ -7,7 +7,7 @@ Value NEIGHBOR_NAME (\S.*?)
 
 Start
   ^(\s+Neighbor){3}$$
-  ^Port\s+Chassis\s+ID
+  ^Port\s+Chassis\s+ID\s+Port\s+ID\s+TTL\s+Age\s+System\s+Name$$
   ^===+
   ^NOTE:
   ^${LOCAL_INTERFACE}\s+${CHASSIS_ID}\s+${NEIGHBOR_INTERFACE}\s+${TTL}\s+${AGE}\s+${NEIGHBOR_NAME}\s*$$ -> Record
