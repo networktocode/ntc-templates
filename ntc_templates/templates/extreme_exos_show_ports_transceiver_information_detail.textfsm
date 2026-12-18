@@ -1,4 +1,4 @@
-Value Required PORT (\S+)
+Value Required INTERFACE (\d+(?::\d+)?)
 Value MESSAGE (DDMI is not supported on this port|Transceiver is not present on this port)
 Value MEDIA_TYPE (.+?)
 Value SKU (.+?)
@@ -7,10 +7,12 @@ Value VENDOR_DATE (\S+)
 Value VENDOR_REVISION (\S+)
 Value PART_NUMBER (\S+)
 Value SERIAL_NUMBER (\S+)
+Value POWER_UP_COUNTER (\S+)
+Value WAVELENGTH (\S+)
 
 Start
   ^Port\s+: -> Continue.Record
-  ^Port\s+:\s+${PORT}\s*$$
+  ^Port\s+:\s+${INTERFACE}\s*$$
   ^\s+Media\s+Type\s+:\s+${MEDIA_TYPE}\s*$$
   ^\s+SKU\s+:\s+${SKU}\s*$$
   ^\s+Vendor\s+Name\s+:\s+${VENDOR_NAME}\s*$$
@@ -18,6 +20,13 @@ Start
   ^\s+Vendor\s+Revision\s+:\s+${VENDOR_REVISION}\s*$$
   ^\s+Part\s+Number\s+:\s+${PART_NUMBER}\s*$$
   ^\s+Serial\s+Number\s+:\s+${SERIAL_NUMBER}\s*$$
+  ^\s+Power\s+Up\s+Counter\s+:\s+${POWER_UP_COUNTER}\s*$$
+  ^\s+Wavelength\s+:\s+${WAVELENGTH}(?:\s+nm)?\s*$$
+  # Diagnostic (DDM) values and thresholds are not captured
+  ^\s+(Temp|Voltage|Tx\s+Power|Rx\s+Power|Tx\s+Bias\s+Current)\s+.*:\s+\S+\s+Status\s+:
+  ^\s+Low\s+(Warn|Alarm)\s+Threshold\s+:
+  ^\s+Tx\s+DDM\s+:
+  ^\s+Rx\s+DDM\s+:
   ^===+
   ^\s+N/A\s+-\s+parameter
   ^\s+${MESSAGE}\s*$$
