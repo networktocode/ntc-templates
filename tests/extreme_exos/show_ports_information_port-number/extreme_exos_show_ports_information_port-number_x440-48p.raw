@@ -1,0 +1,26 @@
+Port      Flags               Link      ELSM Link Num  Num   Num Jumbo QOS     Load
+                              State     /OAM  UPS STP VLAN Proto  Size profile Master
+=====================================================================================
+30        Emjla---e--fMB---x- active    - / -  12   1    3     1  9216 none    27 a
+31        Emj-----e--fMB---x- active    - / -  14   1    3     1  9216 none    
+32        Emj-----e--fMB---x- active    - / - 168   0    1     1  9216 none    
+33        Emjla---e--fMB---x- active    - / -   4   1    3     1  9216 none    33 a
+34        Emjla---e--fMB---x- active    - / -   4   1    3     1  9216 none    33 a
+45        Emj-----e--fMB---x- active    - / -   6   0    4     0  9216 none    
+48        Emj-----e--fMB---x- ready     - / -  10   1    4     1  9216 none    
+=====================================================================================
+> indicates Port Display Name truncated past 8 characters
+Flags : a - Load Sharing Algorithm address-based,
+        b - Rx and Tx Flow Control Enabled, B - Broadcast Flooding Enabled,
+        D - Port Disabled, e - Extreme Discovery Protocol Enabled,
+        E - Port Enabled, f - Unicast Flooding Enabled,
+        F - Priority Flow Control Enabled, G - MLAG Enabled, i - Isolation,
+        j - Jumbo Frame Enabled, l - Load Sharing Enabled,
+        L - Extreme Link Status Monitoring Enabled,
+        m - MACLearning Enabled, M - Multicast Flooding Enabled,
+        n - Ingress TOS Enabled, o - Dot1p Replacement Enabled,
+        O - Ethernet OAM Enabled, p - Load Sharing Algorithm port-based,
+        P - Software redundant port(Primary),
+        R - Software redundant port(Redundant), s - diffserv Replacement Enabled,
+        v - Vman Enabled, w - MACLearning Disabled with Forwarding,
+        x - Rx Flow Control Enabled
