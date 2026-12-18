@@ -13,15 +13,12 @@ Start
   ^\s*\s*VRF\s${VRF}\s.+;\sdefault\sRD\s${RD};\sdefault\sVPNID\s${VPN_ID}\s*$$
   ^\s*\s*Description:\s${DESCRIPTION}
   ^\s*No\sinterfaces.*\s*$$
-  ^\s*Interfaces:+s*$$ -> Interfaces
-  ^\s*Flags:\s\S+
+  ^\s*Interfaces:\s*$$ -> Interfaces
   ^\s*Export\sVPN.*\s*$$ -> Rt_Export
   ^\s*Import\sVPN.*\s*$$ -> Rt_Import
   ^\s*No\sExport.*\s*$$
   ^\s*No\sImport.*\s*$$
-  ^\s*No\simport.*\s*$$
-  ^\s*No\sexport.*\s*$$
-  ^\s*No\sglobal.*\s*$$
+  ^\s*(?:No\s+)?(?:[Ee]xport|[Ii]mport|[Gg]lobal\sexport)\sroute-map.*$$
   ^\s*VRF\slabel.*\s*$$
   ^\s*Address\sfamily.*\s*$$
   ^\s*New\sCLI\sformat.*\s*$$
@@ -29,14 +26,22 @@ Start
   ^. -> Error
 
 Interfaces
+  ^\s*VRF\s.+default\sRD\s.+;\sdefault\sVPNID\s.+$$ -> Continue.Record
+  ^\s*\s*VRF\s${VRF}\s.+;\sdefault\sRD\s${RD};\sdefault\sVPNID\s${VPN_ID}\s*$$ -> Start
   ^\s*${INTERFACES}\s*$$
   ^\s*Address\sfamily.+$$ -> Start
-  
+
 Rt_Export
+  ^\s*VRF\s.+default\sRD\s.+;\sdefault\sVPNID\s.+$$ -> Continue.Record
+  ^\s*\s*VRF\s${VRF}\s.+;\sdefault\sRD\s${RD};\sdefault\sVPNID\s${VPN_ID}\s*$$ -> Start
+  ^\s*Address\sfamily.+$$ -> Start
   ^\s*RT:${RT_EXPORT}\s*$$
-  ^\s*(Import\sVPN.*|No\simport\sroute-map)+\s*$$ -> Rt_Import
+  ^\s*Import\sVPN.*\s*$$ -> Rt_Import
+  ^\s*(?:No\s+Import\s+VPN.*|(?:No\s+)?(?:[Ii]mport|[Ee]xport|[Gg]lobal\sexport)\sroute-map.*)\s*$$ -> Start
 
 Rt_Import
+  ^\s*VRF\s.+default\sRD\s.+;\sdefault\sVPNID\s.+$$ -> Continue.Record
+  ^\s*\s*VRF\s${VRF}\s.+;\sdefault\sRD\s${RD};\sdefault\sVPNID\s${VPN_ID}\s*$$ -> Start
+  ^\s*Address\sfamily.+$$ -> Start
   ^\s*RT:${RT_IMPORT}\s*$$
-  ^\s*No\simport\sroute-map\s*$$ -> Start
-  
+  ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport|[Gg]lobal\sexport)\sroute-map.*\s*$$ -> Start
