@@ -15,7 +15,7 @@ Value GROUP (\S)
 Value HOST_MOBILITY (\S)
 
 Start
-  ^\s+Virtual\s+Master
+  ^\s+Virtual\s+Master\s*$$
   ^\s+VLAN\s+Name\s+VRID
   ^\s+${VLAN_NAME}\(${ADMIN_STATE}\)\s+${VRID}\s+${PRIORITY}\s+${VIRTUAL_IP_ADDRESS}\s+${STATE}\s+${MASTER_MAC_ADDRESS}\s+${TRACKED_PINGS}\s+${TRACKED_ROUTES}\s+${TRACKED_VLANS}\s+${PREEMPT}\s+${ADVERT_TIMER}\s+${FABRIC_ROUTING}\s+${GROUP}\s+${HOST_MOBILITY}\s*$$ -> Record
   ^\s+En-Enabled
