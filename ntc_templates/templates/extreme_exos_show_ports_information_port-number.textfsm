@@ -1,0 +1,34 @@
+Value INTERFACE (\d+(?::\d+)*)
+Value FLAGS (\S+)
+Value LINK_STATE (NotPresent|\S+)
+Value ELSM ([^\s/]+)
+Value OAM ([^\s/]+)
+Value MACSEC (\S+?)
+Value LINK_UPS (\d+)
+Value NUM_STP (\d+)
+Value NUM_VLAN (\d+)
+Value NUM_PROTO (\d+)
+Value JUMBO_SIZE (\d+)
+Value QOS_PROFILE (\S+)
+Value LOAD_MASTER (.*?)
+
+Start
+  ^\s*ELSM/\s*$$
+  ^\s*Port\s+Flags\s+Link\s+ELSM\s+Link\s+Num\s+Num\s+Num\s+Jumbo\s+QOS\s+Load\s*$$
+  ^\s*Port\s+Flags\s+Link\s+OAM/\s+Link\s+Num\s+Num\s+Num\s+Jumbo\s+QOS\s+Load\s*$$
+  ^\s+State\s+/OAM\s+UPS\s+STP\s+VLAN\s+Proto\s+Size\s+profile\s+Master\s*$$
+  ^\s+State\s+MACsec\s+UPS\s+STP\s+VLAN\s+Proto\s+Size\s+profile\s+Master\s*$$
+  ^\s*===+\s*$$ -> Ports
+  ^\s*$$
+  ^. -> Error
+
+Ports
+  # INTERFACE is always a port number (1, 1:1 on a stack, or a lane such as 51:2 or 1:51:2),
+  # never the port display string. The MACsec column is only present on newer EXOS, and
+  # can run into the Link UPS count with no space between them (e.g. "- / -/ -5415").
+  # A NotPresent state can also run into the ELSM column (e.g. "NotPresent- / -/ -"),
+  # as it does for stacking ports.
+  ^${INTERFACE}\s+${FLAGS}\s+${LINK_STATE}\s*${ELSM}\s*/\s*${OAM}(?:\s*/\s*${MACSEC})?\s*${LINK_UPS}\s+${NUM_STP}\s+${NUM_VLAN}\s+${NUM_PROTO}\s+${JUMBO_SIZE}\s+${QOS_PROFILE}(?:\s+${LOAD_MASTER})?\s*$$ -> Record
+  ^\s*===+\s*$$ -> EOF
+  ^\s*$$
+  ^. -> Error
