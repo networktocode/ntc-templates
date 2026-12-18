@@ -1,0 +1,37 @@
+VRF VRF_A (VRF Id = 1); default RD 65000:10; default VPNID <not set>
+  New CLI format, supports multiple address-families
+  Flags: 0x180C
+  Interfaces: 
+    Gi0/0
+Address family ipv4 unicast (Table ID = 0x1):
+  Flags: 0x0
+  Export VPN route-target communities
+    RT:65000:10
+  No Import VPN route-target communities
+  No import route-map
+  No export route-map
+
+VRF VRF_B (VRF Id = 2); default RD 65000:20; default VPNID <not set>
+  New CLI format, supports multiple address-families
+  Flags: 0x180C
+  Interfaces:
+    Gi0/1
+Address family ipv4 unicast (Table ID = 0x2):
+  Flags: 0x0
+  Export VPN route-target communities
+    RT:65000:20
+  Import VPN route-target communities
+    RT:65000:20
+  Import route-map: RM-IMPORT-FILTER
+  No export route-map
+
+VRF VRF_C (VRF Id = 3); default RD 65000:30; default VPNID <not set>
+  New CLI format, supports multiple address-families
+  Flags: 0x180C
+  No interfaces
+Address family ipv4 unicast (Table ID = 0x3):
+  Flags: 0x0
+  No Export VPN route-target communities
+  No Import VPN route-target communities
+  Import route-map: RM-IMPORT-ONLY
+  No export route-map
