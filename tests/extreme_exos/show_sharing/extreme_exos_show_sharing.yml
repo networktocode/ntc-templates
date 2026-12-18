@@ -8,6 +8,7 @@ parsed_sample:
       - "-"
     config_master: "1"
     current_master: ""
+    flags: ""
     ld_share_algorithm:
       - "L3_L4"
       - "L3_L4"
@@ -28,12 +29,14 @@ parsed_sample:
       - "1"
       - "7"
       - "0"
+    min_active: ""
   - agg_control: "LACP"
     agg_mbr:
       - "-"
       - "-"
     config_master: "29"
     current_master: ""
+    flags: ""
     ld_share_algorithm:
       - "L3_L4"
       - "L3_L4"
@@ -46,12 +49,14 @@ parsed_sample:
     link_up_transitions:
       - "12"
       - "7"
+    min_active: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
       - "Y"
     config_master: "33"
     current_master: "33"
+    flags: ""
     ld_share_algorithm:
       - "L2"
       - "L2"
@@ -64,12 +69,14 @@ parsed_sample:
     link_up_transitions:
       - "2"
       - "1"
+    min_active: ""
   - agg_control: "LACP"
     agg_mbr:
       - "-"
       - "-"
     config_master: "38"
     current_master: ""
+    flags: ""
     ld_share_algorithm:
       - "L3_L4"
       - "L3_L4"
@@ -82,3 +89,4 @@ parsed_sample:
     link_up_transitions:
       - "0"
       - "0"
+    min_active: ""
