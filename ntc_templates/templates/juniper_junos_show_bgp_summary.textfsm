@@ -1,12 +1,12 @@
-Value Required PEER_IP ([0-9a-f:\.]+)
-Value Required PEER_AS (\d+)
-Value IN_PKT (\d+)
-Value OUT_PKT (\d+)
-Value OUT_Q (\d+)
-Value FLAPS (\d+)
-Value LAST_FLAP (\S+)
-Value UP_DOWN (\S+)
-Value STATE (\S+)
+Value Filldown,Required PEER_IP ([0-9a-f:\.]+)
+Value Filldown,Required PEER_AS (\d+(?:\.\d+)?)
+Value Filldown IN_PKT (\d+)
+Value Filldown OUT_PKT (\d+)
+Value Filldown OUT_Q (\d+)
+Value Filldown FLAPS (\d+)
+Value Filldown LAST_FLAP (\S+)
+Value Filldown UP_DOWN (\S+)
+Value Filldown STATE (\S+)
 Value INTERFACE (\S+)
 Value ACTIVE (\d+)
 Value RECEIVED (\d+)
@@ -18,7 +18,25 @@ Start
   ^\s+. -> Error
 
 BGP
-  ^Peer\s+AS\s+InPkt\s+OutPkt\s+OutQ\s+Flaps\s+Last\s+Up\/Down\s+State\|#Active\/Received\/Accepted\/Damped...$$
-  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${STATE} 
-  ^\s+${INTERFACE}:\s+${ACTIVE}\/${RECEIVED}\/${ACCEPTED}\/${DAMPED} -> Record
+  ^Peer\s+AS\s+InPkt\s+OutPkt\s+OutQ\s+Flaps\s+Last\s+Up\/Do?wn\s+State\|#Active\/Received\/Accepted\/Damped...$$
+  ^[0-9a-f:\.]+\s+ -> Continue.Clearall
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
+  ^\s+. -> Error
+
+PeerPending
+  ^[0-9a-f:\.]+\s+ -> Continue.Record
+  ^[0-9a-f:\.]+\s+ -> Continue.Clearall
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
+  ^\s+${INTERFACE}:\s+${ACTIVE}\/${RECEIVED}\/${ACCEPTED}\/${DAMPED} -> PeerHasRib
+  ^\s+. -> Error
+
+PeerHasRib
+  ^[0-9a-f:\.]+\s+ -> Continue.Record
+  ^[0-9a-f:\.]+\s+ -> Continue.Clearall
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
+  ^\s+\S+:\s+\d+\/\d+\/\d+\/\d+ -> Continue.Record
+  ^\s+${INTERFACE}:\s+${ACTIVE}\/${RECEIVED}\/${ACCEPTED}\/${DAMPED} -> PeerHasRib
   ^\s+. -> Error
