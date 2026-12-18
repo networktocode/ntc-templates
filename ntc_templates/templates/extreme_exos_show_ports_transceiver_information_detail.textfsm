@@ -1,12 +1,12 @@
 Value Required INTERFACE (\d+(?::\d+)?)
 Value MESSAGE (DDMI is not supported on this port|Transceiver is not present on this port)
-Value MEDIA_TYPE (.+?)
-Value SKU (.+?)
-Value VENDOR_NAME (.+?)
+Value MEDIA_TYPE (\S.*\S)
+Value SKU (\S.*\S)
+Value VENDOR_NAME (\S.*\S)
 Value VENDOR_DATE (\S+)
 Value VENDOR_REVISION (\S+)
 Value PART_NUMBER (\S+)
-Value SERIAL_NUMBER (\S+)
+Value SERIAL (\S+)
 Value POWER_UP_COUNTER (\S+)
 Value WAVELENGTH (\S+)
 
@@ -19,17 +19,18 @@ Start
   ^\s+Vendor\s+Date\s+:\s+${VENDOR_DATE}\s*$$
   ^\s+Vendor\s+Revision\s+:\s+${VENDOR_REVISION}\s*$$
   ^\s+Part\s+Number\s+:\s+${PART_NUMBER}\s*$$
-  ^\s+Serial\s+Number\s+:\s+${SERIAL_NUMBER}\s*$$
+  ^\s+Serial\s+Number\s+:\s+${SERIAL}\s*$$
   ^\s+Power\s+Up\s+Counter\s+:\s+${POWER_UP_COUNTER}\s*$$
   ^\s+Wavelength\s+:\s+${WAVELENGTH}(?:\s+nm)?\s*$$
-  # Diagnostic (DDM) values and thresholds are not captured
-  ^\s+(Temp|Voltage|Tx\s+Power|Rx\s+Power|Tx\s+Bias\s+Current)\s+.*:\s+\S+\s+Status\s+:
-  ^\s+Low\s+(Warn|Alarm)\s+Threshold\s+:
-  ^\s+Tx\s+DDM\s+:
-  ^\s+Rx\s+DDM\s+:
-  ^===+
-  ^\s+N/A\s+-\s+parameter
-  ^\s+-inf\s+-\s+negative
+  # Diagnostic (DDM) values and thresholds are not captured. Status can be two words (e.g. "Low Alarm").
+  ^\s+(?:Temp\s+\(Celsius\)|Voltage\s+AUX-1/Vcc\s+\(Volts\)|Tx\s+Power\s+\(dBm\)|Rx\s+Power\s+\(dBm\)|Tx\s+Bias\s+Current\s+\(mA\))\s+:\s+\S+\s+Status\s+:\s+\S.*$$
+  ^\s+Low\s+Warn\s+Threshold\s+:\s+\S+\s+High\s+Warn\s+Threshold\s+:\s+\S+\s*$$
+  ^\s+Low\s+Alarm\s+Threshold\s+:\s+\S+\s+High\s+Alarm\s+Threshold\s+:\s+\S+\s*$$
+  ^\s+Tx\s+DDM\s+:\s+\S+\s+Tx\s+DDM\s+Last\s+Gasp\s+:\s+\S+\s*$$
+  ^\s+Rx\s+DDM\s+:\s+\S+\s+Rx\s+DDM\s+Last\s+Gasp\s+:\s+\S+\s*$$
+  ^===+\s*$$
+  ^\s+N/A\s+-\s+parameter\s+not\s+applicable\s+to\s+transceiver\s+connected\s+to\s+the\s+port\s*$$
+  ^\s+-inf\s+-\s+negative\s+infinity,\s+parameter\s+not\s+defined\s*$$
   ^\s+${MESSAGE}\s*$$
   ^\s*$$
   ^. -> Error
