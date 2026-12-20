@@ -46,9 +46,9 @@ Start
   # "802.1Q Tag" a VLAN carried tagged. NetLogin MAC-based VLANs print the tag as
   # "Internal Tag = <vid>(MAC-Based)". VLAN_ID above is only the optional
   # "Port-specific VLAN ID" sub-line.
-  ^\s*Name:\s+\S+,\s+Internal\s+Tag\s+=\s+${UNTAGGED_VLAN_ID}(?:\(MAC-Based\))?,\s+MAC-limit\s+=\s+\S+,\s+Virtual\s+router:\s+\S+\s*$$
-  ^\s*Name:\s+\S+,\s+802\.1Q\s+Tag\s+=\s+${TAGGED_VLAN_ID},\s+MAC-limit\s+=\s+\S+,\s+Virtual\s+router:\s+\S+\s*$$
-  ^\s*Name:.*,?
+  ^\s+Name:\s+\S+,\s+Internal\s+Tag\s+=\s+${UNTAGGED_VLAN_ID}
+  ^\s+Name:\s+\S+,\s+802\.1Q\s+Tag\s+=\s+${TAGGED_VLAN_ID}
+  ^\s+Name:
   ^\s*\S+\s*Tag=\S+\s+Mode=\S+\s+State=\S+\s*$$
   ^\s*(Protocol|Trunking|Members|EDP|ELSM|Learning|Jumbo):
   ^\s*Multi-switch\s+LAG:\s+(?:MLAG\s+port\s+\(MLAG\s+Id:\s+\d+\)|Inter-Switch\s+Connection\s+Port)\s*$$
