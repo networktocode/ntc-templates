@@ -37,8 +37,7 @@ Start
   ^\s*Admin\s+state:\s+\S+\s*$$
   # "Active, 1Gbps, full-duplex", "Ready", "Ready (local fault)", "Not present".
   ^\s*Link\s+State:\s+${LINK_STATE}(,\s+${LINK_SPEED},\s+${LINK_DUPLEX})?\s*$$
-  ^\s*Jumbo:\s+${JUMBO},\s+MTU=\s*${MTU}\s*$$
-  ^\s*Jumbo:\s+${JUMBO}\s*$$
+  ^\s*Jumbo:\s+${JUMBO}(,\s+MTU=\s*${MTU})?\s*$$
   ^\s*Link\s+Ups:\s*${LINK_UPS_NUM}\s+Last:\s*${LINK_UPS_LAST}\s*$$
   ^\s*Link\s+Downs:\s*${LINK_DOWNS_NUM}\s+Last:\s*${LINK_DOWNS_LAST}\s*$$
   ^.*VLAN\s+ID:\s*${VLAN_ID}\s*$$
