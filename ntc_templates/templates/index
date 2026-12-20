@@ -636,10 +636,9 @@ ericsson_ipos_show_isis_adjacency.textfsm, .*, ericsson_ipos, sh[[ow]] isis adja
 ericsson_ipos_show_version.textfsm, .*, ericsson_ipos, sh[[ow]] ver[[sion]]
 ericsson_ipos_show_arp.textfsm, .*, ericsson_ipos, sh[[ow]] ar[[p]]
 
-extreme_exos_show_ports_information_port-number.textfsm, .*, extreme_exos, sh[[ow]] por[[ts]] in[[formation]] po[[rt-number]]
 extreme_exos_show_ports_information_detail.textfsm, .*, extreme_exos, sh[[ow]] por[[ts]] in[[formation]] d[[etail]]
 extreme_exos_show_ports_description.textfsm, .*, extreme_exos, sh[[ow]] por[[ts]] d[[escription]]
-extreme_exos_show_ports_information.textfsm, .*, extreme_exos, sh[[ow]] por[[ts]] in[[formation]]
+extreme_exos_show_ports_information.textfsm, .*, extreme_exos, sh[[ow]] por[[ts]] in[[formation]]( po[[rt-number]])?
 extreme_exos_show_vlan_description.textfsm, .*, extreme_exos, sh[[ow]] vl[[an]] de[[scription]]
 extreme_exos_show_lldp_neighbors.textfsm, .*, extreme_exos, sh[[ow]] ll[[dp]] n[[eighbors]]
 extreme_exos_show_ipconfig.textfsm, .*, extreme_exos, sh[[ow]] ipc[[onfig]]
