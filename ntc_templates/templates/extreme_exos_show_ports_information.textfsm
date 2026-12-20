@@ -1,8 +1,8 @@
 Value INTERFACE (\d+(?::\d+)*)
 Value FLAGS (\S+)
-Value LINK_STATE (\S+)
+Value LINK_STATE (NotPresent|\S+)
 Value ELSM (\S+)
-Value OAM (\S+)
+Value OAM ((?:-|\S+?(?=\s|\/)))
 Value LINK_UPS (\d+)
 Value NUM_STP (\d+)
 Value NUM_VLAN (\d+)
@@ -23,8 +23,7 @@ Start
   ^. -> Error
 
 Ports
-  ^\s*${INTERFACE}\s+${FLAGS}\s+${LINK_STATE}\s+${ELSM}\s*/\s*${OAM}\s+${LINK_UPS}\s+${NUM_STP}\s+${NUM_VLAN}\s+${NUM_PROTO}\s+${JUMBO_SIZE}\s+${QOS_PROFILE}(?:\s+${LOAD_MASTER})?\s*$$ -> Record
-  ^${INTERFACE}\s+${FLAGS}\s+${LINK_STATE}\s*${ELSM}\s*/\s*${OAM}(?:\s*/\s*${MACSEC})?\s*${LINK_UPS}\s+${NUM_STP}\s+${NUM_VLAN}\s+${NUM_PROTO}\s+${JUMBO_SIZE}\s+${QOS_PROFILE}(?:\s+${LOAD_MASTER})?\s*$$ -> Record
+  ^\s*${INTERFACE}\s+${FLAGS}\s+${LINK_STATE}\s*${ELSM}\s*/\s*${OAM}(?:\s*/\s*${MACSEC})?\s*${LINK_UPS}\s+${NUM_STP}\s+${NUM_VLAN}\s+${NUM_PROTO}\s+${JUMBO_SIZE}\s+${QOS_PROFILE}(?:\s+${LOAD_MASTER})?\s*$$ -> Record
   ^\s*=+\s*$$ -> EOF
   ^\s*$$
   ^. -> Error
