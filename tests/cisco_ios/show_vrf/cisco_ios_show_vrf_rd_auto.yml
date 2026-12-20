@@ -1,0 +1,19 @@
+---
+parsed_sample:
+  - default_rd: "<not set>"
+    interfaces:
+      - "Gi0/0"
+    name: "Mgmt-vrf"
+    protocols: "ipv4,ipv6"
+  - default_rd: "10.108.0.1:1"
+    interfaces:
+      - "Vl42"
+      - "Vl220"
+      - "Vl221"
+    name: "retail-east"
+    protocols: "ipv4"
+  - default_rd: "65000:20"
+    interfaces:
+      - "Vl50"
+    name: "retail-west"
+    protocols: "ipv4"
