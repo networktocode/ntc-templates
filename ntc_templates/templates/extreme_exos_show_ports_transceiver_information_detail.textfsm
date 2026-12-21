@@ -1,5 +1,5 @@
 Value Required INTERFACE (\d+(?::\d+)*)
-Value MESSAGE (DDMI is not supported on this port|Transceiver is not present on this port)
+Value MESSAGE ((DDMI is not supported|Transceiver is not present) on this port)
 Value MEDIA_TYPE (\S.*\S)
 Value SKU (\S.*\S)
 Value VENDOR_NAME (\S.*\S)
