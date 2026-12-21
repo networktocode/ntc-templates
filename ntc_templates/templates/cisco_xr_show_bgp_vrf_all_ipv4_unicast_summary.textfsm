@@ -18,6 +18,6 @@ Start
   ^BGP\s+Route\s+Distinguisher:\s+${RD}
   ^.*,\s+local\s+AS\s+number\s+${LOCAL_AS_NUMBER}
   ^Neighbor\s+Spk\s+AS\s+MsgRcvd\s+MsgSent\s+TblVer\s+InQ\s+OutQ\s+Up/Down\s+St/PfxRcd\s*$$
-  ^${BGP_NEIGHBOR} -> Continue
+  ^${BGP_NEIGHBOR}\s*$$ -> Continue
   ^(?:${BGP_NEIGHBOR})?\s+${SPK}\s+${NEIGHBOR_AS}\s+${MESSAGES_RECEIVED}\s+${MESSAGES_SENT}\s+${TABLE_VERSION}\s+${INPUT_QUEUE}\s+${OUTPUT_QUEUE}\s+${UP_DOWN}\s+${STATE_OR_PREFIXES_RECEIVED}\s*$$ -> Continue
   ^VRF: -> Record
