@@ -15,6 +15,7 @@ parsed_sample:
     link_up_transitions:
       - "0"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -35,6 +36,7 @@ parsed_sample:
       - "0"
       - "0"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -50,6 +52,7 @@ parsed_sample:
     link_up_transitions:
       - "2"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -65,6 +68,7 @@ parsed_sample:
     link_up_transitions:
       - "0"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -80,6 +84,7 @@ parsed_sample:
     link_up_transitions:
       - "0"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -95,6 +100,7 @@ parsed_sample:
     link_up_transitions:
       - "1"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -110,6 +116,7 @@ parsed_sample:
     link_up_transitions:
       - "1"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -125,6 +132,7 @@ parsed_sample:
     link_up_transitions:
       - "2"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -145,6 +153,7 @@ parsed_sample:
       - "0"
       - "0"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -165,6 +174,7 @@ parsed_sample:
       - "1"
       - "1"
     min_active: "1"
+    min_active_down: ""
   - agg_control: "LACP"
     agg_mbr:
       - "Y"
@@ -185,3 +195,4 @@ parsed_sample:
       - "0"
       - "0"
     min_active: "1"
+    min_active_down: ""
