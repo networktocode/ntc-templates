@@ -15,6 +15,7 @@ Value List SPK (\d+)
 
 Start
   ^BGP\s+VRF\s+${VRF},\s+state:\s+${STATE}
+  ^BGP\s+table\s+state:\s+${STATE}
   ^BGP\s+Route\s+Distinguisher:\s+${RD}
   ^.*,\s+local\s+AS\s+number\s+${LOCAL_AS_NUMBER}
   ^Neighbor\s+Spk\s+AS\s+MsgRcvd\s+MsgSent\s+TblVer\s+InQ\s+OutQ\s+Up/Down\s+St/PfxRcd\s*$$
