@@ -1,8 +1,8 @@
 Value INTERFACE ([^\s>]+)
 Value FLAGS (\S+)
 Value LINK_STATE (NotPresent|\S+)
-Value ELSM ([^\s/]+)
-Value OAM ([^\s/]+)
+Value ELSM (\S+)
+Value OAM ((?:-|\S+?(?=\s|\/)))
 Value MACSEC (\S+?)
 Value LINK_UPS (\d+)
 Value NUM_STP (\d+)
@@ -18,7 +18,7 @@ Start
   ^\s*Port\s+Flags\s+Link\s+OAM/\s+Link\s+Num\s+Num\s+Num\s+Jumbo\s+QOS\s+Load\s*$$
   ^\s+State\s+/OAM\s+UPS\s+STP\s+VLAN\s+Proto\s+Size\s+profile\s+Master\s*$$
   ^\s+State\s+MACsec\s+UPS\s+STP\s+VLAN\s+Proto\s+Size\s+profile\s+Master\s*$$
-  ^(\s*=+)+\s*$$ -> Ports
+  ^(\s*===+)+\s*$$ -> Ports
   ^\s*$$
   ^. -> Error
 
@@ -29,7 +29,7 @@ Ports
   # is only present on newer EXOS, and can run into the Link UPS count with no
   # space between them (e.g. "- / -/ -5415"). A NotPresent state can also run into
   # the ELSM column (e.g. "NotPresent- / -/ -"), as it does for stacking ports.
-  ^${INTERFACE}>?\s+${FLAGS}\s+${LINK_STATE}\s*${ELSM}\s*/\s*${OAM}(?:\s*/\s*${MACSEC})?\s*${LINK_UPS}\s+${NUM_STP}\s+${NUM_VLAN}\s+${NUM_PROTO}\s+${JUMBO_SIZE}\s+${QOS_PROFILE}(?:\s+${LOAD_MASTER})?\s*$$ -> Record
+  ^\s*${INTERFACE}>?\s+${FLAGS}\s+${LINK_STATE}\s*${ELSM}\s*/\s*${OAM}(?:\s*/\s*${MACSEC})?\s*${LINK_UPS}\s+${NUM_STP}\s+${NUM_VLAN}\s+${NUM_PROTO}\s+${JUMBO_SIZE}\s+${QOS_PROFILE}(?:\s+${LOAD_MASTER})?\s*$$ -> Record
   ^\s*=+\s*$$ -> EOF
   ^\s*$$
   ^. -> Error

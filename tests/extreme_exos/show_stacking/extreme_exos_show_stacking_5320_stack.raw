@@ -1,0 +1,10 @@
+Stack Topology is a Ring
+Active Topology is a Ring
+Node MAC Address    Slot  Stack State  Role     Flags
+------------------  ----  -----------  -------  ---
+*e0:a1:29:00:00:01  1     Active       Master   CA-
+ 40:3f:43:00:00:02  2     Active       Backup   CA-
+ e4:fd:8c:00:00:03  3     Active       Standby  CA-
+* - Indicates this node
+Flags:  (C) Candidate for this active topology, (A) Active Node
+        (O) node may be in Other active topology
