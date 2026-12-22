@@ -1,0 +1,18 @@
+Load Sharing Monitor
+Config    Current Agg     Min    Ld Share  Flags Ld Share  Agg Link  Link Up
+Master    Master  Control Active Algorithm       Group     Mbr State Transitions
+================================================================================
+    45            Static     1    L2        A     45        -     R       0
+                                  L2              46        -     R       0
+    47            Static    <2    L2        A     47        -     R       0
+                                  L2              48        -     R       0
+================================================================================
+Link State: A-Active, D-Disabled, R-Ready, NP-Port not present, L-Loopback
+Minimum Active: (<) Group is down. # active links less than configured minimum
+Load Sharing Algorithm: (L2) Layer 2 address based, (L3) Layer 3 address based
+                        (L3_L4) Layer 3 address and Layer 4 port based
+Distribution Mode Flags:
+        A - All: Distribute to all members
+        L - Local Slot: Distribute to members local to ingress slot
+        P - Port Lists: Distribute to per-slot configurable subset of members
+Number of load sharing trunks: 2
