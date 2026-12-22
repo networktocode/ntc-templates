@@ -30,6 +30,6 @@ Ports
   # space between them (e.g. "- / -/ -5415"). A NotPresent state can also run into
   # the ELSM column (e.g. "NotPresent- / -/ -"), as it does for stacking ports.
   ^\s*${INTERFACE}>?\s+${FLAGS}\s+${LINK_STATE}\s*${ELSM}\s*/\s*${OAM}(?:\s*/\s*${MACSEC})?\s*${LINK_UPS}\s+${NUM_STP}\s+${NUM_VLAN}\s+${NUM_PROTO}\s+${JUMBO_SIZE}\s+${QOS_PROFILE}(?:\s+${LOAD_MASTER})?\s*$$ -> Record
-  ^\s*=+\s*$$ -> EOF
+  ^\s*===+\s*$$ -> EOF
   ^\s*$$
   ^. -> Error
