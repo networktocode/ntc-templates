@@ -50,7 +50,7 @@ Start
   ^. -> Error
 
 Peers
-  ^${NEIGHBOR}$$
+  ^${NEIGHBOR}(\(D\))?$$
   ^${DESCRIPTION}
   ^\s+${NEIGHBOR_AS}\s+${PKT_RCVD}\s+${INQ}\s+${UP_DOWN}\s+${STATE}
   ^\s+${PKT_SENT}\s+${OUTQ}.* -> Record
