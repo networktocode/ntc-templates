@@ -1,20 +1,20 @@
 ---
 parsed_sample:
   - interface: "1/1/1"
-    link_status: down
-    link_admin: up
-    link_state_info: Waiting for link
+    link_status: "down"
+    link_admin: "up"
+    link_state_info: "Waiting for link"
     link_transitions: "0"
-    interface_desc: SWC3/4 TRK 1/1/1-LAG48
-    hw_type: Ethernet
+    interface_desc: "SWC3/4 TRK 1/1/1-LAG48"
+    hw_type: "Ethernet"
     mac_address: "d8:b1:de:a0:1d:bd"
     hw_port: "2"
     mtu: "1500"
     if_type: "10G-SmartRate"
     ip_address: ""
     secondary_ip_address: []
-    duplex: Full
-    qos_trust: dscp
+    duplex: "Full"
+    qos_trust: "dscp"
     speed: "0 Mb/s"
     auto_neg: "on"
     flow_control: "off"
@@ -41,6 +41,6 @@ parsed_sample:
     tx_errors: "0"
     tx_dropped: "0"
     tx_filtered: ""
-    tx_crc_fcs: n/a
+    tx_crc_fcs: "n/a"
     tx_collision: "0"
     vrf: ""
