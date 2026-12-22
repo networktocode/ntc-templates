@@ -36,7 +36,7 @@ SharingTable
   # EXOS 16.x: "Distribution Mode Flags:", and the flag lines have no trailing comma.
   ^\s*(?:Distribution\s+Mode\s+)?Flags:\s*$$
   ^\s+A\s+-\s+All:\s+Distribute\s+to\s+all\s+members,?\s*$$
-  ^\s+d\s+-\s+Dynamically\s+created\s+shared\s+port,\s*$$
+  ^\s+d\s+-\s+Dynamically\s+created\s+shared\s+port,?\s*$$
   ^\s+L\s+-\s+Local\s+Slot:\s+Distribute\s+to\s+members\s+local\s+to\s+ingress\s+slot,?\s*$$
   ^\s+P\s+-\s+Port\s+Lists:\s+Distribute\s+to\s+per-slot\s+configurable\s+subset\s+of\s+members,?\s*$$
   ^\s+R\s+-\s+Resilient\s+Hashing\s+enabled\.\s*$$
