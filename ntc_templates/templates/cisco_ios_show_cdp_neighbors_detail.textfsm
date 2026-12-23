@@ -28,7 +28,7 @@ Value PEER_MAC (\S+\.\S+\.\S+)
 Value UNIDIRECTIONAL_MODE (\S+)
 
 Start
-   # Nexus Neighbor provides Serial Number
+  # Nexus Neighbor provides Serial Number
   ^Device\s+ID\s*:\s*${NEIGHBOR_NAME}\s*\(${SERIAL}\)\s*$$
   ^Device\s+ID\s*:\s*${NEIGHBOR_NAME}\s*$$
   ^Entry\s+address\(es\)\s*:\s*$$ -> ParseIP
