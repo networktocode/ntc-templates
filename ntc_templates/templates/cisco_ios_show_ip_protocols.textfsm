@@ -129,7 +129,6 @@ Passive
   ^\s{4}Gateway\s+Distance\s+Last Update\s*$$
   ^. -> Error
 
-
 Neighbors
   ^Routing Protocol is -> Continue.Record
   ^Routing Protocol is "${PROTOCOL}(?: ${PROCESS_ID})?" -> Protocol
