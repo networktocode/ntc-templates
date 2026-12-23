@@ -1,6 +1,6 @@
 Value Required NEIGHBOR_NAME (\S+)
 Value MGMT_ADDRESS (\d+\.\d+\.\d+\.\d+|\w+\.\w+\.\w+)
-Value List INTERFACE_IPV6 ([0-9a-fA-F:]+)
+Value List IPV6_ADDRESSES ([0-9a-fA-F:]+)
 Value MGMT_IP_ADDRESS (\d+\.\d+\.\d+\.\d+)
 Value PLATFORM (.*)
 Value NEIGHBOR_INTERFACE (.*)
@@ -66,7 +66,7 @@ Start
 ParseIP
   # Parse Management IP - unfortunately no clear separator with the rest of the record
   ^\s*IP address:\s*${MGMT_ADDRESS}\s*$$
-  ^\s*IPv6 address:\s*${INTERFACE_IPV6}\s*\(.*\)\s*$$
+  ^\s*IPv6 address:\s*${IPV6_ADDRESSES}\s*\(.*\)\s*$$
   ^\s*Platform\s*:\s*${PLATFORM}\s*,\s*Capabilities\s*:\s*${CAPABILITIES}\s*$$ -> Start
   ^. -> Error
 

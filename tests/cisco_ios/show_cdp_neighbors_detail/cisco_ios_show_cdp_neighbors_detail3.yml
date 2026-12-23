@@ -5,7 +5,7 @@ parsed_sample:
     duplex: "full"
     duplex_mismatch: ""
     holdtime: "136"
-    interface_ipv6: []
+    ipv6_addresses: []
     local_interface: "GigabitEthernet3/1"
     mgmt_address: "10.3.1.217"
     mgmt_ip_address: "10.3.1.217"
@@ -36,7 +36,7 @@ parsed_sample:
     duplex: "full"
     duplex_mismatch: ""
     holdtime: "136"
-    interface_ipv6: []
+    ipv6_addresses: []
     local_interface: "GigabitEthernet1/1"
     mgmt_address: "10.33.1.217"
     mgmt_ip_address: "10.33.1.217"
@@ -67,7 +67,7 @@ parsed_sample:
     duplex: "full"
     duplex_mismatch: ""
     holdtime: "134"
-    interface_ipv6: []
+    ipv6_addresses: []
     local_interface: "GigabitEthernet1/2"
     mgmt_address: "10.33.1.233"
     mgmt_ip_address: "10.33.1.233"
@@ -98,7 +98,7 @@ parsed_sample:
     duplex: "full"
     duplex_mismatch: ""
     holdtime: "126"
-    interface_ipv6: []
+    ipv6_addresses: []
     local_interface: "GigabitEthernet3/2"
     mgmt_address: "10.33.1.249"
     mgmt_ip_address: "10.33.1.249"
@@ -129,7 +129,7 @@ parsed_sample:
     duplex: "full"
     duplex_mismatch: ""
     holdtime: "163"
-    interface_ipv6: []
+    ipv6_addresses: []
     local_interface: "GigabitEthernet3/6"
     mgmt_address: "10.33.175.5"
     mgmt_ip_address: ""
@@ -160,7 +160,7 @@ parsed_sample:
     duplex: "full"
     duplex_mismatch: "Mismatch"
     holdtime: "143"
-    interface_ipv6:
+    ipv6_addresses:
       - "FE80::FAE5:4303:E35:B992"
     local_interface: "GigabitEthernet1/0/41"
     mgmt_address: "10.12.218.109"
@@ -191,7 +191,7 @@ parsed_sample:
     duplex: "full"
     duplex_mismatch: ""
     holdtime: "149"
-    interface_ipv6:
+    ipv6_addresses:
       - "FE80::A23D:6FFF:FEB0:1588"
     local_interface: "TenGigabitEthernet1/0/41"
     mgmt_address: "10.12.135.29"
@@ -222,7 +222,7 @@ parsed_sample:
     duplex: ""
     duplex_mismatch: ""
     holdtime: "96"
-    interface_ipv6: []
+    ipv6_addresses: []
     local_interface: "GigabitEthernet1/0/11"
     mgmt_address: "10.22.14.28"
     mgmt_ip_address: ""
@@ -250,7 +250,7 @@ parsed_sample:
     duplex: "full"
     duplex_mismatch: ""
     holdtime: "132"
-    interface_ipv6: []
+    ipv6_addresses: []
     local_interface: "GigabitEthernet1/0/5"
     mgmt_address: ""
     mgmt_ip_address: ""
