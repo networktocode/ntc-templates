@@ -29,44 +29,44 @@ Value UNIDIRECTIONAL_MODE (\S+)
 
 Start
    # Nexus Neighbor provides Serial Number
-  ^Device ID\s*:\s*${NEIGHBOR_NAME}\s*\(${SERIAL}\)\s*$$
-  ^Device ID\s*:\s*${NEIGHBOR_NAME}\s*$$
-  ^Entry address\(es\)\s*:\s*$$ -> ParseIP
+  ^Device\s+ID\s*:\s*${NEIGHBOR_NAME}\s*\(${SERIAL}\)\s*$$
+  ^Device\s+ID\s*:\s*${NEIGHBOR_NAME}\s*$$
+  ^Entry\s+address\(es\)\s*:\s*$$ -> ParseIP
   ^\s*Platform\s*:\s*${PLATFORM}\s*,\s*Capabilities\s*:\s*${CAPABILITIES}\s*$$
   ^Interface:\s*${LOCAL_INTERFACE}\s*,\s*Port ID\s*\(outgoing port\)\s*:\s*${NEIGHBOR_INTERFACE}\s*$$
   # For Compatibility preserve the legacy format
   ^Version\s*:\s*$$ -> GetVersion
   # Various optional parameters
   ^advertisement\s+version\s*:\s*${CDP_VERSION}\s*$$
-  ^Peer\s*Source\s*MAC:\s*${PEER_MAC}\s*$$
-  ^VTP Management Domain\s*:\s*${VTP_DOMAIN}\s*$$
-  ^Native VLAN\s*:\s*${NATIVE_VLAN}\s*$$
+  ^Peer\s+Source\s+MAC:\s*${PEER_MAC}\s*$$
+  ^VTP\s+Management\s+Domain\s*:\s*${VTP_DOMAIN}\s*$$
+  ^Native\s+VLAN\s*:\s*${NATIVE_VLAN}\s*$$
   ^\s*Duplex\s*:\s*${DUPLEX}\s*\(\s*${DUPLEX_MISMATCH}\s*\)\s*$$
   ^\s*Duplex\s*:\s*${DUPLEX}\s*$$
-  ^Power\s*drawn:\s*${POWER_DRAWN}\s*Watts$$
+  ^Power\s+drawn:\s*${POWER_DRAWN}\s*Watts$$
   # Management Address may be different of interface - global address
-  ^Management address\(es\)\s*:\s*$$ -> ParseMgmtIP
+  ^Management\s+address\(es\)\s*:\s*$$ -> ParseMgmtIP
   # PoE information 
-  ^\s*Power\s*Available\s*TLV\s*:\s*$$ -> PwrAvail
-  ^\s*Power\s*request\s*id\s*:\s*${POWER_REQUEST_ID}\s*,\s*Power\s*management\s*id\s*:\s*${POWER_MGMT_ID}\s*$$
-  ^\s*Power\s*request\s*levels\s*are\s*:\s*${POWER_REQUEST_LEVEL}\s*$$
+  ^\s*Power\s+Available\s+TLV\s*:\s*$$ -> PwrAvail
+  ^\s*Power\s+request\s+id\s*:\s*${POWER_REQUEST_ID}\s*,\s*Power\s+management\s+id\s*:\s*${POWER_MGMT_ID}\s*$$
+  ^\s*Power\s+request\s+levels\s+are\s*:\s*${POWER_REQUEST_LEVEL}\s*$$
   ^Holdtime\s*:\s*${HOLDTIME}\s*sec
   ^Unidirectional\s*Mode\s*:\s*${UNIDIRECTIONAL_MODE}\s*$$
-  # Additionnal parameters - noise
-  ^advertisement version\s*:
+  # Additional parameters - noise
+  ^advertisement\s+version\s*:
   ^Protocol\s+Hello
   # Capture time-stamp if vty line has command time-stamping turned on
   ^Load\s+for
   ^Time\s+source\s+is
   ^-+$$ -> Record Start
   ^$$ -> Start
-  ^Total\s*cdp\s*entries\s*displayed\s*:
+  ^Total\s+cdp\s+entries\s+displayed\s*:
   ^. -> Error
 
 ParseIP
   # Parse Management IP - unfortunately no clear separator with the rest of the record
-  ^\s*IP address:\s*${MGMT_ADDRESS}\s*$$
-  ^\s*IPv6 address:\s*${IPV6_ADDRESSES}\s*\(.*\)\s*$$
+  ^\s*IP\s+address:\s*${MGMT_ADDRESS}\s*$$
+  ^\s*IPv6\s+address:\s*${IPV6_ADDRESSES}\s*\(.*\)\s*$$
   ^\s*Platform\s*:\s*${PLATFORM}\s*,\s*Capabilities\s*:\s*${CAPABILITIES}\s*$$ -> Start
   ^. -> Error
 
@@ -86,7 +86,7 @@ NewVersion
   ^. -> Error
 
 ParseMgmtIP
-  ^\s*IP address:\s*${MGMT_IP_ADDRESS}\s*$$ -> Start
+  ^\s*IP\s+address:\s*${MGMT_IP_ADDRESS}\s*$$ -> Start
   ^$$ -> Start
   ^. -> Error
 
@@ -94,5 +94,5 @@ PwrAvail
   # Optional: tolerate blank lines or unrelated lines after the header without failing.
   ^\s*$$  -> PwrAvail
   # Match the detail line (allow indentation and flexible spaces/commas).
-  ^\s*Power\s*request\s*id\s*:\s*${POWER_REQUEST_ID}\s*,\s*Power\s*management\s*id\s*:\s*${POWER_MGMT_ID}\s*,\s*Power\s*available\s*:\s*${POWER_AVAILABLE}\s*,\s*Power\s*management\s*level\s*:\s*${POWER_MGMT_LEVEL}\s*$$ -> Start
+  ^\s*Power\s+request\s+id\s*:\s*${POWER_REQUEST_ID}\s*,\s*Power\s+management\s+id\s*:\s*${POWER_MGMT_ID}\s*,\s*Power\s+available\s*:\s*${POWER_AVAILABLE}\s*,\s*Power\s+management\s+level\s*:\s*${POWER_MGMT_LEVEL}\s*$$ -> Start
   ^. -> Error
