@@ -1,82 +1,109 @@
 ---
 parsed_sample:
-  - nsf_aware: "NSF"
-    protocol: "isis"
-    process_id: ""
-    update_interval: ""
-    next_update: ""
-    invalid_after: ""
-    hold_down: ""
-    flushed_after: ""
-    filter_out_all: "not set"
-    filter_in_all: "not set"
-    router_id: ""
-    ospf_role: ""
-    ospf_areas_total: ""
-    ospf_areas_normal: ""
-    ospf_areas_stub: ""
-    ospf_areas_nssa: ""
-    eigrp_as: ""
-    eigrp_k_values: ""
-    eigrp_nsf_hold_timer: ""
-    eigrp_active_timer: ""
-    eigrp_max_hopcount: ""
-    eigrp_variance: ""
-    rip_version_control: ""
-    bgp_igp_sync: ""
+  - aggregates: []
     auto_summary: ""
-    redistributing: "isis"
-    redist_external: []
-    aggregates: []
+    bgp_igp_sync: ""
     bgp_neighbors: []
-    maximum_paths: "4"
-    routing_networks: []
-    routing_interfaces: ["Loopback0", "TwentyFiveGigE1/1/1", "TwentyFiveGigE1/1/2"]
-    passive_interfaces: []
-    source_gateway: ["10.1.2.24", "10.1.2.14", "10.1.2.15", "10.1.2.12", "10.1.2.13", "10.1.2.23", "10.1.2.20", "10.1.2.21"]
-    source_distance: ["115", "115", "115", "115", "115", "115", "115", "115"]
-    source_last_update: ["00:14:26", "00:14:26", "00:14:26", "00:14:26", "00:14:26", "00:14:26", "00:14:26", "00:14:26"]
     distance_default: "115"
-    distance_internal: ""
     distance_external: ""
+    distance_internal: ""
     distance_local: ""
-  - nsf_aware: "NSF"
-    protocol: "lisp"
-    process_id: ""
-    update_interval: ""
-    next_update: ""
-    invalid_after: ""
-    hold_down: ""
-    flushed_after: ""
-    filter_out_all: "not set"
-    filter_in_all: "not set"
-    router_id: ""
-    ospf_role: ""
-    ospf_areas_total: ""
-    ospf_areas_normal: ""
-    ospf_areas_stub: ""
-    ospf_areas_nssa: ""
+    eigrp_active_timer: ""
     eigrp_as: ""
     eigrp_k_values: ""
-    eigrp_nsf_hold_timer: ""
-    eigrp_active_timer: ""
     eigrp_max_hopcount: ""
+    eigrp_nsf_hold_timer: ""
     eigrp_variance: ""
-    rip_version_control: ""
-    bgp_igp_sync: ""
-    auto_summary: ""
-    redistributing: ""
-    redist_external: []
-    aggregates: []
-    bgp_neighbors: []
-    maximum_paths: "32"
-    routing_networks: []
-    routing_interfaces: []
+    filter_in_all: "not set"
+    filter_out_all: "not set"
+    flushed_after: ""
+    hold_down: ""
+    invalid_after: ""
+    maximum_paths: "4"
+    next_update: ""
+    nsf_aware: "NSF"
+    ospf_areas_normal: ""
+    ospf_areas_nssa: ""
+    ospf_areas_stub: ""
+    ospf_areas_total: ""
+    ospf_role: ""
     passive_interfaces: []
-    source_gateway: []
-    source_distance: []
-    source_last_update: []
+    process_id: ""
+    protocol: "isis"
+    redist_external: []
+    redistributing: "isis"
+    rip_version_control: ""
+    router_id: ""
+    routing_interfaces:
+      - "Loopback0"
+      - "TwentyFiveGigE1/1/1"
+      - "TwentyFiveGigE1/1/2"
+    routing_networks: []
+    source_distance:
+      - "115"
+      - "115"
+      - "115"
+      - "115"
+      - "115"
+      - "115"
+      - "115"
+      - "115"
+    source_gateway:
+      - "10.1.2.24"
+      - "10.1.2.14"
+      - "10.1.2.15"
+      - "10.1.2.12"
+      - "10.1.2.13"
+      - "10.1.2.23"
+      - "10.1.2.20"
+      - "10.1.2.21"
+    source_last_update:
+      - "00:14:26"
+      - "00:14:26"
+      - "00:14:26"
+      - "00:14:26"
+      - "00:14:26"
+      - "00:14:26"
+      - "00:14:26"
+      - "00:14:26"
+    update_interval: ""
+  - aggregates: []
+    auto_summary: ""
+    bgp_igp_sync: ""
+    bgp_neighbors: []
     distance_default: "10"
-    distance_internal: ""
     distance_external: ""
+    distance_internal: ""
     distance_local: ""
+    eigrp_active_timer: ""
+    eigrp_as: ""
+    eigrp_k_values: ""
+    eigrp_max_hopcount: ""
+    eigrp_nsf_hold_timer: ""
+    eigrp_variance: ""
+    filter_in_all: "not set"
+    filter_out_all: "not set"
+    flushed_after: ""
+    hold_down: ""
+    invalid_after: ""
+    maximum_paths: "32"
+    next_update: ""
+    nsf_aware: "NSF"
+    ospf_areas_normal: ""
+    ospf_areas_nssa: ""
+    ospf_areas_stub: ""
+    ospf_areas_total: ""
+    ospf_role: ""
+    passive_interfaces: []
+    process_id: ""
+    protocol: "lisp"
+    redist_external: []
+    redistributing: ""
+    rip_version_control: ""
+    router_id: ""
+    routing_interfaces: []
+    routing_networks: []
+    source_distance: []
+    source_gateway: []
+    source_last_update: []
+    update_interval: ""
