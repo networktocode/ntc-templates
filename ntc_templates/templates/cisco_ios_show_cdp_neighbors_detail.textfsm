@@ -36,7 +36,6 @@ Start
   ^Interface:\s*${LOCAL_INTERFACE}\s*,\s*Port ID\s*\(outgoing port\)\s*:\s*${NEIGHBOR_INTERFACE}\s*$$
   # For Compatibility preserve the legacy format
   ^Version\s*:\s*$$ -> GetVersion
-  ^Version\s*:\s*$$ -> NewVersion
   # Various optional parameters
   ^advertisement\s+version\s*:\s*${CDP_VERSION}\s*$$
   ^Peer\s*Source\s*MAC:\s*${PEER_MAC}\s*$$
