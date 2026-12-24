@@ -22,6 +22,7 @@ Start
   ^. -> Error "LINE NOT FOUND"
 
 EEETemplate
+  ^\s*$$
   ^Port\s+Type
   ^---+
   ^${PORT}\s+${TYPE}\s+${LINK_STATUS}\s+${ADMIN_STATUS}\s+${SPEED_STATUS}\s+${SPEED_CONFIG}\s+${FLOW_CONTROL_STATUS}\s+${FLOW_CONTROL_CONFIG}\s+${EEE_STATUS}\s+${EEE_CONFIG}\s+${POE_POWER}\s+${LINK_STATE_INFO}\s+${DESCRIPTION}\s*$$ -> Record
