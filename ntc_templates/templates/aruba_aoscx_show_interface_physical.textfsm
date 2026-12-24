@@ -10,7 +10,7 @@ Value EEE_STATUS (\S+)
 Value EEE_CONFIG (\S+)
 Value POE_POWER (\S+)
 Value LINK_STATE_INFO (.+?)
-Value DESCRIPTION (.+)
+Value DESCRIPTION ((?!.*(\d{1,3}[A-Z](-\S+)?\s+|down)).+)
 
 Start
   ^\s*$$
@@ -18,11 +18,11 @@ Start
   ^\s+Link\s+Admin
   ^Port\s+Type
   ^---+
-  ^${PORT}\s+${TYPE}\s+${LINK_STATUS}\s+${ADMIN_STATUS}\s+${SPEED_STATUS}\s+${SPEED_CONFIG}\s+${FLOW_CONTROL_STATUS}\s+${FLOW_CONTROL_CONFIG}\s+${POE_POWER}\s+${LINK_STATE_INFO}\s{2,}${DESCRIPTION}\s*$$ -> Record
+  ^${PORT}\s+${TYPE}\s+${LINK_STATUS}\s+${ADMIN_STATUS}\s+${SPEED_STATUS}\s+${SPEED_CONFIG}\s+${FLOW_CONTROL_STATUS}\s+${FLOW_CONTROL_CONFIG}\s+${POE_POWER}\s+${LINK_STATE_INFO}\s+${DESCRIPTION}\s*$$ -> Record
   ^. -> Error "LINE NOT FOUND"
 
 EEETemplate
   ^Port\s+Type
   ^---+
-  ^${PORT}\s+${TYPE}\s+${LINK_STATUS}\s+${ADMIN_STATUS}\s+${SPEED_STATUS}\s+${SPEED_CONFIG}\s+${FLOW_CONTROL_STATUS}\s+${FLOW_CONTROL_CONFIG}\s+${EEE_STATUS}\s+${EEE_CONFIG}\s+${POE_POWER}\s+${LINK_STATE_INFO}\s{2,}${DESCRIPTION}\s*$$ -> Record
+  ^${PORT}\s+${TYPE}\s+${LINK_STATUS}\s+${ADMIN_STATUS}\s+${SPEED_STATUS}\s+${SPEED_CONFIG}\s+${FLOW_CONTROL_STATUS}\s+${FLOW_CONTROL_CONFIG}\s+${EEE_STATUS}\s+${EEE_CONFIG}\s+${POE_POWER}\s+${LINK_STATE_INFO}\s+${DESCRIPTION}\s*$$ -> Record
   ^. -> Error "LINE NOT FOUND"
