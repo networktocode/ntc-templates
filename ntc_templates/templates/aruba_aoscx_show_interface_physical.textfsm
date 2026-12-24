@@ -10,7 +10,7 @@ Value EEE_STATUS (\S+)
 Value EEE_CONFIG (\S+)
 Value POE_POWER (\S+)
 Value LINK_STATE_INFO (.+?)
-Value DESCRIPTION ((?!.*(\d{1,3}[A-Z](-\S+)?\s+|down)).+)
+Value DESCRIPTION ((?!.*(\d{1,3}[A-Z](-\S+)?\s+|down)).+?)
 
 Start
   ^\s*$$
