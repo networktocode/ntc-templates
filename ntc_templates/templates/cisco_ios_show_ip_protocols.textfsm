@@ -1,0 +1,151 @@
+Value Filldown NSF_AWARE (NSF)
+Value PROTOCOL ([^\s"]+)
+Value PROCESS_ID ([^\s"]+)
+Value UPDATE_INTERVAL (\d+)
+Value NEXT_UPDATE (\d+)
+Value INVALID_AFTER (\d+)
+Value HOLD_DOWN (\d+)
+Value FLUSHED_AFTER (\d+)
+Value FILTER_OUT_ALL (\S+(?: \S+)*)
+Value FILTER_IN_ALL (\S+(?: \S+)*)
+Value ROUTER_ID (\d+\.\d+\.\d+\.\d+)
+Value OSPF_ROLE (.+ router)
+Value OSPF_AREAS_TOTAL (\d+)
+Value OSPF_AREAS_NORMAL (\d+)
+Value OSPF_AREAS_STUB (\d+)
+Value OSPF_AREAS_NSSA (\d+)
+Value EIGRP_AS (\d+)
+Value EIGRP_K_VALUES (K1=\S.*?)
+Value EIGRP_NSF_HOLD_TIMER (\d+)
+Value EIGRP_ACTIVE_TIMER (\S+(?: \S+)*)
+Value EIGRP_MAX_HOPCOUNT (\d+)
+Value EIGRP_VARIANCE (\d+)
+Value RIP_VERSION_CONTROL (\S+(?: \S+)*)
+Value BGP_IGP_SYNC (\S+)
+Value AUTO_SUMMARY (\S.*?)
+Value REDISTRIBUTING (\S.*?)
+Value List REDIST_EXTERNAL (connected|static|rip|odr|mobile|(?:ospf|eigrp|bgp|isis)(?: [^\s,]+)?)
+Value List AGGREGATES (\d+\.\d+\.\d+\.\d+/\d+(?:\s+\S.*?)?)
+Value List BGP_NEIGHBORS (\d+\.\d+\.\d+\.\d+)
+Value MAXIMUM_PATHS (\d+)
+Value List ROUTING_NETWORKS (\d+\.\d+\.\d+\.\d+(?:/\d+)?(?:\s+\d+\.\d+\.\d+\.\d+)?(?:\s+area\s+\S+)?)
+Value List ROUTING_INTERFACES ([A-Za-z][\w\-]*\d[\w/.:\-]*)
+Value List PASSIVE_INTERFACES ([A-Za-z][\w\-]*\d[\w/.:\-]*)
+Value List SOURCE_GATEWAY (\d+\.\d+\.\d+\.\d+)
+Value List SOURCE_DISTANCE (\d+)
+Value List SOURCE_LAST_UPDATE (\S+)
+Value DISTANCE_DEFAULT (\d+)
+Value DISTANCE_INTERNAL (\d+)
+Value DISTANCE_EXTERNAL (\d+)
+Value DISTANCE_LOCAL (\d+)
+
+Start
+  ^\*\*\*\s+IP\s+Routing\s+is\s+${NSF_AWARE}\s+aware
+  ^Routing\s+Protocol\s+is\s+"${PROTOCOL}(?:\s+${PROCESS_ID})?" -> Protocol
+  ^\s*$$
+  ^. -> Error
+
+Protocol
+  ^Routing\s+Protocol\s+is -> Continue.Record
+  ^Routing\s+Protocol\s+is\s+"${PROTOCOL}(?:\s+${PROCESS_ID})?"
+  ^\s+Sending\s+updates\s+every\s+${UPDATE_INTERVAL}\s+seconds(?:,\s+next\s+due\s+in\s+${NEXT_UPDATE}\s+seconds)?
+  ^\s+Invalid\s+after\s+${INVALID_AFTER}\s+seconds,\s+hold\s+down\s+${HOLD_DOWN},\s+flushed\s+after\s+${FLUSHED_AFTER}
+  ^\s+Outgoing\s+update\s+filter\s+list\s+for\s+all\s+interfaces\s+is\s+${FILTER_OUT_ALL}\s*$$
+  ^\s+Incoming\s+update\s+filter\s+list\s+for\s+all\s+interfaces\s+is\s+${FILTER_IN_ALL}\s*$$
+  ^\s+Router\s+ID\s+${ROUTER_ID}
+  ^\s+It\s+is\s+an?\s+${OSPF_ROLE}\s*$$
+  ^\s+Number\s+of\s+areas\s+in\s+this\s+router\s+is\s+${OSPF_AREAS_TOTAL}\.\s+${OSPF_AREAS_NORMAL}\s+normal\s+${OSPF_AREAS_STUB}\s+stub\s+${OSPF_AREAS_NSSA}\s+nssa
+  ^\s+IGP\s+synchronization\s+is\s+${BGP_IGP_SYNC}
+  ^\s+Automatic\s+route\s+summarization\s+is\s+${AUTO_SUMMARY}\s*$$
+  ^\s+Automatic\s+Summarization:\s+${AUTO_SUMMARY}\s*$$
+  ^\s+Automatic\s+network\s+summarization\s+is\s+${AUTO_SUMMARY}\s*$$
+  ^\s+Redistributing:\s+${REDISTRIBUTING}\s*$$
+  ^\s+Redistributing\s+External\s+Routes\s+from,
+  ^\s+${REDIST_EXTERNAL}(?:,.*)?\s*$$
+  ^\s+Default\s+version\s+control:\s+${RIP_VERSION_CONTROL}\s*$$
+  ^\s+EIGRP-IPv\d\s.*Protocol\s+for\s+AS\(${EIGRP_AS}\)
+  ^\s+Metric\s+weight\s+${EIGRP_K_VALUES}\s*$$
+  ^\s+NSF-aware\s+route\s+hold\s+timer\s+is\s+${EIGRP_NSF_HOLD_TIMER}
+  ^\s+Router-ID:\s+${ROUTER_ID}
+  ^\s+Active\s+Timer:\s+${EIGRP_ACTIVE_TIMER}\s*$$
+  ^\s+Maximum\s+hopcount\s+${EIGRP_MAX_HOPCOUNT}
+  ^\s+Maximum\s+metric\s+variance\s+${EIGRP_VARIANCE}
+  ^\s+Maximum\s+path:\s+${MAXIMUM_PATHS}
+  ^\s+Routing\s+for\s+Networks: -> Networks
+  ^\s+Routing\s+on\s+Interfaces\s+Configured\s+Explicitly -> Networks
+  ^\s+Passive\s+Interface\(s\): -> Passive
+  ^\s+Neighbor\(s\): -> Neighbors
+  ^\s+${AGGREGATES}\s*$$
+  ^\s+${SOURCE_GATEWAY}\s+${SOURCE_DISTANCE}\s+${SOURCE_LAST_UPDATE}\s*$$
+  ^\s+Distance:\s+\(default\s+is\s+${DISTANCE_DEFAULT}\)
+  ^\s+Distance:\s+internal\s+${DISTANCE_INTERNAL}\s+external\s+${DISTANCE_EXTERNAL}\s*$$
+  ^\s+Distance:\s+external\s+${DISTANCE_EXTERNAL}\s+internal\s+${DISTANCE_INTERNAL}\s+local\s+${DISTANCE_LOCAL}
+  ^\s*$$
+  ^\s+Routing\s+Information\s+Sources:\s*$$
+  ^\s+Gateway\s+Distance\s+Last\s+Update\s*$$
+  ^\s+Unicast\s+Aggregate\s+Generation:\s*$$
+  ^\s+Address\s+Summarization:\s*$$
+  ^\s+None\s*$$
+  ^. -> Error
+
+Networks
+  ^Routing\s+Protocol\s+is -> Continue.Record
+  ^Routing\s+Protocol\s+is\s+"${PROTOCOL}(?:\s+${PROCESS_ID})?" -> Protocol
+  ^\s+Routing\s+for\s+Networks:
+  ^\s+Routing\s+on\s+Interfaces\s+Configured\s+Explicitly
+  ^\s+Passive\s+Interface\(s\): -> Passive
+  ^\s+Neighbor\(s\): -> Neighbors
+  ^\s+Routing\s+Information\s+Sources: -> Protocol
+  ^\s+Redistributing\s+External\s+Routes\s+from, -> Protocol
+  ^\s+Unicast\s+Aggregate\s+Generation: -> Protocol
+  ^\s+Address\s+Summarization: -> Protocol
+  ^\s+Maximum\s+path:\s+${MAXIMUM_PATHS} -> Protocol
+  ^\s+Distance:\s+\(default\s+is\s+${DISTANCE_DEFAULT}\) -> Protocol
+  ^\s+Distance:\s+internal\s+${DISTANCE_INTERNAL}\s+external\s+${DISTANCE_EXTERNAL}\s*$$ -> Protocol
+  ^\s+Distance:\s+external\s+${DISTANCE_EXTERNAL}\s+internal\s+${DISTANCE_INTERNAL}\s+local\s+${DISTANCE_LOCAL} -> Protocol
+  ^\s+${ROUTING_NETWORKS}\s*$$
+  ^\s+${ROUTING_INTERFACES}\s*$$
+  ^\s*$$
+  ^\s+Gateway\s+Distance\s+Last\s+Update\s*$$
+  ^. -> Error
+
+Passive
+  ^Routing\s+Protocol\s+is -> Continue.Record
+  ^Routing\s+Protocol\s+is\s+"${PROTOCOL}(?:\s+${PROCESS_ID})?" -> Protocol
+  ^\s+Routing\s+for\s+Networks: -> Networks
+  ^\s+Routing\s+on\s+Interfaces\s+Configured\s+Explicitly -> Networks
+  ^\s+Passive\s+Interface\(s\):
+  ^\s+Neighbor\(s\): -> Neighbors
+  ^\s+Routing\s+Information\s+Sources: -> Protocol
+  ^\s+Redistributing\s+External\s+Routes\s+from, -> Protocol
+  ^\s+Unicast\s+Aggregate\s+Generation: -> Protocol
+  ^\s+Address\s+Summarization: -> Protocol
+  ^\s+Maximum\s+path:\s+${MAXIMUM_PATHS} -> Protocol
+  ^\s+Distance:\s+\(default\s+is\s+${DISTANCE_DEFAULT}\) -> Protocol
+  ^\s+Distance:\s+internal\s+${DISTANCE_INTERNAL}\s+external\s+${DISTANCE_EXTERNAL}\s*$$ -> Protocol
+  ^\s+Distance:\s+external\s+${DISTANCE_EXTERNAL}\s+internal\s+${DISTANCE_INTERNAL}\s+local\s+${DISTANCE_LOCAL} -> Protocol
+  ^\s+${PASSIVE_INTERFACES}\s*$$
+  ^\s*$$
+  ^\s+Gateway\s+Distance\s+Last\s+Update\s*$$
+  ^. -> Error
+
+Neighbors
+  ^Routing\s+Protocol\s+is -> Continue.Record
+  ^Routing\s+Protocol\s+is\s+"${PROTOCOL}(?:\s+${PROCESS_ID})?" -> Protocol
+  ^\s+Routing\s+for\s+Networks: -> Networks
+  ^\s+Routing\s+on\s+Interfaces\s+Configured\s+Explicitly -> Networks
+  ^\s+Passive\s+Interface\(s\): -> Passive
+  ^\s+Neighbor\(s\):
+  ^\s+Routing\s+Information\s+Sources: -> Protocol
+  ^\s+Redistributing\s+External\s+Routes\s+from, -> Protocol
+  ^\s+Unicast\s+Aggregate\s+Generation: -> Protocol
+  ^\s+Address\s+Summarization: -> Protocol
+  ^\s+Maximum\s+path:\s+${MAXIMUM_PATHS} -> Protocol
+  ^\s+Distance:\s+\(default\s+is\s+${DISTANCE_DEFAULT}\) -> Protocol
+  ^\s+Distance:\s+internal\s+${DISTANCE_INTERNAL}\s+external\s+${DISTANCE_EXTERNAL}\s*$$ -> Protocol
+  ^\s+Distance:\s+external\s+${DISTANCE_EXTERNAL}\s+internal\s+${DISTANCE_INTERNAL}\s+local\s+${DISTANCE_LOCAL} -> Protocol
+  ^\s+${BGP_NEIGHBORS}(?:\s.*)?$$
+  ^\s*$$
+  ^\s+Address\s+FiltIn\s+FiltOut\s+DistIn\s+DistOut\s+Weight\s+RouteMap\s*$$
+  ^\s+Gateway\s+Distance\s+Last\s+Update\s*$$
+  ^. -> Error
