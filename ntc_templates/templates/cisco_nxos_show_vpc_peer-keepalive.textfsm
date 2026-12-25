@@ -1,0 +1,39 @@
+Value Required KEEPALIVE_STATUS (\S.*?)
+Value PEER_ALIVE_SECONDS (\d+)
+Value PEER_ALIVE_MSEC (\d+)
+Value SEND_STATUS (\S.*?)
+Value LAST_SEND (\S.*?)
+Value SEND_INTERFACE (\S+)
+Value RECEIVE_STATUS (\S.*?)
+Value LAST_RECEIVE (\S.*?)
+Value RECEIVE_INTERFACE (\S+)
+Value LAST_UPDATE_SECONDS (\S+)
+Value LAST_UPDATE_MSEC (\S+)
+Value DESTINATION (\S+)
+Value KEEPALIVE_INTERVAL (\d+)
+Value KEEPALIVE_TIMEOUT (\d+)
+Value HOLD_TIMEOUT (\d+)
+Value VRF (\S+)
+Value UDP_PORT (\d+)
+Value TOS (\d+)
+
+Start
+  ^vPC\s+keep-alive\s+status\s*:\s+${KEEPALIVE_STATUS}\s*$$
+  ^--Peer\s+is\s+alive\s+for\s*:\s+\(${PEER_ALIVE_SECONDS}\)\s+seconds,\s+\(${PEER_ALIVE_MSEC}\)\s+msec\s*$$
+  ^--Send\s+status\s*:\s+${SEND_STATUS}\s*$$
+  ^--Last\s+send\s+at\s*:\s+${LAST_SEND}\s*$$
+  ^--Sent\s+on\s+interface\s*:\s+${SEND_INTERFACE}?\s*$$
+  ^--Receive\s+status\s*:\s+${RECEIVE_STATUS}\s*$$
+  ^--Last\s+receive\s+at\s*:\s+${LAST_RECEIVE}\s*$$
+  ^--Received\s+on\s+interface\s*:\s+${RECEIVE_INTERFACE}\s*$$
+  ^--Last\s+update\s+from\s+peer\s*:\s+\(${LAST_UPDATE_SECONDS}\)\s+seconds,\s+\(${LAST_UPDATE_MSEC}\)\s+msec\s*$$
+  ^vPC\s+Keep-alive\s+parameters\s*$$
+  ^--Destination\s*:\s+${DESTINATION}\s*$$
+  ^--Keepalive\s+interval\s*:\s+${KEEPALIVE_INTERVAL}\s+msec\s*$$
+  ^--Keepalive\s+timeout\s*:\s+${KEEPALIVE_TIMEOUT}\s+seconds\s*$$
+  ^--Keepalive\s+hold\s+timeout\s*:\s+${HOLD_TIMEOUT}\s+seconds\s*$$
+  ^--Keepalive\s+vrf\s*:\s+${VRF}\s*$$
+  ^--Keepalive\s+udp\s+port\s*:\s+${UDP_PORT}\s*$$
+  ^--Keepalive\s+tos\s*:\s+${TOS}\s*$$
+  ^\s*$$
+  ^. -> Error
