@@ -1,0 +1,11 @@
+Groups: 2 Peers: 2 Down peers: 0 
+Table          Tot Paths  Act Paths Suppressed    History Damp State Pending 
+bgp.l3vpn.0            2          2          0          0          0       0 
+Peer               AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Damped... 
+10.39.1.5           2         21         22       0       0        6:26 Establ 
+  VPN-AB.inet.0: 1/1/0 
+10.255.71.15        1         19         21       0       0        6:17 Establ 
+  bgp.l3vpn.0: 2/2/0 
+  VPN-A.inet.0: 1/1/0 
+  VPN-AB.inet.0: 2/2/0 
+  VPN-B.inet.0: 1/1/0 
