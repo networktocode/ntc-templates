@@ -8,7 +8,6 @@ Value List INTERFACES ([\w\./-]+)
 
 Start
   ^\s*VRF\s+.+default\s+RD\s+.+;\s+default\s+VPNID\s+.+$$ -> Continue.Record
-  ^\s*Old\s+CLI\s+format,\s+supports\s+\S+\s+only
   ^\s*Flags:\s+\S+
   ^\s*\s*VRF\s+${VRF}\s+.+;\s+default\s+RD\s+${RD};\s+default\s+VPNID\s+${VPN_ID}\s*$$
   ^\s*\s*Description:\s+${DESCRIPTION}
@@ -16,13 +15,11 @@ Start
   ^\s*Interfaces:\s*$$ -> Interfaces
   ^\s*Export\s+VPN.*\s*$$ -> Rt_Export
   ^\s*Import\s+VPN.*\s*$$ -> Rt_Import
-  ^\s*No\s+Export.*\s*$$
-  ^\s*No\s+Import.*\s*$$
+  ^\s*No\s+(Ex|Im)port.*\s*$$
   ^\s*(?:No\s+)?(?:[Ee]xport|[Ii]mport|[Gg]lobal\s+export)\s+route-map.*$$
   ^\s*VRF\s+label.*\s*$$
   ^\s*Address\s+family.*\s*$$
-  ^\s*New\s+CLI\s+format.*\s*$$
-  ^\s*Old\s+CLI\s+format.*\s*$$
+  ^\s*(New|Old)\s+CLI\s+format.*\s*$$
   ^. -> Error
 
 Interfaces
