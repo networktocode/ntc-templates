@@ -27,6 +27,7 @@ Interfaces
   ^\s*\s*VRF\s+${VRF}\s+.+;\s+default\s+RD\s+${RD};\s+default\s+VPNID\s+${VPN_ID}\s*$$ -> Start
   ^\s*${INTERFACES}\s*$$
   ^\s*Address\s+family.+$$ -> Start
+  ^. -> Error
 
 Rt_Export
   ^\s*VRF\s+.+default\s+RD\s+.+;\s+default\s+VPNID\s+.+$$ -> Continue.Record
