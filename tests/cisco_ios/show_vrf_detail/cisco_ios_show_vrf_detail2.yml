@@ -1,0 +1,32 @@
+---
+parsed_sample:
+  - description: ""
+    interfaces:
+      - "Gi0/0"
+    rd: "65000:10"
+    rt_export:
+      - "65000:10"
+    rt_import: []
+    vpn_id: "<not set>"
+    vrf: "VRF_A"
+  - description: ""
+    interfaces:
+      - "Gi0/1"
+      - "Se0/1/0:0"
+      - "Lo0"
+    rd: "65000:20"
+    rt_export:
+      - "65000:20"
+      - "65000:21"
+    rt_import:
+      - "65000:20"
+      - "65000:22"
+    vpn_id: "<not set>"
+    vrf: "VRF_B"
+  - description: ""
+    interfaces: []
+    rd: "65000:30"
+    rt_export: []
+    rt_import: []
+    vpn_id: "<not set>"
+    vrf: "VRF_C"
