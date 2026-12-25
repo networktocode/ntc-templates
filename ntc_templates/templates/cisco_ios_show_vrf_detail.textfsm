@@ -36,6 +36,7 @@ Rt_Export
   ^\s*RT:${RT_EXPORT}\s*$$
   ^\s*Import\s+VPN.*\s*$$ -> Rt_Import
   ^\s*(?:No\s+Import\s+VPN.*|(?:No\s+)?(?:[Ii]mport|[Ee]xport|[Gg]lobal\s+export)\s+route-map.*)\s*$$ -> Start
+  ^. -> Error
 
 Rt_Import
   ^\s*VRF\s+.+default\s+RD\s+.+;\s+default\s+VPNID\s+.+$$ -> Continue.Record
@@ -43,3 +44,4 @@ Rt_Import
   ^\s*Address\s+family.+$$ -> Start
   ^\s*RT:${RT_IMPORT}\s*$$
   ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport|[Gg]lobal\s+export)\s+route-map.*\s*$$ -> Start
+  ^. -> Error
