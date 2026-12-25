@@ -14,9 +14,10 @@ Value ACCEPTED (\d+)
 Value DAMPED (\d+)
 
 Start
+  ^Threading\s+mode:
+  ^Default\s+eBGP\s+mode:
   ^Groups: -> BGP
   ^\{(master|backup|primary|secondary)(:\S+)?\}\s*$$
-  ^\S+.*
   ^\s*$$
   ^. -> Error
 
