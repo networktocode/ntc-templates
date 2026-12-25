@@ -4,36 +4,36 @@ Value List RT_IMPORT (RT:\S+)
 Value List RT_EXPORT (RT:\S+)
 Value VPN_ID (\S+|not set)
 Value MODE (\S+)
-Value DESCRIPTION ([\S\s]+|not set)
+Value DESCRIPTION ([\S\s+]+|not set)
 Value List INTERFACES ([\w\./-]+)
 
 Start
-  ^\s*VRF\s\S+;\sRD\s.+;\sVPN\sID\s.+\s*$$ -> Continue.Record
+  ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
   ^\s*VRF ${VRF}; RD ${RD}; VPN ID ${VPN_ID}\s*$$
   ^\s*VRF mode: ${MODE}\s*$$
   ^\s*Description ${DESCRIPTION}\s*$$
-  ^\s*Import\sVPN.*:+\s*$$ -> Rt_Import
-  ^\s*Export\sVPN.*:+\s*$$ -> Rt_Export
+  ^\s*Import\s+VPN.*:+\s*$$ -> Rt_Import
+  ^\s*Export\s+VPN.*:+\s*$$ -> Rt_Export
   ^\s*Interfaces:\s*$$ -> Interfaces
 
 Interfaces
-  ^\s*VRF\s\S+;\sRD\s.+;\sVPN\sID\s.+\s*$$ -> Continue.Record
+  ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
   ^\s*VRF ${VRF}; RD ${RD}; VPN ID ${VPN_ID}\s*$$ -> Start
   ^\s*Address family.+$$ -> Start
   ^\s*${INTERFACES}\s*$$
 
 Rt_Import
-  ^\s*VRF\s\S+;\sRD\s.+;\sVPN\sID\s.+\s*$$ -> Continue.Record
+  ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
   ^\s*VRF ${VRF}; RD ${RD}; VPN ID ${VPN_ID}\s*$$ -> Start
   ^\s*Address family.+$$ -> Start
   ^\s*${RT_IMPORT}\s*$$
-  ^\s*Export\sVPN.*:+\s*$$ -> Rt_Export
-  ^\s*(?:No\s+)?(?:Export|Import)\sVPN.*$$ -> Start
-  ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport)\sroute\spolicy.*$$ -> Start
+  ^\s*Export\s+VPN.*:+\s*$$ -> Rt_Export
+  ^\s*(?:No\s+)?(?:Export|Import)\s+VPN.*$$ -> Start
+  ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport)\s+route\s+policy.*$$ -> Start
 
 Rt_Export
-  ^\s*VRF\s\S+;\sRD\s.+;\sVPN\sID\s.+\s*$$ -> Continue.Record
+  ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
   ^\s*VRF ${VRF}; RD ${RD}; VPN ID ${VPN_ID}\s*$$ -> Start
   ^\s*Address family.+$$ -> Start
   ^\s*${RT_EXPORT}\s*$$
-  ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport)\sroute\spolicy.*$$ -> Start
+  ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport)\s+route\s+policy.*$$ -> Start
