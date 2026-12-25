@@ -1,23 +1,27 @@
 ---
 parsed_sample:
-  - vrf: "Management"
+  - description: ""
+    interfaces:
+      - "Gi1"
     rd: "<not set>"
-    vpn_id: "<not set>"
-    description: ""
-    rt_import: []
     rt_export: []
-    interfaces: ["Gi1"]
-  - vrf: "testr"
+    rt_import: []
+    vpn_id: "<not set>"
+    vrf: "Management"
+  - description: ""
+    interfaces: []
     rd: "65000:42"
+    rt_export:
+      - "65000:42"
+    rt_import:
+      - "65000:43"
+      - "65000:44"
     vpn_id: "<not set>"
-    description: ""
-    rt_import: ["65000:43", "65000:44"]
-    rt_export: ["65000:42"]
+    vrf: "testr"
+  - description: "test2 description"
     interfaces: []
-  - vrf: "test2"
     rd: "<not set>"
-    vpn_id: "<not set>"
-    description: "test2 description"
-    rt_import: []
     rt_export: []
-    interfaces: []
+    rt_import: []
+    vpn_id: "<not set>"
+    vrf: "test2"
