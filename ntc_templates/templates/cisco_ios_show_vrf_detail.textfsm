@@ -3,7 +3,7 @@ Value RD (\S+|<not set>)
 Value List RT_IMPORT (\S+)
 Value List RT_EXPORT (\S+)
 Value VPN_ID (\S+|<not set>)
-Value DESCRIPTION ([\S\s+]+)
+Value DESCRIPTION ([\S\s]+)
 Value List INTERFACES ([\w\./-]+)
 
 Start

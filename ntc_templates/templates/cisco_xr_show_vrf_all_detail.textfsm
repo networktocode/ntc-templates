@@ -1,10 +1,10 @@
 Value VRF (\S+)
 Value RD (\S+|not set)
-Value List RT_IMPORT (RT:\S+)
-Value List RT_EXPORT (RT:\S+)
+Value List RT_IMPORT (\S+)
+Value List RT_EXPORT (\S+)
 Value VPN_ID (\S+|not set)
 Value MODE (\S+)
-Value DESCRIPTION ([\S\s+]+|not set)
+Value DESCRIPTION ([\S\s]+|not set)
 Value List INTERFACES ([\w\./-]+)
 
 Start
