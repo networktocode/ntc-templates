@@ -15,12 +15,18 @@ Start
   ^\s*Import\s+VPN.*:+\s*$$ -> Rt_Import
   ^\s*Export\s+VPN.*:+\s*$$ -> Rt_Export
   ^\s*Interfaces:\s*$$ -> Interfaces
+  ^\s*Address\s+family\s+IPV\d+\s+Unicast
+  ^\s*No\s+(im|ex)port\s+VPN\s+route-target\s+communities
+  ^\s*No\s+(im|ex)port\s+route\s+policy
+  ^\s*\w+\s+\w+\s+\d+\s+\d+:\d+:\d+\.\d+\s+\S+$$
+  ^. -> Error
 
 Interfaces
   ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
   ^\s*VRF ${VRF}; RD ${RD}; VPN ID ${VPN_ID}\s*$$ -> Start
   ^\s*Address family.+$$ -> Start
   ^\s*${INTERFACES}\s*$$
+  ^. -> Error
 
 Rt_Import
   ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
@@ -28,8 +34,9 @@ Rt_Import
   ^\s*Address family.+$$ -> Start
   ^\s*${RT_IMPORT}\s*$$
   ^\s*Export\s+VPN.*:+\s*$$ -> Rt_Export
-  ^\s*(?:No\s+)?(?:Export|Import)\s+VPN.*$$ -> Start
-  ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport)\s+route\s+policy.*$$ -> Start
+  ^\s*(?:No\s+)?(?:[Ee]xport|[Ii]mport)\s+VPN.*$$ -> Start
+  ^\s*(?:No\s+)?(?:[Ee]xport|[Ii]mport)\s+route\s+policy.*$$ -> Start
+  ^. -> Error
 
 Rt_Export
   ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
@@ -37,3 +44,4 @@ Rt_Export
   ^\s*Address family.+$$ -> Start
   ^\s*${RT_EXPORT}\s*$$
   ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport)\s+route\s+policy.*$$ -> Start
+  ^. -> Error
