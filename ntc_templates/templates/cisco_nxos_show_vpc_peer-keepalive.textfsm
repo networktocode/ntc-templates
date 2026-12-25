@@ -22,7 +22,7 @@ Start
   ^--Peer\s+is\s+alive\s+for\s*:\s+\(${PEER_ALIVE_SECONDS}\)\s+seconds,\s+\(${PEER_ALIVE_MSEC}\)\s+msec\s*$$
   ^--Send\s+status\s*:\s+${SEND_STATUS}\s*$$
   ^--Last\s+send\s+at\s*:\s+${LAST_SEND}\s*$$
-  ^--Sent\s+on\s+interface\s*:\s+${SEND_INTERFACE}\s*$$
+  ^--Sent\s+on\s+interface\s*:\s+${SEND_INTERFACE}?\s*$$
   ^--Receive\s+status\s*:\s+${RECEIVE_STATUS}\s*$$
   ^--Last\s+receive\s+at\s*:\s+${LAST_RECEIVE}\s*$$
   ^--Received\s+on\s+interface\s*:\s+${RECEIVE_INTERFACE}\s*$$
