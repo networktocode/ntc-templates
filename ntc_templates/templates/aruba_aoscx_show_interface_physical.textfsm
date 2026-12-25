@@ -9,7 +9,6 @@ Value FLOW_CONTROL_CONFIG (\S+)
 Value EEE_STATUS (\S+)
 Value EEE_CONFIG (\S+)
 Value POE_POWER (\S+)
-#Value LINK_STATE_INFO (.+?)
 Value LINK_STATE_INFO (((Waiting\s+for\s+link|No\s+XCVR\s+installed),\s+)?(\S+[A-Z]/?)+(-\S+)?|Administratively\s+down)
 Value DESCRIPTION (.+?)
 
