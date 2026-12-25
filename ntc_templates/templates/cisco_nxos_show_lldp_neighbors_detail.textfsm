@@ -9,16 +9,16 @@ Value CAPABILITIES (.*)
 Value VLAN_ID ([0-9]+)
 
 Start
-  ^[Cc]hassis\s[idID]{2}:\s${CHASSIS_ID}$$
-  ^[Pp]ort\s[idID]{2}:\s${NEIGHBOR_INTERFACE}$$
-  ^[Ll]ocal\s[Pp]ort\s[idID]{2}:\s${LOCAL_INTERFACE}$$
+  ^[Cc]hassis\s+[idID]{2}:\s+${CHASSIS_ID}$$
+  ^[Pp]ort\s+[idID]{2}:\s+${NEIGHBOR_INTERFACE}$$
+  ^[Ll]ocal\s+[Pp]ort\s+[idID]{2}:\s+${LOCAL_INTERFACE}$$
   ^[Pp]ort\s+[Dd]escription:\s+${NEIGHBOR_PORT_DESCRIPTION}$$
-  ^[Ss]ystem\s[Nn]ame:\s${NEIGHBOR_NAME}$$
-  ^[Ss]ystem\s[Dd]escription:\s${NEIGHBOR_DESCRIPTION}$$
-  ^[Ee]nabled\s[Cc]apabilities:\s${CAPABILITIES}$$
-  ^[Mm]anagement\s[Aa]ddress:\s(${MGMT_ADDRESS}|not\s+advertised)$$
+  ^[Ss]ystem\s+[Nn]ame:\s+${NEIGHBOR_NAME}$$
+  ^[Ss]ystem\s+[Dd]escription:\s+${NEIGHBOR_DESCRIPTION}$$
+  ^[Ee]nabled\s+[Cc]apabilities:\s+${CAPABILITIES}$$
+  ^[Mm]anagement\s+[Aa]ddress:\s+(${MGMT_ADDRESS}|not\s+advertised)$$
   ^[Mm]anagement\s+[Aa]ddress\s+IPV6:
-  ^[Vv]lan\s[idID]{2}:\s(${VLAN_ID}|not\s+advertised)$$ -> Record
+  ^[Vv]lan\s+[idID]{2}:\s+(${VLAN_ID}|not\s+advertised)$$ -> Record
   ^Capability\s+codes:
   ^\s+\(R\)\s+Router
   ^\s+\(W\)\s+WLAN
