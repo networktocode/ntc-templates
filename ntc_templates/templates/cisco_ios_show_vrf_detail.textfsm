@@ -4,7 +4,7 @@ Value List RT_IMPORT (\S+)
 Value List RT_EXPORT (\S+)
 Value VPN_ID (\S+|<not set>)
 Value DESCRIPTION ([\S\s]+)
-Value List INTERFACES ([\w\./-]+)
+Value List INTERFACES ([\w\./:-]+)
 
 Start
   ^\s*VRF\s+.+default\s+RD\s+.+;\s+default\s+VPNID\s+.+$$ -> Continue.Record
@@ -25,8 +25,13 @@ Start
 Interfaces
   ^\s*VRF\s+.+default\s+RD\s+.+;\s+default\s+VPNID\s+.+$$ -> Continue.Record
   ^\s*\s*VRF\s+${VRF}\s+.+;\s+default\s+RD\s+${RD};\s+default\s+VPNID\s+${VPN_ID}\s*$$ -> Start
-  ^\s*${INTERFACES}\s*$$
   ^\s*Address\s+family.+$$ -> Start
+  ^\s*${INTERFACES}\s*$$
+  ^\s*${INTERFACES}(?:\s+[A-Za-z][\w\./:-]*\d[\w\./:-]*)+\s*$$ -> Continue
+  ^\s*[A-Za-z][\w\./:-]*\d[\w\./:-]*\s+${INTERFACES}(?:\s+[A-Za-z][\w\./:-]*\d[\w\./:-]*)*\s*$$ -> Continue
+  ^\s*(?:[A-Za-z][\w\./:-]*\d[\w\./:-]*\s+){2}${INTERFACES}(?:\s+[A-Za-z][\w\./:-]*\d[\w\./:-]*)*\s*$$ -> Continue
+  ^\s*(?:[A-Za-z][\w\./:-]*\d[\w\./:-]*\s+){3}${INTERFACES}(?:\s+[A-Za-z][\w\./:-]*\d[\w\./:-]*)*\s*$$ -> Continue
+  ^\s*[A-Za-z][\w\./:-]*\d[\w\./:-]*(?:\s+[A-Za-z][\w\./:-]*\d[\w\./:-]*)+\s*$$
   ^. -> Error
 
 Rt_Export
@@ -34,6 +39,11 @@ Rt_Export
   ^\s*\s*VRF\s+${VRF}\s+.+;\s+default\s+RD\s+${RD};\s+default\s+VPNID\s+${VPN_ID}\s*$$ -> Start
   ^\s*Address\s+family.+$$ -> Start
   ^\s*RT:${RT_EXPORT}\s*$$
+  ^\s*RT:${RT_EXPORT}(?:\s+RT:\S+)+\s*$$ -> Continue
+  ^\s*RT:\S+\s+RT:${RT_EXPORT}(?:\s+RT:\S+)*\s*$$ -> Continue
+  ^\s*(?:RT:\S+\s+){2}RT:${RT_EXPORT}(?:\s+RT:\S+)*\s*$$ -> Continue
+  ^\s*(?:RT:\S+\s+){3}RT:${RT_EXPORT}(?:\s+RT:\S+)*\s*$$ -> Continue
+  ^\s*RT:\S+(?:\s+RT:\S+)+\s*$$
   ^\s*Import\s+VPN.*\s*$$ -> Rt_Import
   ^\s*(?:No\s+Import\s+VPN.*|(?:No\s+)?(?:[Ii]mport|[Ee]xport|[Gg]lobal\s+export)\s+route-map.*)\s*$$ -> Start
   ^. -> Error
@@ -43,5 +53,10 @@ Rt_Import
   ^\s*\s*VRF\s+${VRF}\s+.+;\s+default\s+RD\s+${RD};\s+default\s+VPNID\s+${VPN_ID}\s*$$ -> Start
   ^\s*Address\s+family.+$$ -> Start
   ^\s*RT:${RT_IMPORT}\s*$$
+  ^\s*RT:${RT_IMPORT}(?:\s+RT:\S+)+\s*$$ -> Continue
+  ^\s*RT:\S+\s+RT:${RT_IMPORT}(?:\s+RT:\S+)*\s*$$ -> Continue
+  ^\s*(?:RT:\S+\s+){2}RT:${RT_IMPORT}(?:\s+RT:\S+)*\s*$$ -> Continue
+  ^\s*(?:RT:\S+\s+){3}RT:${RT_IMPORT}(?:\s+RT:\S+)*\s*$$ -> Continue
+  ^\s*RT:\S+(?:\s+RT:\S+)+\s*$$
   ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport|[Gg]lobal\s+export)\s+route-map.*\s*$$ -> Start
   ^. -> Error

@@ -5,7 +5,7 @@ Value List RT_EXPORT (\S+)
 Value VPN_ID (\S+|not set)
 Value MODE (\S+)
 Value DESCRIPTION ([\S\s]+|not set)
-Value List INTERFACES ([\w\./-]+)
+Value List INTERFACES ([\w\./:-]+)
 
 Start
   ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
@@ -15,7 +15,7 @@ Start
   ^\s*Import\s+VPN.*:+\s*$$ -> Rt_Import
   ^\s*Export\s+VPN.*:+\s*$$ -> Rt_Export
   ^\s*Interfaces:\s*$$ -> Interfaces
-  ^\s*Address\s+family\s+IPV\d+\s+Unicast
+  ^\s*Address\s+family.+$$
   ^\s*No\s+(im|ex)port\s+VPN\s+route-target\s+communities
   ^\s*No\s+(im|ex)port\s+route\s+policy
   ^\s*\w+\s+\w+\s+\d+\s+\d+:\d+:\d+\.\d+\s+\S+$$

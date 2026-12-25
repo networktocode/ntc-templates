@@ -32,9 +32,15 @@ VRF mode: Regular
 Description Following VRF after no-AF VRF
 Interfaces:
   Loopback40
+  Serial0/2/1/0/1:0
 Address family IPV4 Unicast
   No import VPN route-target communities
   Export VPN route-target communities:
     RT:65000:40
+  No import route policy
+  No export route policy
+Address family IPV4 Multicast
+  No import VPN route-target communities
+  No export VPN route-target communities
   No import route policy
   No export route policy
