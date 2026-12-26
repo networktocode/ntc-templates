@@ -25,8 +25,8 @@ BGP
   ^Table\s+Tot\s+Paths\s+Act\s+Paths\s+Suppressed\s+History\s+Damp\s+State\s+Pending\s*$$
   ^Peer\s+AS\s+InPkt\s+OutPkt\s+OutQ\s+Flaps\s+Last\s+Up\/Do?wn\s+State\|#Active\/Received\/(Accepted\/)?Damped...\s*$$
   ^[0-9A-Fa-f:\.]+(?:%\S+)?\s+ -> Continue.Clearall
-  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/${ACCEPTED}\/${DAMPED}(?:\s+\d+\/\d+\/\d+\/\d+)*\s*$$ -> PeerHasRib
-  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/${ACCEPTED}\/${DAMPED}(?:\s+\d+\/\d+\/\d+\/\d+)*\s*$$ -> PeerHasRib
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/(?:${ACCEPTED}\/)?${DAMPED}(?:\s+\d+\/\d+\/\d+(?:\/\d+)?)*\s*$$ -> PeerHasRib
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/(?:${ACCEPTED}\/)?${DAMPED}(?:\s+\d+\/\d+\/\d+(?:\/\d+)?)*\s*$$ -> PeerHasRib
   ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
   ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
   ^\{(master|backup|primary|secondary)(:\S+)?\}\s*$$
@@ -42,8 +42,8 @@ BGP
 PeerPending
   ^[0-9A-Fa-f:\.]+(?:%\S+)?\s+ -> Continue.Record
   ^[0-9A-Fa-f:\.]+(?:%\S+)?\s+ -> Continue.Clearall
-  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/${ACCEPTED}\/${DAMPED}(?:\s+\d+\/\d+\/\d+\/\d+)*\s*$$ -> PeerHasRib
-  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/${ACCEPTED}\/${DAMPED}(?:\s+\d+\/\d+\/\d+\/\d+)*\s*$$ -> PeerHasRib
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/(?:${ACCEPTED}\/)?${DAMPED}(?:\s+\d+\/\d+\/\d+(?:\/\d+)?)*\s*$$ -> PeerHasRib
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/(?:${ACCEPTED}\/)?${DAMPED}(?:\s+\d+\/\d+\/\d+(?:\/\d+)?)*\s*$$ -> PeerHasRib
   ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${STATE}\s*$$
   ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${STATE}\s*$$
   ^\s+${INTERFACE}:\s+${ACTIVE}\/${RECEIVED}\/(${ACCEPTED}\/)?${DAMPED} -> PeerHasRib
@@ -54,11 +54,11 @@ PeerPending
 PeerHasRib
   ^[0-9A-Fa-f:\.]+(?:%\S+)?\s+ -> Continue.Record
   ^[0-9A-Fa-f:\.]+(?:%\S+)?\s+ -> Continue.Clearall
-  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/${ACCEPTED}\/${DAMPED}(?:\s+\d+\/\d+\/\d+\/\d+)*\s*$$
-  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/${ACCEPTED}\/${DAMPED}(?:\s+\d+\/\d+\/\d+\/\d+)*\s*$$
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/(?:${ACCEPTED}\/)?${DAMPED}(?:\s+\d+\/\d+\/\d+(?:\/\d+)?)*\s*$$
+  ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${ACTIVE}\/${RECEIVED}\/(?:${ACCEPTED}\/)?${DAMPED}(?:\s+\d+\/\d+\/\d+(?:\/\d+)?)*\s*$$
   ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${LAST_FLAP}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
   ^${PEER_IP}\s+${PEER_AS}\s+${IN_PKT}\s+${OUT_PKT}\s+${OUT_Q}\s+${FLAPS}\s+${UP_DOWN}\s+${STATE}\s*$$ -> PeerPending
-  ^\s+\S+:\s+\d+\/\d+\/\d+\/\d+ -> Continue.Record
+  ^\s+\S+:\s+\d+\/\d+\/\d+(?:\/\d+)? -> Continue.Record
   ^\s+${INTERFACE}:\s+${ACTIVE}\/${RECEIVED}\/(${ACCEPTED}\/)?${DAMPED}
   ^\{(master|backup|primary|secondary)(:\S+)?\}\s*$$
   ^\s*$$
