@@ -80,9 +80,9 @@ Start
   ^[a-z]+-[a-z]+\s+\S+\s+\S+
   ^None\s+Subscription
   ^Smart\s+Licensing\s+Status
-  ^Motherboard\s+(Assembly|Serial|Revision)\s+Number
-  ^Model(\s+Revision)?\s+Number
-  ^System\s+Serial\s+Number
+  ^Motherboard\s+([Aa]ssembly|[Ss]erial|[Rr]evision)\s+[Nn]umber
+  ^Model(\s+[Rr]evision)?\s+[Nn]umber
+  ^System\s+[Ss]erial\s+[Nn]umber
   ^(Next\s+reload\s+(AIR)?|AIR)?\s*[Ll]icense\s+(Level|Type):
   ^Top\s+Assembly\s+(Part|Revision)\s+Number
   ^System\s+FPGA\s+version
@@ -100,6 +100,6 @@ Stack
   ^---+
   ^\*?\s+\d\s+\d+\s+\S+
   ^Switch\s+(\d+|uptime)
-  ^Motherboard\s+(Assembly|Serial|Revision)\s+Number
-  ^Model\s+Revision\s+Number
+  ^Motherboard\s+([Aa]ssembly|[Ss]erial|[Rr]evision)\s+[Nn]umber
+  ^Model\s+[Rr]evision\s+[Nn]umber
   ^. -> Error
