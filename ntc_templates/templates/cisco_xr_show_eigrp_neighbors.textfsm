@@ -23,6 +23,7 @@ Start
 Format2
   ^\s+\(secs\)\s+\(h:m:s\)\s+Count\s+Num\s+\(ms\)\s+\(ms\)\s*$$
   ^\s*${IP_ADDRESS}\s+${INTERFACE}\s+${HOLD}\s+${UPTIME}\s+${Q_CNT}\s+${SEQ_NUM}\s+${SRTT}\s+${RTO}\s*$$ -> Record
+  ^\s*$$
   ^. -> Error
 
 EOF
