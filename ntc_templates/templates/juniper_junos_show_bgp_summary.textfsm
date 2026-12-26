@@ -32,6 +32,10 @@ BGP
   ^\{(master|backup|primary|secondary)(:\S+)?\}\s*$$
   # totals
   ^\S+(\s+\d+){6}?\s*$$
+  # table name on own line and wrapped data below
+  ^\S+\s*$$
+  ^(\s+\d+){6}?\s*$$
+  #
   ^\s*$$
   ^. -> Error
 
