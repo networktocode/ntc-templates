@@ -36,6 +36,8 @@ Start
 # multiline neighbor description
 NeighborDescription
   ^Neighbor\s*Chassis-ID\s*:\s*${CHASSIS_ID} -> Start
+  # resync on the record separator in case a block lacks Chassis-ID
+  ^---+$$ -> Record Start
   # toss away after the first description line captured in Start state
   # (avoid breaking change resulting from changing data type to List)
   ^.+$$
