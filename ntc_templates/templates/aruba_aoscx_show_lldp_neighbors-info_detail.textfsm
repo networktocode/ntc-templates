@@ -19,7 +19,7 @@ Start
   ^Chassis\s+Capabilities\s+Enabled\s*:\s*${CAPABILITIES}
   ^Neighbor\s+Port-ID\s*:\s*${NEIGHBOR_PORT_ID}
   ^Neighbor\s+Port-Desc\s*:\s*${NEIGHBOR_INTERFACE}
-  ^-+$$ -> Record
+  ^---+$$ -> Record
   ^Neighbor\.*
   ^TTL\.*
   ^P[D|SE]\.*
@@ -30,7 +30,7 @@ Start
   ^Link\s+aggregation 
   ^Aggregation\s+port
   ^Total\.*
-  ^=+
+  ^===+
   ^. -> Error
 
 # multiline neighbor description
