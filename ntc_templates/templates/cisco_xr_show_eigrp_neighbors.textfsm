@@ -11,12 +11,19 @@ Value SEQ_NUM (\d+)
 Start
   ^\s*(IPv[46]-)?EIGRP(-IPv[46](:\(\d+\))?)?(?:\sVR)?\(\S+\)\s+[Nn]eighbors\s+for\s+(process\s+|AS\(${AS}\))?\s+VRF\s+default\s*$$
   ^\s*(IPv[46]-)?EIGRP(-IPv[46](:\(\d+\))?)?(?:\sVR)?\(\S+\)\s+[Nn]eighbors\s+for\s+AS\(${AS}\)\s+VRF\s+default\s*$$
+  ^\s*IP-EIGRP\s+[Nn]eighbors\s+for\s+process
   ^.*\s+${IP_ADDRESS}\s+${INTERFACE}\s+${HOLD}\s+${UPTIME}\s+${SRTT}\s+${RTO}\s+${Q_CNT}\s+${SEQ_NUM}\s*$$ -> Record
-  ^\s*$$
   ^\s*H\s+Address\s+Interface\s+Hold\s+Uptime\s+SRTT\s+RTO\s+Q\s+Seq\s*$$
   ^\s+\(sec\)\s+\(ms\)\s+Cnt\s+Num\s*$$
+  ^\s*Address\s+Interface\s+Holdtime\s+Uptime\s+Q\s+Seq\s+SRTT\s+RTO\s*$$ -> Format2
+  ^\s*$$
   # Match time-stamp if vty line has command time-stamping turned on
-  ^\S+\s+\S+\s\d+\s\d+:\d+:\d+\.\d+\s\S+
+  ^\S+\s+\S+\s+\d+\s+\d+:\d+:\d+\.\d+\s+\S+
+  ^. -> Error
+
+Format2
+  ^\s+\(secs\)\s+\(h:m:s\)\s+Count\s+Num\s+\(ms\)\s+\(ms\)\s*$$
+  ^\s*${IP_ADDRESS}\s+${INTERFACE}\s+${HOLD}\s+${UPTIME}\s+${Q_CNT}\s+${SEQ_NUM}\s+${SRTT}\s+${RTO}\s*$$ -> Record
   ^. -> Error
 
 EOF
