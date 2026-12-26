@@ -9,8 +9,8 @@ Value Q_CNT (\d+)
 Value SEQ_NUM (\d+)
 
 Start
-  ^\s*(IPv[46]-|)EIGRP(-IPv[46](:\(\d+\))?|)(?:\sVR)?\(\S+\)\s+[Nn]eighbors\s+for\s+(process\s+|AS\()${AS}(\)|)\s+VRF default\s*$$
-  ^\s*(IPv[46]-|)EIGRP(-IPv[46](:\(\d+\))?|)(?:\sVR)?\(\S+\)\s+[Nn]eighbors\s+for\s+AS\(${AS}\)\s+VRF default\s*$$
+  ^\s*(IPv[46]-)?EIGRP(-IPv[46](:\(\d+\))?)?(?:\sVR)?\(\S+\)\s+[Nn]eighbors\s+for\s+(process\s+|AS\(${AS}\))?\s+VRF\s+default\s*$$
+  ^\s*(IPv[46]-)?EIGRP(-IPv[46](:\(\d+\))?)?(?:\sVR)?\(\S+\)\s+[Nn]eighbors\s+for\s+AS\(${AS}\)\s+VRF\s+default\s*$$
   ^.*\s+${IP_ADDRESS}\s+${INTERFACE}\s+${HOLD}\s+${UPTIME}\s+${SRTT}\s+${RTO}\s+${Q_CNT}\s+${SEQ_NUM}\s*$$ -> Record
   ^\s*$$
   ^\s*H\s+Address\s+Interface\s+Hold\s+Uptime\s+SRTT\s+RTO\s+Q\s+Seq\s*$$
