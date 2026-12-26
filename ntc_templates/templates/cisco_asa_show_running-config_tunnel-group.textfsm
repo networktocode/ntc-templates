@@ -87,7 +87,7 @@ Start
   ^\s+ikev1\s+pre\-shared\-key\s+${IKEV1_PSK}\s*
   ^\s+${CHAIN}\s*
   ^\s+ikev1\s+client\-update\s+type\s+${CLIENT_OS}\s+url\s+${UPDATE_URL}\s+rev\-nums\s+${REVS}\s*
-  ^\s+ikev1\s+trust\-point\s+${TRUST_POINT}\s+
+  ^\s+ikev1\s+trust\-point\s+${TRUST_POINT}\s*
   ^\s+ikev1\s+user\-authentication(\s+\(${IKEV1_USER_AUTH_INTFC}\)){0,1}\s+${IKEV1_USER_AUTH_TYPE}\s*
   ^\s+ikev2\s+local\-authentication\s+certificate\s+${IKEV2_LOCAL_AUTH_CERT}\s*
   ^\s+ikev2\s+remote\-authentication\s+${IKEV2_REMOTE_AUTH_TYPE}\s*
@@ -104,6 +104,6 @@ Start
   ^\s+pre\-fill\-username\s+${PRI_PREFILL_USER_TYPE}\s*
   ^\s+proxy\-auth\s+${PROXY_AUTH}\s*
   ^\s+${RADIUS_REJECT_MSG}\s*
-  ^\s+saml\s+identity\-provider${SAML_ID_PROVIDER}\s*
+  ^\s+saml\s+identity\-provider\s+${SAML_ID_PROVIDER}\s*
   ^\s+secondary\s+pre\-fill\-username\s+${SEC_PREFILL_USER_TYPE}\S*
   ^\s+without\-csd\s+${WITHOUT_CSD}\s*

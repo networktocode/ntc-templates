@@ -1,0 +1,32 @@
+Untagged ports auto-move: Inform
+-----------------------------------------------------------------------------------------------
+Name            VID  Protocol Addr       Flags                         Proto  Ports  Virtual   
+                                                                              Active router
+                                                                              /Total
+-----------------------------------------------------------------------------------------------
+Default         1    192.0.2.1      /24  -f----------Tv-------------   ANY    6 /8   VR-Default 
+example-long-vlan-name 17   -----------------------------------------------   ANY    3 /5   VR-Default 
+example-vlan-15 16   -----------------------------------------------   ANY    2 /4   VR-Default 
+guest           19   -----------------------------------------------   ANY    11/16  VR-Default 
+Lab_B           12   -----------------------------------------------   ANY    5 /9   VR-Default 
+mlag-1          15   203.0.113.9    /29  ------I--------------------   ANY    1 /1   VR-Default 
+Mgmt            4095 -----------------------------------------------   ANY    0 /1   VR-Mgmt    
+routed-1        13   198.51.100.1   /25  -f-----------v-------------   ANY    2 /2   VR-Default 
+Test-Net        18   -----------------------------------------------   ANY    4 /7   VR-Default 
+users-a         11   -----------------------------------------------   ANY    2 /4   VR-Default 
+-----------------------------------------------------------------------------------------------
+Flags : (B) BFD Enabled, (c) 802.1ad customer VLAN, (C) EAPS Control VLAN,
+        (d) Dynamically created VLAN, (D) VLAN Admin Disabled,
+        (E) ESRP Enabled, (f) IP Forwarding Enabled,
+        (F) Learning Disabled, (i) ISIS Enabled,
+        (I) Inter-Switch Connection VLAN for MLAG, (k) PTP Configured,
+        (l) MPLS Enabled, (L) Loopback Enabled, (m) IPmc Forwarding Enabled,
+        (M) Translation Member VLAN or Subscriber VLAN, (n) IP Multinetting Enabled,
+        (N) Network Login VLAN, (o) OSPF Enabled, (O) Virtual Network Overlay,
+        (p) PIM Enabled, (P) EAPS protected VLAN, (r) RIP Enabled,
+        (R) Sub-VLAN IP Range Configured, (s) Sub-VLAN, (S) Super-VLAN,
+        (t) Translation VLAN or Network VLAN, (T) Member of STP Domain,
+        (v) VRRP Enabled, (V) VPLS Enabled, (w) Layer 2 Forwarding Disabled,
+        (W) VPWS Enabled, (Y) Policy Enabled
+
+Total number of VLAN(s) : 10

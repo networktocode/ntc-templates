@@ -1,0 +1,44 @@
+---
+parsed_sample:
+  - agg_control: "Static"
+    agg_mbr:
+      - "-"
+      - "-"
+    config_master: "45"
+    current_master: ""
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+      - "L2"
+    ld_share_group:
+      - "45"
+      - "46"
+    link_state:
+      - "R"
+      - "R"
+    link_up_transitions:
+      - "0"
+      - "0"
+    min_active: "1"
+    min_active_down: ""
+  - agg_control: "Static"
+    agg_mbr:
+      - "-"
+      - "-"
+    config_master: "47"
+    current_master: ""
+    flags: "A"
+    ld_share_algorithm:
+      - "L2"
+      - "L2"
+    ld_share_group:
+      - "47"
+      - "48"
+    link_state:
+      - "R"
+      - "R"
+    link_up_transitions:
+      - "0"
+      - "0"
+    min_active: "2"
+    min_active_down: "<"

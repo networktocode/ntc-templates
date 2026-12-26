@@ -1,0 +1,42 @@
+Value Required INTERFACE (\d+(?::\d+)*)
+Value MESSAGE ((DDMI is not supported|Transceiver is not present) on this port)
+Value MEDIA_TYPE (\S.*\S)
+Value SKU (\S.*\S)
+Value VENDOR_NAME (\S.*\S)
+Value VENDOR_DATE (\S+)
+Value VENDOR_REVISION (\S+)
+Value PART_NUMBER (\S+)
+Value SERIAL (\S+)
+Value POWER_UP_COUNTER (\S+)
+Value WAVELENGTH (\S+)
+Value ATTENUATION (\S+)
+
+Start
+  ^Port\s+: -> Continue.Record
+  ^Port\s+:\s+${INTERFACE}\s*$$
+  ^\s+Media\s+Type\s+:\s+${MEDIA_TYPE}\s*$$
+  ^\s+SKU\s+:\s+${SKU}\s*$$
+  ^\s+Vendor\s+Name\s+:\s+${VENDOR_NAME}\s*$$
+  ^\s+Vendor\s+Date\s+:\s+${VENDOR_DATE}\s*$$
+  ^\s+Vendor\s+Revision\s+:\s+${VENDOR_REVISION}\s*$$
+  ^\s+Part\s+Number\s+:\s+${PART_NUMBER}\s*$$
+  ^\s+Serial\s+Number\s+:\s+${SERIAL}\s*$$
+  ^\s+Power\s+Up\s+Counter\s+:\s+${POWER_UP_COUNTER}\s*$$
+  ^\s+Wavelength\s+:\s+${WAVELENGTH}(?:\s+nm)?\s*$$
+  # Copper (DAC) QSFP modules show Attenuation instead of Wavelength
+  ^\s+Attenuation\s+:\s+${ATTENUATION}(?:\s+db)?\s*$$
+  # Diagnostic (DDM) values and thresholds are not captured. Status can be two words (e.g. "Low Alarm").
+  ^\s+(?:Temp\s+\(Celsius\)|Voltage\s+AUX-1/Vcc\s+\(Volts\)|Tx\s+Power\s+\(dBm\)|Rx\s+Power\s+\(dBm\)|Tx\s+Bias\s+Current\s+\(mA\))\s+:\s+\S+\s+Status\s+:\s+\S.*$$
+  ^\s+Low\s+Warn\s+Threshold\s+:\s+\S+\s+High\s+Warn\s+Threshold\s+:\s+\S+\s*$$
+  ^\s+Low\s+Alarm\s+Threshold\s+:\s+\S+\s+High\s+Alarm\s+Threshold\s+:\s+\S+\s*$$
+  ^\s+Tx\s+DDM\s+:\s+\S+\s+Tx\s+DDM\s+Last\s+Gasp\s+:\s+\S+\s*$$
+  ^\s+Rx\s+DDM\s+:\s+\S+\s+Rx\s+DDM\s+Last\s+Gasp\s+:\s+\S+\s*$$
+  # Multi-lane (QSFP) modules repeat the Tx/Rx/Bias blocks per channel
+  ^---+\s*$$
+  ^Channel\s+:\s+\d+\s*$$
+  ^===+\s*$$
+  ^\s+N/A\s+-\s+parameter\s+not\s+applicable\s+to\s+transceiver\s+connected\s+to\s+the\s+port\s*$$
+  ^\s+-inf\s+-\s+negative\s+infinity,\s+parameter\s+not\s+defined\s*$$
+  ^\s+${MESSAGE}\s*$$
+  ^\s*$$
+  ^. -> Error

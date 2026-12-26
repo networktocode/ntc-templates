@@ -1,0 +1,17 @@
+                                        ELSM/                                        
+Port      Flags               Link       OAM/   Link Num  Num   Num Jumbo QOS     Load
+                              State     MACsec   UPS STP VLAN Proto  Size profile Master
+========================================================================================
+Uplink-A> Em------e--fMB---x- ready     - / -/ -   0   0    1     1  9216 none    
+1:2       Em------e--fMB---x- ready     - / -/ -   0   0    1     1  9216 none    
+1:3       Em------e--fMB---x- ready     - / -/ -  52   0    1     1  9216 none    
+short     Em------e--fMB---x- active    - / -/ -5421   0    2     2  9216 none    
+Server-1> Em-la---e--fMB---x- active    - / -/ - 295   1   12     0  9216 none    1:54 a
+2:55      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+========================================================================================
+> indicates Port Display Name truncated past 8 characters
+Flags : a - Load Sharing Algorithm address-based,
+        b - Rx and Tx Flow Control Enabled, B - Broadcast Flooding Enabled,
+        D - Port Disabled, e - Extreme Discovery Protocol Enabled,
+        E - Port Enabled, f - Unicast Flooding Enabled,
+        x - Rx Flow Control Enabled

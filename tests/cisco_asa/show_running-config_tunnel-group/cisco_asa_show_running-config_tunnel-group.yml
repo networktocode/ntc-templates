@@ -59,7 +59,7 @@ parsed_sample:
       - "5,9"
       - "3,5"
       - "13,15"
-    trust_point: ""
+    trust_point: "trust_point"
     ikev1_user_auth_intfc:
       - "outside"
     ikev1_user_auth_type:
@@ -109,7 +109,7 @@ parsed_sample:
       - "ssl-client"
     proxy_auth: "sdi"
     radius_reject_msg: "radius-reject-message"
-    saml_id_provider: ""
+    saml_id_provider: "idp"
     without_csd: "anyconnect"
   - name: "10.15.20.25"
     type: "ipsec-l2l"

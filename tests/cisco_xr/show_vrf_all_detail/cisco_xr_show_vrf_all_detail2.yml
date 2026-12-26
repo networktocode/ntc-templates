@@ -1,0 +1,42 @@
+---
+parsed_sample:
+  - description: "Import-only single AF with trailing space on Interfaces"
+    interfaces:
+      - "Loopback10"
+    mode: "Regular"
+    rd: "65000:10"
+    rt_export: []
+    rt_import:
+      - "RT:65000:10"
+    vpn_id: "not set"
+    vrf: "VRF_A"
+  - description: "VRF with RPL import policy"
+    interfaces: []
+    mode: "Regular"
+    rd: "65000:20"
+    rt_export:
+      - "RT:65000:20"
+    rt_import:
+      - "RT:65000:20"
+    vpn_id: "not set"
+    vrf: "VRF_B"
+  - description: "Interfaces without address family"
+    interfaces:
+      - "Loopback30"
+    mode: "Regular"
+    rd: "not set"
+    rt_export: []
+    rt_import: []
+    vpn_id: "not set"
+    vrf: "VRF_C"
+  - description: "Following VRF after no-AF VRF"
+    interfaces:
+      - "Loopback40"
+      - "Serial0/2/1/0/1:0"
+    mode: "Regular"
+    rd: "65000:40"
+    rt_export:
+      - "RT:65000:40"
+    rt_import: []
+    vpn_id: "not set"
+    vrf: "VRF_D"

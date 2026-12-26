@@ -5,25 +5,43 @@ Value List RT_EXPORT (\S+)
 Value VPN_ID (\S+|not set)
 Value MODE (\S+)
 Value DESCRIPTION ([\S\s]+|not set)
-Value List INTERFACES ([\w\./-]+)
+Value List INTERFACES ([\w\./:-]+)
 
 Start
-  ^\s*VRF\s\S+;\sRD\s.+;\sVPN\sID\s.+\s*$$ -> Continue.Record
-  ^\s*VRF ${VRF}; RD ${RD}; VPN ID ${VPN_ID}\s*$$
-  ^\s*VRF mode: ${MODE}\s*$$
-  ^\s*Description ${DESCRIPTION}\s*$$
-  ^\s*Import\sVPN.*:+\s*$$ -> Rt_Import
-  ^\s*Export\sVPN.*:+\s*$$ -> Rt_Export
-  ^\s*Interfaces:+s*$$ -> Interfaces
+  ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
+  ^\s*VRF\s+${VRF};\s+RD\s+${RD};\s+VPN\s+ID\s+${VPN_ID}\s*$$
+  ^\s*VRF\s+mode:\s+${MODE}\s*$$
+  ^\s*Description\s+${DESCRIPTION}\s*$$
+  ^\s*Import\s+VPN.*:+\s*$$ -> Rt_Import
+  ^\s*Export\s+VPN.*:+\s*$$ -> Rt_Export
+  ^\s*Interfaces:\s*$$ -> Interfaces
+  ^\s*Address\s+family.+$$
+  ^\s*No\s+(im|ex)port\s+VPN\s+route-target\s+communities
+  ^\s*No\s+(im|ex)port\s+route\s+policy
+  ^\s*\w+\s+\w+\s+\d+\s+\d+:\d+:\d+\.\d+\s+\S+$$
+  ^. -> Error
 
 Interfaces
+  ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
+  ^\s*VRF\s+${VRF};\s+RD\s+${RD};\s+VPN\s+ID\s+${VPN_ID}\s*$$ -> Start
+  ^\s*Address\s+family.+$$ -> Start
   ^\s*${INTERFACES}\s*$$
-  ^\s*Address family.+$$ -> Start
+  ^. -> Error
 
 Rt_Import
+  ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
+  ^\s*VRF\s+${VRF};\s+RD\s+${RD};\s+VPN\s+ID\s+${VPN_ID}\s*$$ -> Start
+  ^\s*Address\s+family.+$$ -> Start
   ^\s*${RT_IMPORT}\s*$$
-  ^\s*(Export\sVPN.*:|No\simport\sroute\spolicy)+\s*$$ -> Rt_Export
+  ^\s*Export\s+VPN.*:+\s*$$ -> Rt_Export
+  ^\s*(?:No\s+)?(?:[Ee]xport|[Ii]mport)\s+VPN.*$$ -> Start
+  ^\s*(?:No\s+)?(?:[Ee]xport|[Ii]mport)\s+route\s+policy.*$$ -> Start
+  ^. -> Error
 
 Rt_Export
+  ^\s*VRF\s+\S+;\s+RD\s+.+;\s+VPN\s+ID\s+.+\s*$$ -> Continue.Record
+  ^\s*VRF\s+${VRF};\s+RD\s+${RD};\s+VPN\s+ID\s+${VPN_ID}\s*$$ -> Start
+  ^\s*Address\s+family.+$$ -> Start
   ^\s*${RT_EXPORT}\s*$$
-  ^\s*No\simport\sroute\spolicy+\s*$$ -> Start
+  ^\s*(?:No\s+)?(?:[Ii]mport|[Ee]xport)\s+route\s+policy.*$$ -> Start
+  ^. -> Error

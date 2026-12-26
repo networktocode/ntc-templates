@@ -1,0 +1,31 @@
+                                        ELSM/                                        
+Port      Flags               Link       OAM/   Link Num  Num   Num Jumbo QOS     Load
+                              State     MACsec   UPS STP VLAN Proto  Size profile Master
+========================================================================================
+Switch-1> Em-la---e--fMB--Gx- active    - / -/ -   2   1   14     0  9216 none    42 a
+43        Dm------e--fMB--Gx- ready     - / -/ -   5   0   11     0  9216 none    
+44        Em------e--fMB--Gx- ready     - / -/ -   3   0   11     0  9216 none    
+Switch-2> Em-la---e--fMB--Gx- active    - / -/ -  18   1   12     0  9216 none    45 a
+Switch-3> Em-la---e--fMB--Gx- active    - / -/ -   3   1   12     0  9216 none    46 a
+Switch-4> Em------e--fMB--Gx- active    - / -/ -   2   1   15     0  9216 none    
+48        Dm------e--fMB---x- ready     - / -/ -   0   0    0     0  9216 none    
+Server-1> Em-la---e--fMB--Gx- active    - / -/ -   1   1   60     0  9216 none    49 a
+Server-2> Em-la---e--fMB--Gx- active    - / -/ -   3   1   60     0  9216 none    49 a
+Rack-A-1> Emjla---e--fMB--Gx- active    - / -/ -   1   1   43     0  9216 none    51:1 a
+51:2      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+51:3      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+51:4      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+Rack-A-2> Emjla---e--fMB--Gx- active    - / -/ -   1   1   43     0  9216 none    51:1 a
+Rack-B-1> Emj-----e--fMB--Gx- ready     - / -/ - 104   1   43     0  9216 none    
+53:2      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+53:3      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+53:4      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+Rack-B-2> Emj-----e--fMB--Gx- ready     - / -/ -   2   1   43     0  9216 none    
+ISL       Ewjla---e--fMB---x- active    - / -/ -   1   1   61     0  9216 none    55 a
+========================================================================================
+> indicates Port Display Name truncated past 8 characters
+Flags : a - Load Sharing Algorithm address-based,
+        b - Rx and Tx Flow Control Enabled, B - Broadcast Flooding Enabled,
+        D - Port Disabled, e - Extreme Discovery Protocol Enabled,
+        E - Port Enabled, f - Unicast Flooding Enabled,
+        x - Rx Flow Control Enabled

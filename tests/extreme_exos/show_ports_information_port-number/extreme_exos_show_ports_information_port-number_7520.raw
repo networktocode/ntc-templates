@@ -1,0 +1,34 @@
+                                        ELSM/                                        
+Port      Flags               Link       OAM/   Link Num  Num   Num Jumbo QOS     Load
+                              State     MACsec   UPS STP VLAN Proto  Size profile Master
+========================================================================================
+40        Em-la---e--fMB--Gx- active    - / -/ -   0   1   13     0  9216 none    40 a
+43        Dm------e--fMB---x- ready     - / -/ -   0   0    0     0  9216 none    
+47        Em------e--fMB--Gx- active    - / -/ -   1   1   15     0  9216 none    
+49        Em-la---e--fMB--Gx- active    - / -/ -   0   1   61     0  9216 none    49 a
+50        Em-la---e--fMB--Gx- active    - / -/ -   0   1   61     0  9216 none    49 a
+51:1      Emjla---e--fMB--Gx- active    - / -/ -   1   1   43     0  9216 none    51:1 a
+51:2      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+51:3      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+51:4      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+52        Emjla---e--fMB--Gx- active    - / -/ -   1   1   43     0  9216 none    51:1 a
+53:1      Emj-----e--fMB---x- ready     - / -/ -   0   0    0     0  9216 none    
+53:2      Dm------e--fMB---x- NotPresent- / -/ -   0   0    0     0  9216 none    
+55        Ewjla---e--fMB---x- active    - / -/ -   0   1   62     0  9216 none    55 a
+========================================================================================
+> indicates Port Display Name truncated past 8 characters
+Flags : a - Load Sharing Algorithm address-based,
+        b - Rx and Tx Flow Control Enabled, B - Broadcast Flooding Enabled,
+        D - Port Disabled, e - Extreme Discovery Protocol Enabled,
+        E - Port Enabled, f - Unicast Flooding Enabled,
+        F - Priority Flow Control Enabled, G - MLAG Enabled, i - Isolation,
+        j - Jumbo Frame Enabled, l - Load Sharing Enabled,
+        L - Extreme Link Status Monitoring Enabled,
+        m - MACLearning Enabled, M - Multicast Flooding Enabled,
+        n - Ingress TOS Enabled, o - Dot1p Replacement Enabled,
+        O - Ethernet OAM Enabled, p - Load Sharing Algorithm port-based,
+        P - Software redundant port(Primary),
+        R - Software redundant port(Redundant),
+        s - diffserv Replacement Enabled, S - MACsec Enabled,
+        v - Vman Enabled, w - MACLearning Disabled with Forwarding,
+        x - Rx Flow Control Enabled

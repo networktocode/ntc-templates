@@ -1,0 +1,26 @@
+Load Sharing Monitor
+Config    Current Agg     Min    Ld Share        Ld Share  Agg Link  Link Up
+Master    Master  Control Active Algorithm Flags Group     Mbr State Transitions
+================================================================================
+     1      1     Static     1    L2        A     1         Y     A       0
+                                  L2              2         Y     A       0
+     3      3     LACP       1    L2        A     3         Y     A       1
+     4      4     LACP       1    L2        A     4         Y     A       1
+     5            LACP       1    L2        A     5         -     R       0
+     6            LACP       1    L2        A     6         -     R       2
+     8      8     LACP       1    L2        A     8         Y     A       0
+    11            LACP       1    L3_L4     A     11        -     A       0
+    15     15     LACP       1    L2        A     15        Y     A      54
+    16     16     LACP       1    L2        A     16        Y     A      10
+================================================================================
+Link State: A-Active, D-Disabled, R-Ready, NP-Port not present, L-Loopback
+Minimum Active: (<) Group is down. # active links less than configured minimum
+Load Sharing Algorithm: (L2) Layer 2 address based, (L3) Layer 3 address based
+                        (L3_L4) Layer 3 address and Layer 4 port based
+Flags:
+    A - All: Distribute to all members,
+    d - Dynamically created shared port,
+    L - Local Slot: Distribute to members local to ingress slot,
+    P - Port Lists: Distribute to per-slot configurable subset of members,
+    R - Resilient Hashing enabled.
+Number of load sharing trunks: 9

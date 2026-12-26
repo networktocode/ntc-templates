@@ -1,0 +1,46 @@
+VRF VRF_A; RD 65000:10; VPN ID not set
+VRF mode: Regular
+Description Import-only single AF with trailing space on Interfaces
+Interfaces: 
+  Loopback10
+Address family IPV4 Unicast
+  Import VPN route-target communities:
+    RT:65000:10
+  No export VPN route-target communities
+  No import route policy
+  No export route policy
+
+VRF VRF_B; RD 65000:20; VPN ID not set
+VRF mode: Regular
+Description VRF with RPL import policy
+Address family IPV4 Unicast
+  Import VPN route-target communities:
+    RT:65000:20
+  Export VPN route-target communities:
+    RT:65000:20
+  Import route policy is RPL-IMPORT-FILTER
+  No export route policy
+
+VRF VRF_C; RD not set; VPN ID not set
+VRF mode: Regular
+Description Interfaces without address family
+Interfaces:
+  Loopback30
+
+VRF VRF_D; RD 65000:40; VPN ID not set
+VRF mode: Regular
+Description Following VRF after no-AF VRF
+Interfaces:
+  Loopback40
+  Serial0/2/1/0/1:0
+Address family IPV4 Unicast
+  No import VPN route-target communities
+  Export VPN route-target communities:
+    RT:65000:40
+  No import route policy
+  No export route policy
+Address family IPV4 Multicast
+  No import VPN route-target communities
+  No export VPN route-target communities
+  No import route policy
+  No export route policy
