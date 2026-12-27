@@ -1,7 +1,7 @@
 Value LOCAL_INTERFACE (\S+)
 Value CHASSIS_ID (\S+)
 Value PORT_ID (\S+)
-Value PORT_DESC (.*?)
+Value NEIGHBOR_INTERFACE (.*?)
 Value TTL (\d+)
 Value SYS_NAME (.*)
 
@@ -12,5 +12,5 @@ Start
   ^\s*LOCAL-PORT\s+CHASSIS-ID -> Next
   ^\s*[=\-\s]+$$ -> Next
   # Main pattern with flexible column widths
-  ^\s*${LOCAL_INTERFACE}\s+${CHASSIS_ID}\s+${PORT_ID}\s+${PORT_DESC}?\s+${TTL}\s+${SYS_NAME}\s*$$ -> Record
+  ^\s*${LOCAL_INTERFACE}\s+${CHASSIS_ID}\s+${PORT_ID}\s+${NEIGHBOR_INTERFACE}?\s+${TTL}\s+${SYS_NAME}\s*$$ -> Record
   ^. -> Error "LINE NOT FOUND"
