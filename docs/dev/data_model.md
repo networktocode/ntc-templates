@@ -63,5 +63,6 @@ Example: Imagine the extra programming logic needed to consume structured data w
 | `PROTOCOL`                       | instead of PROTO |
 | `ROUTER_ID`                      | for local router IDs (local to the device being parsed) |
 | `SERIAL`                         | represents serial numbers whether in version output or used in CDP/LLDP output |
+| `VID`                            | represents version ID or hardware version in inventory output |
 | `VLAN_ID`                        | numeric VLAN identifier; used instead of VLAN, VLANID, or TAG |
 | `VLAN_NAME`                      | VLAN name or description |
