@@ -43,6 +43,7 @@ Interfaces6xxx
   ^---+
   ^\s*${INTERFACE}\s+${ADMIN_STATUS}(\s+\S+)?\s+${OPERATIONAL_STATUS}\s+\d+(\.\d+)?\s+${POWER}\s+${DEVICE}\s+${CLASS}\s+\S+\s+\S+\s*$$ -> Record
   ^Totals:
+  ^\s*$$
   ^. -> Error
 
 ISR
