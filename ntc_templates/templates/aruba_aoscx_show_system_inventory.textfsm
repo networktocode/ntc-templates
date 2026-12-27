@@ -1,4 +1,4 @@
-Value TYPE (\w+\s?\w+)
+Value TYPE (\S+(\s\S+)*)
 Value LOCATION (\S+)
 Value PID (\S+)
 Value DESCRIPTION (.+?)
