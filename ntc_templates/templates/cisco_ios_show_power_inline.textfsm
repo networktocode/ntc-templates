@@ -48,7 +48,7 @@ Interfaces6xxx
 
 ISR
   ^INT-PS
-  ^Interface\s+Config\s+Device\s+Powered\s+PowerAllocated$$
+  ^Interface\s+Config\s+Device\s+Powered\s+PowerAllocated\s*$$
   ^---+
   ^${INTERFACE}\s+${ADMIN_STATUS}\s+${DEVICE}\s+${OPERATIONAL_STATUS}\s+${POWER}\s+Watts\s*$$ -> Record
   ^Ethernet\s+Switch
