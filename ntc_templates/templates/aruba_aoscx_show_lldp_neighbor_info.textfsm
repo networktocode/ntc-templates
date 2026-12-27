@@ -6,7 +6,7 @@ Value TTL (\d+)
 Value NEIGHBOR_NAME (.*?)
 
 Start
-  ^\s*$$ -> Next 
+  ^\s*$$ -> Next
   ^\s*LLDP\s+Neighbor\s+Information -> Next
   ^\s*Total\s+Neighbor\s+Entries -> Next
   ^\s*LOCAL-PORT\s+CHASSIS-ID -> Next
