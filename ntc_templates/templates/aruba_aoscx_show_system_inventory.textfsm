@@ -1,0 +1,14 @@
+Value NAME (\S+(\s\S+)*)
+Value LOCATION (\S+)
+Value PID (\S+)
+Value DESCRIPTION (.+?)
+Value SERIAL (\S+)
+Value VID (\S+)
+
+Start
+  ^\s*$$
+  ^Type\s+Location
+  ^\s+Number
+  ^---+
+  ^${NAME}\s+${LOCATION}\s+${PID}\s+${DESCRIPTION}\s+${SERIAL}\s+${VID}\s*$$ -> Record
+  ^. -> Error "LINE NOT FOUND"
