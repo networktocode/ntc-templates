@@ -89,7 +89,14 @@ Start
   ^CIP\s+Serial\s+Number
   ^SKU\s+Brand\s+Name
   ^DRAM\s+configuration
-  ^\s+$$
+  ^The\s+password-recovery
+  ^Power\s+[Ss]upply
+  ^Version\s+ID
+  ^CLEI\s+[Cc]ode
+  ^Hardware\s+Board
+  ^Daughterboard
+  ^\S+\s+Smart\s+License
+  ^\s*$$
   ^. -> Error
 
 Stack
@@ -99,7 +106,13 @@ Stack
   ^Base\s+[Ee]thernet\s+MAC\s+[Aa]ddress\s+:\s+${MAC_ADDRESS}
   ^---+
   ^\*?\s+\d\s+\d+\s+\S+
-  ^Switch\s+(\d+|uptime)
+  ^Switch\s+(\d+|[Uu]ptime)
   ^Motherboard\s+([Aa]ssembly|[Ss]erial|[Rr]evision)\s+[Nn]umber
   ^Model\s+[Rr]evision\s+[Nn]umber
+  ^Power\s+[Ss]upply
+  ^Top\s+[Aa]ssembly
+  ^Version\s+ID
+  ^CLEI\s+[Cc]ode
+  ^Daughterboard
+  ^\s*$$
   ^. -> Error
