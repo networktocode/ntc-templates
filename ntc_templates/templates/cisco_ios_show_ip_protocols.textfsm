@@ -85,6 +85,10 @@ Protocol
   ^\s+Gateway\s+Distance\s+Last\s+Update\s*$$
   ^\s+Unicast\s+Aggregate\s+Generation:\s*$$
   ^\s+Address\s+Summarization:\s*$$
+  ^\s+Default\s+networks
+  ^\s+EIGRP\s+NSF
+  ^\s+NSF\s+\S+\s+timer
+  ^\s+Topology\s*:
   ^\s+None\s*$$
   ^. -> Error
 

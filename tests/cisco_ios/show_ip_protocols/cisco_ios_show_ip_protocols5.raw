@@ -1,0 +1,104 @@
+*** IP Routing is NSF aware ***
+
+Routing Protocol is "eigrp 65000"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Default networks flagged in outgoing updates
+  Default networks accepted from incoming updates
+  Redistributing: static, bgp 65000
+  EIGRP-IPv4 Protocol for AS(65000)
+    Metric weight K1=1, K2=0, K3=1, K4=0, K5=0
+    NSF-aware route hold timer is 240
+  EIGRP NSF disabled
+     NSF signal timer is 20s
+     NSF converge timer is 120s
+    Router-ID: 1.1.1.1
+    Topology : 0 (base)
+      Active Timer: 3 min
+      Distance: internal 90 external 170
+      Maximum path: 4
+      Maximum hopcount 100
+      Maximum metric variance 1
+
+  Automatic Summarization: disabled
+  Maximum path: 4
+  Routing for Networks:
+    10.0.0.0
+    172.16.0.0
+    192.168.0.0
+  Passive Interface(s):
+    Vlan2
+    Vlan3
+    Vlan4
+    Vlan5
+    Vlan6
+    Vlan7
+    Vlan8
+    Vlan9
+    Vlan10
+    Vlan11
+    Vlan12
+    Vlan13
+    Vlan14
+    Vlan15
+    Vlan16
+    Vlan17
+    Vlan18
+    Vlan19
+    Vlan20
+    Vlan21
+    Vlan22
+    Vlan23
+  Passive Interface(s):
+    Vlan24
+    Vlan25
+    Vlan26
+    Vlan27
+    Vlan28
+    Vlan29
+    Vlan30
+    Vlan31
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    10.0.0.2              90      6w6d
+    10.0.0.3              90      3w2d
+  Distance: internal 90 external 170
+
+Routing Protocol is "bgp 65000"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  IGP synchronization is disabled
+  Automatic route summarization is disabled
+  Neighbor(s):
+    Address          FiltIn FiltOut DistIn DistOut Weight RouteMap
+    10.0.0.2
+    10.0.0.3
+    10.0.0.4
+  Maximum path: 1
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    10.0.0.2             200      6w6d
+    10.0.0.3             200      6w6d
+    10.0.0.4             200      11w6d
+  Distance: external 20 internal 200 local 200
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Router ID 1.1.1.1
+  It is an autonomous system boundary router
+ Redistributing External Routes from,
+    connected, includes subnets in redistribution
+    static, includes subnets in redistribution
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+  Routing on Interfaces Configured Explicitly (Area 0):
+    Vlan2
+    Vlan31
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    10.0.0.2             110      3w2d
+    10.0.0.3             110      3w0d
+    10.0.0.4             110      2w3d
+  Distance: (default is 110)
