@@ -1,0 +1,31 @@
+
+===============================================================================
+Optical Interface : esat-2/1/20
+===============================================================================
+
+Transceiver Data
+
+Transceiver Status : operational
+Transceiver Type   : SFP                    DCO                  : Disabled
+OLS                : Disabled
+Model Number       : 3HE00000000000
+TX Laser Wavelength: 1563 nm                Diag Capable         : yes
+Connector Code     : LC                     Vendor OUI           : 8c:2f:a6
+Manufacture date   : 2022/04/12             Media                : Ethernet
+Serial Number      : SOSD18UYHD86
+Part Number        : ALU-SFP-DW18-32
+Optical Compliance : GIGE-LX
+Link Length support: 120km for SMF; 2510m for OM2 50u MMF; 720m for OM1 62.5u*
+
+===============================================================================
+Transceiver Digital Diagnostic Monitoring (DDM), Internally Calibrated
+===============================================================================
+                              Value High Alarm  High Warn   Low Warn  Low Alarm
+-------------------------------------------------------------------------------
+Temperature (C)               +61.3     +90.0      +85.0      -40.0      -45.0
+Supply Voltage (V)             3.32      3.80       3.70       2.80       2.70
+Tx Bias Current (mA)           30.0     100.0       90.0        0.1        0.0
+Tx Output Power (dBm)          1.71      6.00       5.00       0.00      -1.00
+Rx Optical Power (avg dBm)   -40.00     -6.00      -7.00     -32.22!    -33.01!
+===============================================================================
+* indicates that the corresponding row element may have been truncated.
