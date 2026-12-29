@@ -61,8 +61,8 @@ Start
   ^Tx\s+Bias\s+Current\s+\(mA\)\s+${TX_BIAS_CURRENT}!?\s+${TX_BIAS_CURRENT_HIGH_ALARM}!?\s+${TX_BIAS_CURRENT_HIGH_WARN}!?\s+${TX_BIAS_CURRENT_LOW_WARN}!?\s+${TX_BIAS_CURRENT_LOW_ALARM}!?\s*$$
   ^Tx\s+Output\s+Power\s+\(dBm\)\s+${TX_OUTPUT_POWER}!?\s+${TX_OUTPUT_POWER_HIGH_ALARM}!?\s+${TX_OUTPUT_POWER_HIGH_WARN}!?\s+${TX_OUTPUT_POWER_LOW_WARN}!?\s+${TX_OUTPUT_POWER_LOW_ALARM}!?\s*$$
   ^Rx\s+Optical\s+Power\s+\(avg\s+dBm\)\s+${RX_OPTICAL_POWER}!?\s+${RX_OPTICAL_POWER_HIGH_ALARM}!?\s+${RX_OPTICAL_POWER_HIGH_WARN}!?\s+${RX_OPTICAL_POWER_LOW_WARN}!?\s+${RX_OPTICAL_POWER_LOW_ALARM}!?\s*$$
-  ^=+\s*$$
-  ^-+\s*$$
+  ^===+\s*$$
+  ^---+\s*$$
   ^\s*$$
   ^Transceiver\s+Data\s*$$
   ^Transceiver\s+Digital\s+Diagnostic\s+Monitoring
