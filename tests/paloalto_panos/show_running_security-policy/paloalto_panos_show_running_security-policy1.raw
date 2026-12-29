@@ -1,0 +1,29 @@
+"Users to Servers" {
+        from [ Trust Guest ];
+        source [ 10.1.1.0/24 10.1.2.0/24 ];
+        source-region [ KR US ];
+        to [ Untrust DMZ ];
+        destination 200.10.10.10;
+        destination-region [ DE FR ];
+        user [ example\user1 example\user2 ];
+        category [ news social-networking ];
+        application/service [ any/tcp/any/80 any/tcp/any/443 ];
+        action allow;
+        icmp-unreachable: no
+        terminal yes;
+}
+
+"Deny All" {
+        from any;
+        source any;
+        source-region none;
+        to any;
+        destination any;
+        destination-region none;
+        user any;
+        category any;
+        application/service  any/any/any/any;
+        action deny;
+        icmp-unreachable: no
+        terminal yes;
+}
