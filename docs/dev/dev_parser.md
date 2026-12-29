@@ -11,7 +11,7 @@ To contribute new templates, each new pull request must include the following:
 
 ## TextFSM Template
 
-TextFSM templates should be placed in the `./templates` directory and should adhere to the following NTC-Templates style. The TextFSM template name should be in the following format:
+TextFSM templates should be placed in the `ntc_templates/templates/` directory and should adhere to the following NTC-Templates style. The TextFSM template name should be in the following format:
 
 ### Naming
 
@@ -183,12 +183,12 @@ All YAML files must adhere to the YAML standards defined in the `.yamllint` file
 
 ## Development Helper Scripts
 
-A click cli utility is provided to assist with properly building the parsed files. This utility depends on some packages listed in the dev install requirements. The commands are:
+Run `cli.py` from the repository root with the development dependencies installed.
 
-- `clean-yaml-file`: Takes the path to a YAML file and updates to ensure that the file adheres to the .yamllint settings
-- `clean-yaml-folder`: Takes a directory that will updates to ensure all files ending in `.yml` adhere to the .yamllint settings
-- `gen-yaml-file`: Takes the path to a `.raw` file, and generates the parsed data and saves the results adjacent to the `.yml` file following the defined standards in .yamllint.
-- `gen-yaml-folder`: Takes a glob path to a directory containing `.raw` files, and creates the appropriate parsed files in the appropriate directory.
+- `clean-yaml-file` formats a single YAML file according to the project's `.yamllint` settings.
+- `clean-yaml-folder` formats all `.yml` files in the specified directory.
+- `gen-yaml-file` parses one `.raw` file and writes the result to a matching `.yml` file in the same test directory.
+- `gen-yaml-folder` generates a `.yml` file for every `.raw` file in the specified directory.
 
 ```bash
 $ python cli.py --help
@@ -207,9 +207,7 @@ Commands:
 $ 
 ```
 
-The `clean-yaml-file` and `clean-yaml-folder` arguments are designed to allow developers to generate the expected parsed file how they want, and ensure that the formatting adheres to the defined standard for this project.
-
-The `gen-yaml-file` and `gen-yaml-file` arguments generate the parsed data. This means that you can use these arguments to auto-generate the test `.yml` file(s) for new templates; just be sure that the template's parsing behavior meets expectations. In order for the data to be parsed, the template must be placed in `ntc_templates/templates/` and the `ntc_templates/templates/index` file must be updated to correctly point to the template file(s).
+If you wrote the expected output by hand, use a `clean-` command to format it without regenerating the data from the parser.
 
 ```bash
 $ python cli.py clean-yaml-folder -f tests/cisco_ios/show_mac-address-table
@@ -227,7 +225,27 @@ tests/cisco_ios/show_mac-address-table/cisco_ios_show_mac-address-table9.yml
 $ 
 ```
 
-Additionally, each of these commands are available via invoke commands to better support a docker environment. The argument names match up, e.g. `python cli.py clean-yaml-file` has an equivalant `invoke clean-yaml-file`.
+The same commands are available through Invoke. For example, use `invoke clean-yaml-file` to run `clean-yaml-file` in the Docker environment.
+
+### Generate and check a new sample
+
+Both `gen-yaml-file` and `gen-yaml-folder` run the current parser and **overwrite matching YAML files**. For a new template, add its entry to `ntc_templates/templates/index` first.
+
+After saving a new sample such as `tests/cisco_ios/show_clock/cisco_ios_show_clock_example.raw`, generate its expected output.
+
+```bash
+python cli.py gen-yaml-file -f tests/cisco_ios/show_clock/cisco_ios_show_clock_example.raw
+```
+
+Compare the generated `parsed_sample` with the raw output. Check for missing rows and incorrect values before using it as the expected result. Keep existing YAML files unchanged when adding a regression test so they can catch unintended changes.
+
+Use pytest's `-k` filter to check the new sample alongside the existing samples for this command.
+
+```bash
+python -m pytest tests/test_structured_data_against_parsed_reference_files.py -k cisco_ios_show_clock
+```
+
+Replace `cisco_ios_show_clock` with the filename prefix for your command. For the full test suite, see [Testing](#testing).
 
 # Updating/Fixing Existing Templates
 When either fixing a bug within a template or adding additional **Values** to be captured, additional test files should be added to ensure backwards compatibility and that the new data is being parsed correctly.
