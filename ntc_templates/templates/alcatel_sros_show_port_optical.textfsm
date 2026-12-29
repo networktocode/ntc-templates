@@ -44,8 +44,7 @@ Start
   ^Optical\s+Interface\s*: -> Continue.Record
   ^Optical\s+Interface\s*:\s+${PORT}\s*$$
   ^Transceiver\s+Status\s*:\s+${TRANSCEIVER_STATUS}\s*$$
-  ^Transceiver\s+Type\s*:\s+${TRANSCEIVER_TYPE}\s+DCO\s*:\s+${DCO}\s*$$
-  ^Transceiver\s+Type\s*:\s+${TRANSCEIVER_TYPE}\s*$$
+  ^Transceiver\s+Type\s*:\s+${TRANSCEIVER_TYPE}(\s+DCO\s*:\s+${DCO})?\s*$$
   ^OLS\s*:\s+${OLS}\s*$$
   ^Model\s+Number\s*:\s+${MODEL_NUMBER}\s*$$
   ^TX\s+Laser\s+Wavelength\s*:\s+${TX_LASER_WAVELENGTH}\s+Diag\s+Capable\s*:\s+${DIAG_CAPABLE}\s*$$
