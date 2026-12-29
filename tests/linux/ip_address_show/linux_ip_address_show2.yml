@@ -15,6 +15,9 @@ parsed_sample:
       - "128"
     mac_address: "00:00:00:00:00:00"
     master: ""
+    metric:
+      - "None"
+      - "None"
     mtu: "65536"
     qdisc: "noqueue"
     qlen: "1000"
@@ -37,6 +40,10 @@ parsed_sample:
       - "64"
     mac_address: "52:54:00:8c:62:44"
     master: ""
+    metric:
+      - "None"
+      - "None"
+      - "None"
     mtu: "1500"
     qdisc: "fq_codel"
     qlen: "1000"
@@ -57,6 +64,9 @@ parsed_sample:
       - "64"
     mac_address: "00:0c:29:b0:21:7d"
     master: ""
+    metric:
+      - "None"
+      - "None"
     mtu: "1500"
     qdisc: "fq_codel"
     qlen: "1000"
@@ -77,6 +87,9 @@ parsed_sample:
       - "64"
     mac_address: "00:50:56:20:47:14"
     master: ""
+    metric:
+      - "None"
+      - "None"
     mtu: "1500"
     qdisc: "fq_codel"
     qlen: "1000"
@@ -97,6 +110,9 @@ parsed_sample:
       - "64"
     mac_address: "00:50:56:37:93:58"
     master: ""
+    metric:
+      - "None"
+      - "None"
     mtu: "1500"
     qdisc: "fq_codel"
     qlen: "1000"

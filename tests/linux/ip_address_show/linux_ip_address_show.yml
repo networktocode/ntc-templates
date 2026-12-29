@@ -13,6 +13,8 @@ parsed_sample:
     ipv6_masks: []
     mac_address: "00:00:00:00:00:00"
     master: ""
+    metric:
+      - "None"
     mtu: "65536"
     qdisc: "noqueue"
     qlen: "1000"
@@ -31,6 +33,8 @@ parsed_sample:
     ipv6_masks: []
     mac_address: "00:0c:29:56:07:1b"
     master: ""
+    metric:
+      - "None"
     mtu: "1500"
     qdisc: "fq_codel"
     qlen: "1000"
@@ -49,6 +53,8 @@ parsed_sample:
     ipv6_masks: []
     mac_address: ""
     master: ""
+    metric:
+      - "None"
     mtu: "1400"
     qdisc: "fq_codel"
     qlen: "500"
@@ -67,6 +73,8 @@ parsed_sample:
     ipv6_masks: []
     mac_address: "02:42:5d:d7:c2:c1"
     master: ""
+    metric:
+      - "None"
     mtu: "1500"
     qdisc: "noqueue"
     qlen: ""
@@ -83,6 +91,7 @@ parsed_sample:
     ipv6_masks: []
     mac_address: "ee:be:e9:28:70:69"
     master: ""
+    metric: []
     mtu: "65575"
     qdisc: "noqueue"
     qlen: "1000"
@@ -103,6 +112,9 @@ parsed_sample:
     ipv6_masks: []
     mac_address: "66:37:23:9b:9e:e4"
     master: "vrf-blue"
+    metric:
+      - "None"
+      - "None"
     mtu: "1500"
     qdisc: "noqueue"
     qlen: "1000"

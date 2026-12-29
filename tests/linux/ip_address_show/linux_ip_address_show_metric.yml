@@ -17,6 +17,10 @@ parsed_sample:
       - "64"
     mac_address: "02:00:00:00:00:10"
     master: ""
+    metric:
+      - "100"
+      - "200"
+      - "1024"
     mtu: "1500"
     qdisc: "fq_codel"
     qlen: "1000"
