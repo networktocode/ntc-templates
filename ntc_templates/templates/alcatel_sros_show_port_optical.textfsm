@@ -47,8 +47,7 @@ Start
   ^Transceiver\s+Type\s*:\s+${TRANSCEIVER_TYPE}(\s+DCO\s*:\s+${DCO})?\s*$$
   ^OLS\s*:\s+${OLS}\s*$$
   ^Model\s+Number\s*:\s+${MODEL_NUMBER}\s*$$
-  ^TX\s+Laser\s+Wavelength\s*:\s+${TX_LASER_WAVELENGTH}\s+Diag\s+Capable\s*:\s+${DIAG_CAPABLE}\s*$$
-  ^TX\s+Laser\s+Wavelength\s*:\s+${TX_LASER_WAVELENGTH}\s*$$
+  ^TX\s+Laser\s+Wavelength\s*:\s+${TX_LASER_WAVELENGTH}(\s+Diag\s+Capable\s*:\s+${DIAG_CAPABLE})?\s*$$
   ^Connector\s+Code\s*:\s+${CONNECTOR_CODE}\s+Vendor\s+OUI\s*:\s+${VENDOR_OUI}\s*$$
   ^Manufacture\s+date\s*:\s+${MANUFACTURE_DATE}\s+Media\s*:\s+${MEDIA}\s*$$
   ^Serial\s+Number\s*:\s+${SERIAL_NUMBER}\s*$$
