@@ -20,8 +20,8 @@ Start
   ^${ID}:\s+${INTERFACE}:\s+<${FLAGS}>\s+mtu\s+${MTU}\s+qdisc\s+${QDISC}(?:\s+master\s+${MASTER})?\s+state\s+${STATE}(?:\s+group\s+${GROUP})?(?:\s+qlen\s+${QLEN})?\s*$$
   ^\s+link/${TYPE}(?:\s+${MAC_ADDRESS}\s+brd\s+${BROADCAST})?.*$$
   ^\s+altname.*$$
-  ^\s+inet\s+${IP_ADDRESSES}/${IP_MASKS}\s+(:?brd|scope).*$$
-  ^\s+inet6\s+${IPV6_ADDRESSES}/${IPV6_MASKS}\s+(?:brd|scope).*$$
+  ^\s+inet\s+${IP_ADDRESSES}/${IP_MASKS}(?:\s+metric\s+\d+)?\s+(?:brd|scope).*$$
+  ^\s+inet6\s+${IPV6_ADDRESSES}/${IPV6_MASKS}(?:\s+metric\s+\d+)?\s+(?:brd|scope).*$$
   ^\s+valid_lft.*$$
   ^\s*$$
   ^. -> Error

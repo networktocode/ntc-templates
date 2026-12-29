@@ -1,0 +1,8 @@
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 02:00:00:00:00:10 brd ff:ff:ff:ff:ff:ff
+    inet 192.0.2.10/24 metric 100 brd 192.0.2.255 scope global dynamic eth0
+       valid_lft 3600sec preferred_lft 1800sec
+    inet 198.51.100.8/32 metric 200 scope global dynamic eth0
+       valid_lft 3600sec preferred_lft 1800sec
+    inet6 2001:db8::10/64 metric 1024 scope global dynamic
+       valid_lft 3600sec preferred_lft 1800sec
