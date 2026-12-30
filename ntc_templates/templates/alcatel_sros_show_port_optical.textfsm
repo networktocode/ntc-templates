@@ -1,0 +1,69 @@
+Value PORT (\S+)
+Value TRANSCEIVER_STATUS (.+?)
+Value TRANSCEIVER_TYPE (.+?)
+Value DCO (\S+)
+Value OLS (\S+)
+Value MODEL_NUMBER (\S+)
+Value TX_LASER_WAVELENGTH (\d+\s*nm)
+Value DIAG_CAPABLE (\S+)
+Value CONNECTOR_CODE (.+?)
+Value VENDOR_OUI (\S+)
+Value MANUFACTURE_DATE (\S+)
+Value MEDIA (.+?)
+Value SERIAL_NUMBER (\S+)
+Value PART_NUMBER (\S+)
+Value OPTICAL_COMPLIANCE (.+?)
+Value LINK_LENGTH_SUPPORT (.+?)
+Value TEMPERATURE (\S+?)
+Value TEMPERATURE_HIGH_ALARM (\S+?)
+Value TEMPERATURE_HIGH_WARN (\S+?)
+Value TEMPERATURE_LOW_WARN (\S+?)
+Value TEMPERATURE_LOW_ALARM (\S+?)
+Value SUPPLY_VOLTAGE (\S+?)
+Value SUPPLY_VOLTAGE_HIGH_ALARM (\S+?)
+Value SUPPLY_VOLTAGE_HIGH_WARN (\S+?)
+Value SUPPLY_VOLTAGE_LOW_WARN (\S+?)
+Value SUPPLY_VOLTAGE_LOW_ALARM (\S+?)
+Value TX_BIAS_CURRENT (\S+?)
+Value TX_BIAS_CURRENT_HIGH_ALARM (\S+?)
+Value TX_BIAS_CURRENT_HIGH_WARN (\S+?)
+Value TX_BIAS_CURRENT_LOW_WARN (\S+?)
+Value TX_BIAS_CURRENT_LOW_ALARM (\S+?)
+Value TX_OUTPUT_POWER (\S+?)
+Value TX_OUTPUT_POWER_HIGH_ALARM (\S+?)
+Value TX_OUTPUT_POWER_HIGH_WARN (\S+?)
+Value TX_OUTPUT_POWER_LOW_WARN (\S+?)
+Value TX_OUTPUT_POWER_LOW_ALARM (\S+?)
+Value RX_OPTICAL_POWER (\S+?)
+Value RX_OPTICAL_POWER_HIGH_ALARM (\S+?)
+Value RX_OPTICAL_POWER_HIGH_WARN (\S+?)
+Value RX_OPTICAL_POWER_LOW_WARN (\S+?)
+Value RX_OPTICAL_POWER_LOW_ALARM (\S+?)
+
+Start
+  ^Optical\s+Interface\s*: -> Continue.Record
+  ^Optical\s+Interface\s*:\s+${PORT}\s*$$
+  ^Transceiver\s+Status\s*:\s+${TRANSCEIVER_STATUS}\s*$$
+  ^Transceiver\s+Type\s*:\s+${TRANSCEIVER_TYPE}(\s+DCO\s*:\s+${DCO})?\s*$$
+  ^OLS\s*:\s+${OLS}\s*$$
+  ^Model\s+Number\s*:\s+${MODEL_NUMBER}\s*$$
+  ^TX\s+Laser\s+Wavelength\s*:\s+${TX_LASER_WAVELENGTH}(\s+Diag\s+Capable\s*:\s+${DIAG_CAPABLE})?\s*$$
+  ^Connector\s+Code\s*:\s+${CONNECTOR_CODE}\s+Vendor\s+OUI\s*:\s+${VENDOR_OUI}\s*$$
+  ^Manufacture\s+date\s*:\s+${MANUFACTURE_DATE}\s+Media\s*:\s+${MEDIA}\s*$$
+  ^Serial\s+Number\s*:\s+${SERIAL_NUMBER}\s*$$
+  ^Part\s+Number\s*:\s+${PART_NUMBER}\s*$$
+  ^Optical\s+Compliance\s*:\s+${OPTICAL_COMPLIANCE}\s*$$
+  ^Link\s+Length\s+support\s*:\s+${LINK_LENGTH_SUPPORT}\s*$$
+  ^Temperature\s+\(C\)\s+${TEMPERATURE}!?\s+${TEMPERATURE_HIGH_ALARM}!?\s+${TEMPERATURE_HIGH_WARN}!?\s+${TEMPERATURE_LOW_WARN}!?\s+${TEMPERATURE_LOW_ALARM}!?\s*$$
+  ^Supply\s+Voltage\s+\(V\)\s+${SUPPLY_VOLTAGE}!?\s+${SUPPLY_VOLTAGE_HIGH_ALARM}!?\s+${SUPPLY_VOLTAGE_HIGH_WARN}!?\s+${SUPPLY_VOLTAGE_LOW_WARN}!?\s+${SUPPLY_VOLTAGE_LOW_ALARM}!?\s*$$
+  ^Tx\s+Bias\s+Current\s+\(mA\)\s+${TX_BIAS_CURRENT}!?\s+${TX_BIAS_CURRENT_HIGH_ALARM}!?\s+${TX_BIAS_CURRENT_HIGH_WARN}!?\s+${TX_BIAS_CURRENT_LOW_WARN}!?\s+${TX_BIAS_CURRENT_LOW_ALARM}!?\s*$$
+  ^Tx\s+Output\s+Power\s+\(dBm\)\s+${TX_OUTPUT_POWER}!?\s+${TX_OUTPUT_POWER_HIGH_ALARM}!?\s+${TX_OUTPUT_POWER_HIGH_WARN}!?\s+${TX_OUTPUT_POWER_LOW_WARN}!?\s+${TX_OUTPUT_POWER_LOW_ALARM}!?\s*$$
+  ^Rx\s+Optical\s+Power\s+\(avg\s+dBm\)\s+${RX_OPTICAL_POWER}!?\s+${RX_OPTICAL_POWER_HIGH_ALARM}!?\s+${RX_OPTICAL_POWER_HIGH_WARN}!?\s+${RX_OPTICAL_POWER_LOW_WARN}!?\s+${RX_OPTICAL_POWER_LOW_ALARM}!?\s*$$
+  ^===+\s*$$
+  ^---+\s*$$
+  ^\s*$$
+  ^Transceiver\s+Data\s*$$
+  ^Transceiver\s+Digital\s+Diagnostic\s+Monitoring
+  ^\s+Value\s+High\s+Alarm\s+High\s+Warn\s+Low\s+Warn\s+Low\s+Alarm\s*$$
+  ^\*\s+indicates
+  ^. -> Error
