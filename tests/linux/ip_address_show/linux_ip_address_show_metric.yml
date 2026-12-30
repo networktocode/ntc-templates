@@ -1,0 +1,28 @@
+---
+parsed_sample:
+  - broadcast: "ff:ff:ff:ff:ff:ff"
+    flags: "BROADCAST,MULTICAST,UP,LOWER_UP"
+    group: "default"
+    id: "2"
+    interface: "eth0"
+    ip_addresses:
+      - "192.0.2.10"
+      - "198.51.100.8"
+    ip_masks:
+      - "24"
+      - "32"
+    ipv6_addresses:
+      - "2001:db8::10"
+    ipv6_masks:
+      - "64"
+    mac_address: "02:00:00:00:00:10"
+    master: ""
+    metric:
+      - "100"
+      - "200"
+      - "1024"
+    mtu: "1500"
+    qdisc: "fq_codel"
+    qlen: "1000"
+    state: "UP"
+    type: "ether"
