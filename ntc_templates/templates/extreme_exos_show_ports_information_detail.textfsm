@@ -1,32 +1,57 @@
-Value INTERFACE (\d+)
+Value INTERFACE (\d+(?::\d+)*)
+Value DISPLAY_STRING ([^)]+)
 Value DESCRIPTION (.*)
 Value VIRTUAL_ROUTER (.*)
 Value TYPE (.*)
 Value RANDOM_EARLY_DROP (.*)
 Value ADMIN_STATE (.*)
-Value LINK_STATE (\S+)
+Value CONFIGURED_SPEED (\S+(?:\s+sensing)?)
+Value CONFIGURED_DUPLEX (\S+)
+Value LINK_STATE ([^,\s]+(?:\s+[^,\s]+)*)
+Value LINK_SPEED (\S+)
+Value LINK_DUPLEX (\S+)
+Value FEC (Enabled|Disabled)
+Value FEC_MODE (\S.*\S)
+Value JUMBO (Enabled|Disabled)
+Value MTU (\d+)
 Value LINK_UPS_NUM (\d+)
 Value LINK_UPS_LAST (.*)
 Value LINK_DOWNS_NUM (\d+)
 Value LINK_DOWNS_LAST (.*)
 Value List VLAN_ID (\d+)
+Value List UNTAGGED_VLAN_ID (\d+)
+Value List TAGGED_VLAN_ID (\d+)
 
 Start
   ^\s*Port:.*$$ -> Continue.Record
-  ^\s*Port:\s*${INTERFACE}\s*$$
+  ^\s*Port:\s+${INTERFACE}(?:\(${DISPLAY_STRING}\):)?\s*$$
   ^\s*Description\s+String:\s*\"${DESCRIPTION}\"\s*$$
   ^\s*Virtual-router:\s*${VIRTUAL_ROUTER}\s*$$
   ^\s*Type:\s*${TYPE}\s*$$
   ^\s*Random\s+Early\s+drop:\s*${RANDOM_EARLY_DROP}\s*$$
-  ^\s*Admin\s+state:\s*${ADMIN_STATE}
-  ^\s*Link\s+State:\s*${LINK_STATE}(,)?(\s)?.*$$
+  ^\s*Admin\s+state:\s+${ADMIN_STATE}\s*$$ -> Continue
+  # Configured speed/duplex, e.g. "with  10G full-duplex" or "with  auto-speed sensing  auto-duplex".
+  # Newer EXOS: "with  auto-speed sensing (100G Advertised), auto-duplex (full-duplex Advertised)".
+  ^\s*Admin\s+state:\s+\S+\s+with\s+${CONFIGURED_SPEED}\s+\(\S+\s+Advertised\),\s+${CONFIGURED_DUPLEX}\s+\(\S+\s+Advertised\)\s*$$
+  ^\s*Admin\s+state:\s+\S+\s+with\s+${CONFIGURED_SPEED}\s+${CONFIGURED_DUPLEX}\s*$$
+  ^\s*Admin\s+state:\s+\S+\s*$$
+  # "Active, 1Gbps, full-duplex", "Ready", "Ready (local fault)", "Not present".
+  ^\s*Link\s+State:\s+${LINK_STATE}(,\s+${LINK_SPEED},\s+${LINK_DUPLEX})?\s*$$
+  ^\s*Jumbo:\s+${JUMBO}(,\s+MTU=\s*${MTU})?\s*$$
   ^\s*Link\s+Ups:\s*${LINK_UPS_NUM}\s+Last:\s*${LINK_UPS_LAST}\s*$$
   ^\s*Link\s+Downs:\s*${LINK_DOWNS_NUM}\s+Last:\s*${LINK_DOWNS_LAST}\s*$$
   ^.*VLAN\s+ID:\s*${VLAN_ID}\s*$$
   ^\s*\S+\s+cfg:\s*$$
-  ^\s*Name:.*,?
+  # VLAN cfg entries: "Internal Tag" is the VLAN carried untagged on the port,
+  # "802.1Q Tag" a VLAN carried tagged. NetLogin MAC-based VLANs print the tag as
+  # "Internal Tag = <vid>(MAC-Based)". VLAN_ID above is only the optional
+  # "Port-specific VLAN ID" sub-line.
+  ^\s+Name:\s+\S+,\s+Internal\s+Tag\s+=\s+${UNTAGGED_VLAN_ID}
+  ^\s+Name:\s+\S+,\s+802\.1Q\s+Tag\s+=\s+${TAGGED_VLAN_ID}
+  ^\s+Name:
   ^\s*\S+\s*Tag=\S+\s+Mode=\S+\s+State=\S+\s*$$
   ^\s*(Protocol|Trunking|Members|EDP|ELSM|Learning|Jumbo):
+  ^\s*Multi-switch\s+LAG:\s+(?:MLAG\s+port\s+\(MLAG\s+Id:\s+\d+\)|Inter-Switch\s+Connection\s+Port)\s*$$
   ^\s*algorithm\s*$$
   ^\s*(\S+\s+)?Ethernet(\s+OAM)?:
   ^\s*\S+\s+(\S+\s+)*(Flooding|Rate):
@@ -44,4 +69,12 @@ Start
   ^\s*VMAN\s+CEP\s+egress\s+filtering:
   ^\s*(Isolation|PTP\s+Configured|Time-Stamping\s+Mode):
   ^\s*(\S+\s+)+VLANs?(\s+\S+)?:\s+\S+\s*$$
+  ^\s*Forward-Error-Correction:\s+${FEC},\s+with\s+${FEC_MODE}\s*$$
+  ^\s*Forward-Error-Correction:\s+${FEC}\s*$$
+  ^\s*(?:EEE|MACsec|auto-polarity|Link-Flap\s+Detection):\s+(?:Enabled|Disabled)\s*$$
+  ^\s*(?:QOS\s+Profile\s+Settings:\s+)?QP\d+\s+MinBw\s+=\s+\d+%\s+MaxBw\s+=\s+\d+%\s+MaxBuf\s+=\s+\d+%\s+Weight\s+=\s+\d+\s*$$
+  ^\s*Redundant\s+Type:\s+\S+\s*$$
+  ^\s*Preferred\s+medium:\s+\S+\s*$$
+  ^\s*(?:Copper|Fiber)\s+Medium\s+Configuration:\s+\S.*$$
+  ^\s*$$
   ^. -> Error

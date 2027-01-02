@@ -1,0 +1,273 @@
+Port:   1:47
+        Virtual-router: VR-Default
+        Type:           UTP 
+        Random Early drop:      Unsupported
+        Admin state:    Disabled with  auto-speed sensing  auto-duplex
+        Link State:     Ready
+        Link Ups:       250      Last: Wed Jan 07 10:31:19 2026
+        Link Downs:     250      Last: Wed Jan 07 10:47:31 2026
+
+        VLAN cfg: 
+        STP cfg:
+
+        Protocol: 
+        Trunking:       Load sharing is not enabled.
+
+        EDP:            Enabled
+
+        EEE:            Disabled
+        ELSM:           Disabled
+        Ethernet OAM:           Disabled
+        MACsec:         Disabled
+        Learning:       Enabled
+        Link-Flap Detection:    Disabled
+        Unicast Flooding:       Enabled
+        Multicast Flooding:     Enabled
+        Broadcast Flooding:     Enabled
+        Jumbo:          Disabled
+        Flow Control:   Rx-Pause: Enabled       Tx-Pause: Disabled
+        Priority Flow Control: Disabled
+        Reflective Relay:       Disabled
+        Link up/down SNMP trap filter setting:  Enabled
+        Egress Port Rate:       No-limit
+        Broadcast Rate:         No-limit
+        Multicast Rate:         No-limit
+        Unknown Dest Mac Rate:  No-limit
+        QoS Profile:    None configured
+        Ingress Rate Shaping :          Unsupported
+        Ingress IPTOS Examination:      Disabled
+        Ingress 802.1p Examination:     Enabled
+        Ingress 802.1p Inner Exam:      Disabled
+        Ingress 802.1p Priority:        0
+        Egress IPTOS Replacement:       Disabled
+        Egress 802.1p Replacement:      Disabled
+        QOS Profile Settings:     QP1  MinBw =     0%  MaxBw =   100%  MaxBuf =   100%  Weight =    1     
+                                  QP8  MinBw =     0%  MaxBw =   100%  MaxBuf =   100%  Weight =    1     
+
+        NetLogin:                       Disabled
+        NetLogin port mode:             Port based VLANs
+        Smart redundancy:               Enabled
+        Software redundant port:        Disabled
+        IPFIX:   Disabled               Metering:  Ingress, All Packets, All Traffic
+                IPv4 Flow Key Mask:     SIP: 255.255.255.255            DIP: 255.255.255.255 
+                IPv6 Flow Key Mask:     SIP: ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff 
+                                        DIP: ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff 
+
+        auto-polarity:                  Enabled
+        Shared packet buffer:           default
+        VMAN CEP egress filtering:      Disabled
+        Isolation:                      Off
+        PTP Configured:                 Disabled
+        Time-Stamping Mode:             None
+
+        Dynamic VLAN Uplink:            Disabled
+        VM Tracking Dynamic VLANs:      Disabled
+        Static MAC-based VLANs:         Disabled
+
+Port:   1:48(AP-1):
+        Virtual-router: VR-Default
+        Type:           UTP 
+        Random Early drop:      Unsupported
+        Admin state:    Enabled with  auto-speed sensing  auto-duplex
+        Link State:     Active, 1Gbps, full-duplex
+        Link Ups:       295      Last: Tue Feb 10 09:01:48 2026
+        Link Downs:     294      Last: Tue Feb 10 09:01:45 2026
+
+        VLAN cfg: 
+                 Name: ap-mgmt, Internal Tag = 4001, MAC-limit = No-limit, Virtual router:   VR-Default
+                 Name: corp, 802.1Q Tag = 1101, MAC-limit = No-limit, Virtual router:   VR-Default
+                       Port-specific VLAN ID: 1101
+                 Name: corp-f, 802.1Q Tag = 1201, MAC-limit = No-limit, Virtual router:   VR-Default
+                       Port-specific VLAN ID: 1201
+                 Name: guest, 802.1Q Tag = 1102, MAC-limit = No-limit, Virtual router:   VR-Default
+                       Port-specific VLAN ID: 1102
+                 Name: guest-f, 802.1Q Tag = 1202, MAC-limit = No-limit, Virtual router:   VR-Default
+                       Port-specific VLAN ID: 1202
+        STP cfg:
+
+        Protocol: 
+                 Name: ap-mgmt      Protocol: ANY      Match all protocols.
+        Trunking:       Load sharing is not enabled.
+
+        EDP:            Enabled
+
+        EEE:            Disabled
+        ELSM:           Disabled
+        Ethernet OAM:           Disabled
+        MACsec:         Disabled
+        Learning:       Enabled
+        Link-Flap Detection:    Disabled
+        Unicast Flooding:       Enabled
+        Multicast Flooding:     Enabled
+        Broadcast Flooding:     Enabled
+        Jumbo:          Disabled
+        Flow Control:   Rx-Pause: Enabled       Tx-Pause: Disabled
+        Priority Flow Control: Disabled
+        Reflective Relay:       Disabled
+        Link up/down SNMP trap filter setting:  Enabled
+        Egress Port Rate:       No-limit
+        Broadcast Rate:         No-limit
+        Multicast Rate:         No-limit
+        Unknown Dest Mac Rate:  No-limit
+        QoS Profile:    None configured
+        Ingress Rate Shaping :          Unsupported
+        Ingress IPTOS Examination:      Disabled
+        Ingress 802.1p Examination:     Enabled
+        Ingress 802.1p Inner Exam:      Disabled
+        Ingress 802.1p Priority:        0
+        Egress IPTOS Replacement:       Disabled
+        Egress 802.1p Replacement:      Disabled
+        QOS Profile Settings:     QP1  MinBw =     0%  MaxBw =   100%  MaxBuf =   100%  Weight =    1     
+                                  QP8  MinBw =     0%  MaxBw =   100%  MaxBuf =   100%  Weight =    1     
+
+        NetLogin:                       Disabled
+        NetLogin port mode:             Port based VLANs
+        Smart redundancy:               Enabled
+        Software redundant port:        Disabled
+        IPFIX:   Disabled               Metering:  Ingress, All Packets, All Traffic
+                IPv4 Flow Key Mask:     SIP: 255.255.255.255            DIP: 255.255.255.255 
+                IPv6 Flow Key Mask:     SIP: ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff 
+                                        DIP: ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff 
+
+        auto-polarity:                  Enabled
+        Shared packet buffer:           default
+        VMAN CEP egress filtering:      Disabled
+        Isolation:                      Off
+        PTP Configured:                 Disabled
+        Time-Stamping Mode:             None
+
+        Dynamic VLAN Uplink:            Disabled
+        VM Tracking Dynamic VLANs:      Disabled
+        Static MAC-based VLANs:         Disabled
+
+Port:   1:49
+        Virtual-router: VR-Default
+        Type:           NONE 
+        Random Early drop:      Unsupported
+        Admin state:    Disabled with  10G full-duplex
+        Link State:     Ready
+        Link Ups:       0        Last: --
+        Link Downs:     0        Last: --
+
+        VLAN cfg: 
+        STP cfg:
+
+        Protocol: 
+        Trunking:       Load sharing is not enabled.
+
+        EDP:            Enabled
+
+        ELSM:           Disabled
+        Ethernet OAM:           Disabled
+        MACsec:         Disabled
+        Learning:       Enabled
+        Link-Flap Detection:    Disabled
+        Unicast Flooding:       Enabled
+        Multicast Flooding:     Enabled
+        Broadcast Flooding:     Enabled
+        Jumbo:          Disabled
+        Flow Control:   Rx-Pause: Enabled       Tx-Pause: Disabled
+        Priority Flow Control: Disabled
+        Reflective Relay:       Disabled
+        Link up/down SNMP trap filter setting:  Enabled
+        Egress Port Rate:       No-limit
+        Broadcast Rate:         No-limit
+        Multicast Rate:         No-limit
+        Unknown Dest Mac Rate:  No-limit
+        QoS Profile:    None configured
+        Ingress Rate Shaping :          Unsupported
+        Ingress IPTOS Examination:      Disabled
+        Ingress 802.1p Examination:     Enabled
+        Ingress 802.1p Inner Exam:      Disabled
+        Ingress 802.1p Priority:        0
+        Egress IPTOS Replacement:       Disabled
+        Egress 802.1p Replacement:      Disabled
+        QOS Profile Settings:     QP1  MinBw =     0%  MaxBw =   100%  MaxBuf =   100%  Weight =    1     
+                                  QP8  MinBw =     0%  MaxBw =   100%  MaxBuf =   100%  Weight =    1     
+
+        NetLogin:                       Disabled
+        NetLogin port mode:             Port based VLANs
+        Smart redundancy:               Enabled
+        Software redundant port:        Disabled
+        IPFIX:   Disabled               Metering:  Ingress, All Packets, All Traffic
+                IPv4 Flow Key Mask:     SIP: 255.255.255.255            DIP: 255.255.255.255 
+                IPv6 Flow Key Mask:     SIP: ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff 
+                                        DIP: ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff 
+
+        Far-End-Fault-Indication:       Disabled
+        Shared packet buffer:           default
+        VMAN CEP egress filtering:      Disabled
+        Isolation:                      Off
+        PTP Configured:                 Disabled
+        Time-Stamping Mode:             None
+
+        Dynamic VLAN Uplink:            Disabled
+        VM Tracking Dynamic VLANs:      Disabled
+        Static MAC-based VLANs:         Disabled
+        Forward-Error-Correction:       Disabled
+
+Port:   1:55
+        Virtual-router: VR-Default
+        Type:           SF+_CX1m 
+        Random Early drop:      Unsupported
+        Admin state:    Disabled with  10G full-duplex
+        Link State:     Not present
+        Link Ups:       0        Last: --
+        Link Downs:     0        Last: --
+
+        VLAN cfg: 
+        STP cfg:
+
+        Protocol: 
+        Trunking:       Load sharing is not enabled.
+
+        EDP:            Enabled
+
+        ELSM:           Disabled
+        Ethernet OAM:           Disabled
+        MACsec:         Disabled
+        Learning:       Enabled
+        Link-Flap Detection:    Disabled
+        Unicast Flooding:       Enabled
+        Multicast Flooding:     Enabled
+        Broadcast Flooding:     Enabled
+        Jumbo:          Disabled
+        Flow Control:   Rx-Pause: Enabled       Tx-Pause: Disabled
+        Priority Flow Control: Disabled
+        Reflective Relay:       Disabled
+        Link up/down SNMP trap filter setting:  Enabled
+        Egress Port Rate:       No-limit
+        Broadcast Rate:         No-limit
+        Multicast Rate:         No-limit
+        Unknown Dest Mac Rate:  No-limit
+        QoS Profile:    None configured
+        Ingress Rate Shaping :          Unsupported
+        Ingress IPTOS Examination:      Disabled
+        Ingress 802.1p Examination:     Enabled
+        Ingress 802.1p Inner Exam:      Disabled
+        Ingress 802.1p Priority:        0
+        Egress IPTOS Replacement:       Disabled
+        Egress 802.1p Replacement:      Disabled
+        QOS Profile Settings:     QP1  MinBw =     0%  MaxBw =   100%  MaxBuf =   100%  Weight =    1     
+                                  QP8  MinBw =     0%  MaxBw =   100%  MaxBuf =   100%  Weight =    1     
+
+        NetLogin:                       Disabled
+        NetLogin port mode:             Port based VLANs
+        Smart redundancy:               Enabled
+        Software redundant port:        Disabled
+        IPFIX:   Disabled               Metering:  Ingress, All Packets, All Traffic
+                IPv4 Flow Key Mask:     SIP: 255.255.255.255            DIP: 255.255.255.255 
+                IPv6 Flow Key Mask:     SIP: ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff 
+                                        DIP: ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff 
+
+        Far-End-Fault-Indication:       Disabled
+        Shared packet buffer:           default
+        VMAN CEP egress filtering:      Disabled
+        Isolation:                      Off
+        PTP Configured:                 Disabled
+        Time-Stamping Mode:             None
+
+        Dynamic VLAN Uplink:            Disabled
+        VM Tracking Dynamic VLANs:      Disabled
+        Static MAC-based VLANs:         Disabled
+        Forward-Error-Correction:       Disabled
