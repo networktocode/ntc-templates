@@ -1,0 +1,59 @@
+*** IP Routing is NSF aware ***
+
+Routing Protocol is "isis"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Redistributing: isis
+  Address Summarization:
+    None
+  Maximum path: 4
+  Routing for Networks:
+    Loopback0
+    Loopback60000
+    TwentyFiveGigE1/0/1
+    TwentyFiveGigE1/0/2
+    Gateway         Distance      Last Update
+    TwentyFiveGigE1/0/33
+    TwentyFiveGigE1/0/45
+    TwentyFiveGigE1/0/46
+    HundredGigE1/0/49
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    10.1.2.224           115      00:00:23
+    10.1.2.214           115      00:00:23
+    10.1.2.215           115      00:00:23
+    10.1.2.212           115      00:00:23
+    10.1.2.213           115      00:00:23
+    10.1.2.211           115      00:00:23
+    10.1.2.222           115      00:00:23
+  Distance: (default is 115)
+
+Routing Protocol is "lisp"
+    Gateway         Distance      Last Update
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Maximum path: 32
+  Routing for Networks:
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+  Distance: (default is 10)
+
+Routing Protocol is "bgp 64001"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  IGP synchronization is disabled
+  Automatic route summarization is disabled
+  Redistributing: lisp
+  Unicast Aggregate Generation:
+    10.1.2.0/23        summary-only
+    10.1.2.0/21        summary-only
+  Neighbor(s):
+    Address          FiltIn FiltOut DistIn DistOut Weight RouteMap
+    172.1.2.0                                       65535
+    172.1.2.6                                       65535
+  Maximum path: 1
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    172.1.2.6             20      4w6d
+    172.1.2.0             20      1w5d
+  Distance: external 20 internal 200 local 200

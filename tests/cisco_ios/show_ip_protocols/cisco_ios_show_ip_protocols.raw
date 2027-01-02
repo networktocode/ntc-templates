@@ -1,0 +1,56 @@
+*** IP Routing is NSF aware ***
+
+Routing Protocol is "application"
+  Sending updates every 0 seconds
+  Invalid after 0 seconds, hold down 0, flushed after 0
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Maximum path: 32
+  Routing for Networks:
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+  Distance: (default is 4)
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Router ID 10.1.2.252
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.1.2.226 0.0.0.0 area 0
+    10.1.2.230 0.0.0.0 area 0
+    10.1.2.252 0.0.0.0 area 0
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    10.1.2.251           110      21w3d
+    10.1.2.250           110      21w3d
+    10.1.2.249           110      9w3d
+    10.1.2.248           110      9w3d
+    10.1.2.247           110      21w3d
+  Distance: (default is 110)
+
+Routing Protocol is "bgp 65001"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  IGP synchronization is disabled
+  Automatic route summarization is disabled
+  Redistributing: connected
+  Unicast Aggregate Generation:
+    10.100.0.0/16      summary-only
+  Neighbor(s):
+    Address          FiltIn FiltOut DistIn DistOut Weight RouteMap
+    10.1.2.247
+    10.1.2.248
+    10.1.2.249
+    10.1.2.250
+    10.1.2.251
+  Maximum path: 1
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    10.1.2.251           200      00:00:11
+    10.1.2.250           200      07:52:13
+    10.1.2.249           200      1d00h
+    10.1.2.248           200      1w4d
+    10.1.2.247           200      1d20h
+  Distance: external 20 internal 200 local 200

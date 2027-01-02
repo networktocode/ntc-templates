@@ -1,0 +1,127 @@
+---
+parsed_sample:
+  - aggregates: []
+    auto_summary: ""
+    bgp_igp_sync: ""
+    bgp_neighbors: []
+    distance_default: "4"
+    distance_external: ""
+    distance_internal: ""
+    distance_local: ""
+    eigrp_active_timer: ""
+    eigrp_as: ""
+    eigrp_k_values: ""
+    eigrp_max_hopcount: ""
+    eigrp_nsf_hold_timer: ""
+    eigrp_variance: ""
+    filter_in_all: "not set"
+    filter_out_all: "not set"
+    flushed_after: "0"
+    hold_down: "0"
+    invalid_after: "0"
+    maximum_paths: "32"
+    next_update: ""
+    nsf_aware: "NSF"
+    ospf_areas_normal: ""
+    ospf_areas_nssa: ""
+    ospf_areas_stub: ""
+    ospf_areas_total: ""
+    ospf_role: ""
+    passive_interfaces: []
+    process_id: ""
+    protocol: "application"
+    redist_external: []
+    redistributing: ""
+    rip_version_control: ""
+    router_id: ""
+    routing_interfaces: []
+    routing_networks: []
+    source_distance: []
+    source_gateway: []
+    source_last_update: []
+    update_interval: "0"
+  - aggregates: []
+    auto_summary: ""
+    bgp_igp_sync: ""
+    bgp_neighbors: []
+    distance_default: "110"
+    distance_external: ""
+    distance_internal: ""
+    distance_local: ""
+    eigrp_active_timer: ""
+    eigrp_as: ""
+    eigrp_k_values: ""
+    eigrp_max_hopcount: ""
+    eigrp_nsf_hold_timer: ""
+    eigrp_variance: ""
+    filter_in_all: "not set"
+    filter_out_all: "not set"
+    flushed_after: ""
+    hold_down: ""
+    invalid_after: ""
+    maximum_paths: "4"
+    next_update: ""
+    nsf_aware: "NSF"
+    ospf_areas_normal: "0"
+    ospf_areas_nssa: "0"
+    ospf_areas_stub: "0"
+    ospf_areas_total: "0"
+    ospf_role: "autonomous system boundary router"
+    passive_interfaces: []
+    process_id: "1"
+    protocol: "ospf"
+    redist_external:
+      - "connected"
+      - "static"
+    redistributing: ""
+    rip_version_control: ""
+    router_id: "0.0.0.0"
+    routing_interfaces: []
+    routing_networks: []
+    source_distance: []
+    source_gateway: []
+    source_last_update: []
+    update_interval: ""
+  - aggregates: []
+    auto_summary: ""
+    bgp_igp_sync: ""
+    bgp_neighbors: []
+    distance_default: "110"
+    distance_external: ""
+    distance_internal: ""
+    distance_local: ""
+    eigrp_active_timer: ""
+    eigrp_as: ""
+    eigrp_k_values: ""
+    eigrp_max_hopcount: ""
+    eigrp_nsf_hold_timer: ""
+    eigrp_variance: ""
+    filter_in_all: "not set"
+    filter_out_all: "not set"
+    flushed_after: ""
+    hold_down: ""
+    invalid_after: ""
+    maximum_paths: "4"
+    next_update: ""
+    nsf_aware: "NSF"
+    ospf_areas_normal: "0"
+    ospf_areas_nssa: "0"
+    ospf_areas_stub: "0"
+    ospf_areas_total: "0"
+    ospf_role: "autonomous system boundary router"
+    passive_interfaces: []
+    process_id: "2"
+    protocol: "ospf"
+    redist_external:
+      - "connected"
+      - "static"
+      - "ospf 1"
+    redistributing: ""
+    rip_version_control: ""
+    router_id: "0.0.0.0"
+    routing_interfaces: []
+    routing_networks: []
+    source_distance: []
+    source_gateway: []
+    source_last_update: []
+    update_interval: ""
